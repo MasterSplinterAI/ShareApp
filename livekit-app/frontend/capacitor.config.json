@@ -4,7 +4,7 @@
   "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {
-    "url": "https://lalia.cloud",
+    "url": "https://lalia.cloud/v2/app",
     "cleartext": false,
     "androidScheme": "https",
     "iosScheme": "capacitor",

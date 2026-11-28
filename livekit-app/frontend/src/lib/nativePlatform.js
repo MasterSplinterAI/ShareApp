@@ -37,6 +37,75 @@ export function isIosNativeApp() {
   return getNativePlatform() === 'ios';
 }
 
+/**
+ * Returns the 3-letter ISO 3166-1 alpha-3 App Store storefront code reported by
+ * StoreKit.Storefront.current on iOS (e.g. "USA"), or "" if not yet resolved / non-iOS.
+ */
+export function getIosStorefrontCountry() {
+  if (typeof window === 'undefined') return '';
+  const code = window.__laliaIosTokens?.storefrontCountry;
+  return typeof code === 'string' ? code.trim().toUpperCase() : '';
+}
+
+/**
+ * Apple Guideline 3.1.1(a) & 3.1.3(b):
+ * - Web & Android: external Stripe checkout allowed.
+ * - iOS U.S. Storefront ("USA"): external Safari link to web checkout/portal explicitly allowed without IAP.
+ * - iOS Non-U.S. Storefronts (or unknown storefront during global review): hide external upgrade buttons/prices.
+ */
+export function canIosExternalWebPurchase() {
+  if (!isIosNativeApp()) return true;
+  return getIosStorefrontCountry() === 'USA';
+}
+
+export function openIosExternalBrowser(url) {
+  if (!url || typeof window === 'undefined') return;
+  try {
+    if (typeof window.LaliaIOS?.openExternalUrl === 'function') {
+      window.LaliaIOS.openExternalUrl(url);
+      return;
+    }
+    if (window.webkit?.messageHandlers?.laliaIOS?.postMessage) {
+      window.webkit.messageHandlers.laliaIOS.postMessage({ action: 'openExternalUrl', url: String(url) });
+      return;
+    }
+  } catch {
+    /* fallback below */
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+export function openIosOAuthSession(url, callbackScheme = 'lalia') {
+  if (!url || typeof window === 'undefined') return;
+  try {
+    if (typeof window.LaliaIOS?.openAuthSession === 'function') {
+      window.LaliaIOS.openAuthSession(url, callbackScheme);
+      return;
+    }
+    if (window.webkit?.messageHandlers?.laliaIOS?.postMessage) {
+      window.webkit.messageHandlers.laliaIOS.postMessage({
+        action: 'openAuthSession',
+        url: String(url),
+        callbackScheme: String(callbackScheme || 'lalia'),
+      });
+      return;
+    }
+  } catch {
+    /* fallback below */
+  }
+  openIosExternalBrowser(url);
+}
+
+export function clearIosNativeAuth() {
+  if (typeof window === 'undefined') return;
+  try {
+    window.LaliaIOS?.clearAuthToken?.();
+    window.webkit?.messageHandlers?.laliaIOS?.postMessage?.({ action: 'clearAuthToken' });
+  } catch {
+    /* ignore */
+  }
+}
+
 export function isStandalonePwa() {
   if (typeof window === 'undefined') return false;
   try {

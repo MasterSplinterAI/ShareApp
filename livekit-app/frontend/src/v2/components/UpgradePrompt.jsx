@@ -3,7 +3,7 @@ import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { cn } from '../../lib/utils';
 import { formatPlanPrice } from '../lib/upgradeOffers';
-import { isIosNativeApp } from '../../lib/nativePlatform';
+import { canIosExternalWebPurchase } from '../../lib/nativePlatform';
 
 const BILLING_PLANS_HREF = '/v2/app/settings?section=billing';
 
@@ -44,7 +44,7 @@ function CheckoutButton({ offer, planId, checkoutLoading, onCheckout, className,
 
 /** Compact card for app sidebar — always visible on upgradable plans. */
 export function UpgradeSidebarCard({ offer, checkoutLoading, onCheckout, className }) {
-  if (!offer?.show || isIosNativeApp()) return null;
+  if (!offer?.show || !canIosExternalWebPurchase()) return null;
   const upgrades = offer.upgrades || [];
   const showPlanChoices = offer.canCheckout && upgrades.length > 1;
 
@@ -72,7 +72,7 @@ export function UpgradeSidebarCard({ offer, checkoutLoading, onCheckout, classNa
           ) : null}
         </div>
       </div>
-      <div className="mt-2.5 flex flex-col gap-1.5">
+      {offer.stripeEnabled && <div className="mt-2.5 flex flex-col gap-1.5">
         {showPlanChoices ? (
           <>
             {upgrades.map((p) => (
@@ -107,7 +107,7 @@ export function UpgradeSidebarCard({ offer, checkoutLoading, onCheckout, classNa
         {!offer.canCheckout && (
           <p className="text-[10px] text-muted-foreground">Ask an owner or admin to upgrade this workspace.</p>
         )}
-      </div>
+      </div>}
     </div>
   );
 }
@@ -134,13 +134,15 @@ export function UpgradeUsageCard({ offer, checkoutLoading, onCheckout, usage, cu
               </span>
             ) : null}
           </p>
-          {offer?.show ? (
+          {offer?.show && canIosExternalWebPurchase() ? (
             <p className="text-sm text-muted-foreground">{offer.detail}</p>
+          ) : offer?.show ? (
+            <p className="text-sm text-muted-foreground">Monthly participant-minute usage for your workspace.</p>
           ) : (
-            <p className="text-sm text-muted-foreground">You&apos;re on our top self-serve plan.</p>
+            <p className="text-sm text-muted-foreground">{offer?.stripeEnabled ? 'You’re on our top self-serve plan.' : 'Paid upgrades are currently unavailable.'}</p>
           )}
         </div>
-        {offer?.show && !isIosNativeApp() && (
+        {offer?.show && offer.stripeEnabled && canIosExternalWebPurchase() && (
           <CheckoutButton
             offer={offer}
             planId={offer.primaryPlan?.id}
@@ -180,7 +182,7 @@ export function UpgradeUsageCard({ offer, checkoutLoading, onCheckout, usage, cu
           </p>
         </div>
       )}
-      {offer?.show && (
+      {offer?.show && offer.stripeEnabled && canIosExternalWebPurchase() && (
         <Link
           to={BILLING_PLANS_HREF}
           className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
@@ -196,24 +198,25 @@ export function UpgradeUsageCard({ offer, checkoutLoading, onCheckout, usage, cu
 /** Quota-blocked dialog actions — plan picker when multiple upgrades exist. */
 export function UpgradeQuotaActions({ offer, checkoutLoading, onCheckout, onDismiss }) {
   const upgrades = offer?.upgrades || [];
+  const allowExternal = canIosExternalWebPurchase();
   return (
     <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end" data-no-translate="true">
       <Button type="button" variant="outline" onClick={onDismiss}>
         Close
       </Button>
-      {offer?.canCheckout && upgrades.length > 1 ? (
+      {allowExternal && offer?.canCheckout && upgrades.length > 1 ? (
         <Button type="button" asChild>
           <Link to={BILLING_PLANS_HREF}>Choose a plan</Link>
         </Button>
-      ) : offer?.canCheckout && offer.primaryPlan ? (
+      ) : allowExternal && offer?.canCheckout && offer.primaryPlan ? (
         <Button type="button" disabled={checkoutLoading === offer.primaryPlan.id} onClick={() => onCheckout(offer.primaryPlan.id)}>
           {checkoutLoading === offer.primaryPlan.id ? 'Loading…' : `Upgrade to ${offer.primaryPlan.name}`}
         </Button>
-      ) : (
+      ) : allowExternal && offer?.stripeEnabled ? (
         <Button type="button" asChild>
           <Link to={BILLING_PLANS_HREF}>View upgrade options</Link>
         </Button>
-      )}
+      ) : null}
     </div>
   );
 }
