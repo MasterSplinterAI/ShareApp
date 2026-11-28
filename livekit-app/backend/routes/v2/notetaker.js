@@ -365,11 +365,13 @@ router.get('/calendars', requireV2Auth, async (req, res) => {
 router.post('/calendars/connect-url', requireV2Auth, (req, res) => {
   try {
     const provider = req.body?.provider || 'google_calendar';
+    const returnTo = req.body?.returnTo === 'ios' ? 'ios' : 'web';
     const out = buildCalendarConnectUrl({
       provider,
       userId: req.v2Auth.userId,
       orgId: req.v2Auth.orgId,
       publicBaseUrl: publicFrontendBaseUrl(req),
+      returnTo,
     });
     if (!out.ok) {
       return res.status(out.status || 400).json({ error: out.error });

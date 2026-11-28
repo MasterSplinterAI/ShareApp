@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { isIosNativeApp } from '../../lib/nativePlatform';
+import {
+  isIosNativeApp,
+  canIosExternalWebPurchase,
+  openIosExternalBrowser,
+  clearIosNativeAuth,
+} from '../../lib/nativePlatform';
 import { v2Auth, v2Orgs, v2Billing, v2Usage } from '../../services/apiV2';
 import { hasTeamWorkspace } from '../lib/planCapabilities';
 import { isTeamWorkspace, workspaceLabel } from '../lib/workspaceDisplay';
@@ -39,7 +44,7 @@ const BASE_SECTIONS = [
   { id: 'members', label: 'Members' },
   { id: 'branding', label: 'Branding' },
   { id: 'billing', label: 'Billing' },
-  { id: 'danger', label: 'Danger zone' },
+  { id: 'danger', label: 'Delete account' },
 ];
 
 /** Turn raw usage event keys (e.g. "meeting_minutes") into readable labels. */
@@ -97,18 +102,37 @@ export default function V2OrgSettings() {
   const [resumeLoading, setResumeLoading] = useState(false);
   const [overageAutoChargeOptIn, setOverageAutoChargeOptIn] = useState(false);
   const [savingOverageAutoCharge, setSavingOverageAutoCharge] = useState(false);
+  const [iosExternalAllowed, setIosExternalAllowed] = useState(() => canIosExternalWebPurchase());
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deletingAccount, setDeletingAccount] = useState(false);
+
+  useEffect(() => {
+    const syncStorefront = () => setIosExternalAllowed(canIosExternalWebPurchase());
+    syncStorefront();
+    window.addEventListener('lalia:ios-push-tokens', syncStorefront);
+    return () => window.removeEventListener('lalia:ios-push-tokens', syncStorefront);
+  }, []);
 
   const startCheckout = async (planId, intervalOverride) => {
     if (!billingSnap?.stripeEnabled) return;
-    if (isIosNativeApp()) {
-      toast('Manage your plan on the web at lalia.cloud');
+    const onIos = isIosNativeApp();
+    if (onIos && !canIosExternalWebPurchase()) {
       return;
     }
     const chosenInterval = intervalOverride || billingInterval;
     setCheckoutLoading(planId);
     try {
-      const { url } = await v2Billing.changePlan(planId, billingSnap?.subscription, chosenInterval);
-      if (url) window.location.href = url;
+      const { url } = await v2Billing.changePlan(
+        planId,
+        billingSnap?.subscription,
+        chosenInterval,
+        onIos ? { returnTo: 'ios' } : {}
+      );
+      if (url) {
+        if (onIos) openIosExternalBrowser(url);
+        else window.location.href = url;
+      }
     } catch (e) {
       toast.error(e.response?.data?.error || 'Checkout unavailable');
     } finally {
@@ -117,19 +141,52 @@ export default function V2OrgSettings() {
   };
 
   const openPortal = async (flow) => {
-    if (isIosNativeApp()) {
-      toast('Manage billing and invoices on the web at lalia.cloud');
+    const onIos = isIosNativeApp();
+    if (onIos && !canIosExternalWebPurchase()) {
       return;
     }
     setPortalLoading(flow || 'manage');
     try {
-      const body = flow === 'cancel' ? { flow: 'cancel' } : {};
+      const body = {
+        ...(flow === 'cancel' ? { flow: 'cancel' } : {}),
+        ...(onIos ? { returnTo: 'ios' } : {}),
+      };
       const { url } = await v2Billing.portal(body);
-      if (url) window.location.href = url;
+      if (url) {
+        if (onIos) openIosExternalBrowser(url);
+        else window.location.href = url;
+      }
     } catch (e) {
       toast.error(e.response?.data?.error || 'Billing portal unavailable');
     } finally {
       setPortalLoading(null);
+    }
+  };
+
+  const handleDeleteAccount = async (e) => {
+    e.preventDefault();
+    if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') {
+      toast.error('Please type DELETE to confirm permanent account deletion');
+      return;
+    }
+    if (!deletePassword) {
+      toast.error('Enter your current password to confirm');
+      return;
+    }
+    setDeletingAccount(true);
+    try {
+      await v2Auth.deleteAccount({
+        currentPassword: deletePassword,
+        confirmText: deleteConfirmText.trim(),
+      });
+      localStorage.removeItem('v2_token');
+      clearIosNativeAuth();
+      toast.success('Your account and personal data have been permanently deleted.');
+      navigate('/v2/login', { replace: true });
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'Could not delete account');
+    } finally {
+      setDeletingAccount(false);
     }
   };
 
@@ -290,10 +347,13 @@ export default function V2OrgSettings() {
     const label = teamAccount ? 'Organization' : 'Account';
     return BASE_SECTIONS.map((s) => {
       if (s.id === 'profile') return { ...s, label };
-      if (s.id === 'billing' && upgradeOffer?.show) return { ...s, label: 'Billing · Upgrade' };
+      if (s.id === 'billing') {
+        if (!iosExternalAllowed) return { ...s, label: 'Plan & usage' };
+        if (upgradeOffer?.show) return { ...s, label: 'Billing · Upgrade' };
+      }
       return s;
     }).filter((s) => s.id !== 'members' || teamWorkspace);
-  }, [teamWorkspace, teamAccount, upgradeOffer?.show]);
+  }, [teamWorkspace, teamAccount, upgradeOffer?.show, iosExternalAllowed]);
   const orgName = org?.org?.name || org?.organization?.name || org?.name || '—';
   const userEmail = profile?.user?.email || '—';
 
@@ -1020,14 +1080,15 @@ export default function V2OrgSettings() {
           {section === 'billing' && (
             <Card className="app-card border-border/60">
               <CardHeader>
-                <CardTitle>Billing</CardTitle>
+                <CardTitle>{iosExternalAllowed ? 'Billing' : 'Plan & usage'}</CardTitle>
                 <CardDescription>
-                  Plan, usage, and self-serve upgrade. Individual and Starter are for solo use; Pro is the business plan
-                  with team invites.
+                  {iosExternalAllowed
+                    ? 'Plan, usage, and self-serve upgrade. Individual and Starter are for solo use; Pro is the business plan with team invites.'
+                    : 'Your current workspace plan and monthly minute usage.'}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 text-sm">
-                {!teamWorkspace && canManage && billingSnap?.stripeEnabled && billingSnap?.subscription?.is_comp !== 1 && (
+                {iosExternalAllowed && !teamWorkspace && canManage && billingSnap?.stripeEnabled && billingSnap?.subscription?.is_comp !== 1 && (
                   <div className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-3 text-foreground">
                     <p className="font-medium">Need to invite colleagues?</p>
                     <p className="mt-1 text-muted-foreground">
@@ -1041,7 +1102,7 @@ export default function V2OrgSettings() {
                     Unlimited access ({billingSnap.subscription.comp_label || 'comp'}) — usage caps waived.
                   </div>
                 )}
-                {canManage && billingSnap?.subscription?.is_comp !== 1 && plans.filter((p) => p.id !== 'free').length > 0 && (
+                {iosExternalAllowed && canManage && billingSnap?.subscription?.is_comp !== 1 && plans.filter((p) => p.id !== 'free').length > 0 && (
                   <div className="space-y-3">
                     {plans.some((p) => p.id !== 'free' && (p.stripe_annual_price_id || Number(p.annual_price_cents) > 0)) && (
                       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1166,7 +1227,7 @@ export default function V2OrgSettings() {
                         Access through {formatBillingDate(accessEndsAt) || accessEndsAt}. No renewal after that.
                       </p>
                     )}
-                    {isFullyCanceled && (
+                    {isFullyCanceled && iosExternalAllowed && (
                       <p className="mt-1 text-xs text-muted-foreground">
                         Choose a plan below to renew anytime.
                       </p>
@@ -1174,7 +1235,7 @@ export default function V2OrgSettings() {
                   </div>
                 </div>
 
-                {canManage && cancelScheduled && billingSnap?.stripeEnabled && (
+                {iosExternalAllowed && canManage && cancelScheduled && billingSnap?.stripeEnabled && (
                   <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 space-y-3">
                     <div>
                       <div className="text-sm font-medium text-foreground">Cancellation scheduled</div>
@@ -1204,19 +1265,21 @@ export default function V2OrgSettings() {
                   <div className="rounded-lg border border-border/60 px-3 py-3 text-muted-foreground space-y-1">
                     <div>Included participant-minutes: {billingSnap.plan.included_meeting_minutes ?? '—'}/mo</div>
                     <div>Included translation minutes: {billingSnap.plan.included_translation_minutes ?? '—'}/mo</div>
+                    {iosExternalAllowed && (
+                      <div>
+                        Overage rates:{' '}
+                        {billingSnap.plan.overage_meeting_cents_per_min != null
+                          ? `${billingSnap.plan.overage_meeting_cents_per_min}¢ meeting`
+                          : '—'}
+                        {' · '}
+                        {billingSnap.plan.overage_translation_cents_per_min != null
+                          ? `${billingSnap.plan.overage_translation_cents_per_min}¢ translation`
+                          : '—'}
+                        /min (opt-in charge)
+                      </div>
+                    )}
                     <div>
-                      Overage rates:{' '}
-                      {billingSnap.plan.overage_meeting_cents_per_min != null
-                        ? `${billingSnap.plan.overage_meeting_cents_per_min}¢ meeting`
-                        : '—'}
-                      {' · '}
-                      {billingSnap.plan.overage_translation_cents_per_min != null
-                        ? `${billingSnap.plan.overage_translation_cents_per_min}¢ translation`
-                        : '—'}
-                      /min (opt-in charge)
-                    </div>
-                    <div>
-                      Hard stop: 2× included minutes on either meter (auto-charge does not raise this limit)
+                      Hard stop: {billingSnap.plan.id === 'free' ? '1×' : '2×'} included minutes on either meter
                     </div>
                   </div>
                 )}
@@ -1235,7 +1298,7 @@ export default function V2OrgSettings() {
                     </ul>
                   )}
                 </div>
-                {canManage && billingSnap?.subscription?.is_comp !== 1 && (
+                {iosExternalAllowed && canManage && billingSnap?.subscription?.is_comp !== 1 && (
                   <div className="space-y-4 border-t border-border/60 pt-4">
                     <div>
                       <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Upgrade</div>
@@ -1356,11 +1419,73 @@ export default function V2OrgSettings() {
           {section === 'danger' && (
             <Card className="border-destructive/30 bg-destructive/5">
               <CardHeader>
-                <CardTitle className="text-destructive">Danger zone</CardTitle>
-                <CardDescription>Irreversible organization actions will live here.</CardDescription>
+                <CardTitle className="text-destructive">Delete account</CardTitle>
+                <CardDescription>
+                  Permanently delete your Lalia account ({userEmail}) and personal workspace data.
+                </CardDescription>
               </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">No destructive actions are exposed in this build.</p>
+              <CardContent className="space-y-4 text-sm">
+                <div className="rounded-lg border border-destructive/25 bg-background/80 p-3.5 text-xs leading-relaxed text-muted-foreground space-y-1.5">
+                  <p className="font-medium text-foreground">What happens when you delete your account:</p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Your login profile, communication preferences, and push/calendar connections are removed immediately.</li>
+                    <li>
+                      Any workspace where you are the sole member—including saved transcripts, audio recordings, and
+                      AI reports—is permanently deleted.
+                    </li>
+                    <li>
+                      If a sole-member workspace has an active paid subscription, it is automatically canceled so you
+                      will not be billed again.
+                    </li>
+                    <li>If you belong to a shared team workspace with other members, you are removed from that team.</li>
+                  </ul>
+                </div>
+
+                <form onSubmit={handleDeleteAccount} className="max-w-md space-y-3">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="delete-account-password">Current password</Label>
+                    <Input
+                      id="delete-account-password"
+                      type="password"
+                      autoComplete="current-password"
+                      value={deletePassword}
+                      onChange={(e) => setDeletePassword(e.target.value)}
+                      placeholder="Enter your password"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="delete-account-confirm">
+                      Type <code>DELETE</code> to confirm
+                    </Label>
+                    <Input
+                      id="delete-account-confirm"
+                      value={deleteConfirmText}
+                      onChange={(e) => setDeleteConfirmText(e.target.value)}
+                      placeholder="DELETE"
+                      autoCapitalize="characters"
+                      required
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    variant="destructive"
+                    disabled={
+                      deletingAccount ||
+                      !deletePassword ||
+                      deleteConfirmText.trim().toUpperCase() !== 'DELETE'
+                    }
+                  >
+                    {deletingAccount ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Deleting account…
+                      </>
+                    ) : (
+                      'Permanently delete my account'
+                    )}
+                  </Button>
+                </form>
               </CardContent>
             </Card>
           )}

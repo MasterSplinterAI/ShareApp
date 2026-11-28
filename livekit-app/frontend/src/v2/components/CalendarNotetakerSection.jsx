@@ -4,6 +4,7 @@ import { format } from 'date-fns';
 import { Calendar, CalendarCheck2, Check, Copy, Plus, RefreshCw, Unlink, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { v2Notetaker } from '../../services/apiV2';
+import { isIosNativeApp, openIosOAuthSession } from '../../lib/nativePlatform';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
@@ -127,9 +128,14 @@ export function CalendarNotetakerSection({ onUpdated }) {
   const handleConnectCalendar = async (provider = 'google_calendar') => {
     setConnectingProvider(provider);
     try {
-      const res = await v2Notetaker.connectCalendarUrl(provider);
+      const onIos = isIosNativeApp();
+      const res = await v2Notetaker.connectCalendarUrl(provider, onIos ? { returnTo: 'ios' } : {});
       if (res?.url) {
-        window.location.assign(res.url);
+        if (onIos) {
+          openIosOAuthSession(res.url, 'lalia');
+        } else {
+          window.location.assign(res.url);
+        }
         return;
       }
       toast.error('Could not start calendar connection');

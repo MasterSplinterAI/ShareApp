@@ -5,7 +5,7 @@ import { MarketingFooter } from '../marketing/MarketingFooter';
 import LaliaSupportLauncher from '../../v2/components/LaliaSupportLauncher';
 
 const COMPANY_LEGAL_NAME = 'Oracle Orchestration LLC';
-const LAST_UPDATED = 'November 11, 2026';
+const LAST_UPDATED = 'November 28, 2026';
 const CONTACT_EMAIL = 'hello@lalia.cloud';
 
 function Section({ title, children }) {
@@ -59,9 +59,18 @@ export default function PrivacyPage() {
               delete saved transcripts through the Service.
             </li>
             <li>
-              <span className="font-medium text-foreground">Usage and cost telemetry.</span> We collect usage data
-              such as feature usage, participant-minutes, and service-cost metrics to operate billing, enforce plan
-              limits, and improve the Service.
+              <span className="font-medium text-foreground">Optional audio recordings and calendar sync.</span> Live
+              meeting audio and video are not recorded unless a host explicitly starts room recording or dispatches /
+              enables the Lalia AI Notetaker for an external Zoom, Google Meet, Microsoft Teams, or Webex call (with an
+              in-call recording notice). If you connect Google Calendar or Microsoft Outlook for Notetaker scheduling,
+              we access read-only upcoming calendar event titles, times, attendee emails, and meeting links solely to
+              display and schedule your opted-in Notetaker sessions.
+            </li>
+            <li>
+              <span className="font-medium text-foreground">Usage, device push tokens, and cost telemetry.</span> We
+              collect usage data such as feature usage, participant-minutes, service-cost metrics, and optional mobile
+              push/VoIP notification tokens (when you grant permission on iOS or web) to deliver incoming call alerts,
+              operate billing, enforce plan limits, and improve the Service.
             </li>
             <li>
               <span className="font-medium text-foreground">Payment information.</span> Payments are handled by our
@@ -107,11 +116,16 @@ export default function PrivacyPage() {
 
         <Section title="4. Data Retention">
           <p>
-            Meeting audio and video are processed in real time and are not recorded by the Service. Transcript saving
-            is on by default for new calls and meetings and can be turned off by the host. Saved text remains until
-            deleted; hosts and organization admins can delete stored transcripts through the Service. Account information is retained while your account is active; when you
-            delete your account, we delete or anonymize your personal information within a reasonable period, except
-            where retention is required for legal, billing, or security purposes.
+            By default, live meeting audio and video streams are processed transiently in real time and are not stored.
+            When a host explicitly starts room audio recording or schedules an AI Notetaker bot, the resulting audio
+            recording (MP3) is stored in encrypted cloud object storage so participants with access can replay the
+            meeting and refine transcripts. Transcript saving is on by default for new calls and meetings and can be
+            turned off by the host. Saved transcripts and optional recordings remain until deleted; hosts and
+            organization admins can delete stored transcripts and meetings through the Service. Account information is
+            retained while your account is active; when you delete your account (via <strong>Settings → Delete account</strong>{' '}
+            in the web or iOS app, or by contacting us), we delete or anonymize your personal information and personal
+            workspace data immediately, except where limited retention is required for legal, billing, or security
+            purposes.
           </p>
           <p>
             Encrypted recovery backups may retain copies of deleted information until those backups expire.
@@ -120,17 +134,38 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="5. How We Share Information">
-          <p>We share information only with service providers that help us operate the Service, including:</p>
-          <ul className="list-disc space-y-1 pl-6">
-            <li>Hosting and infrastructure providers that run the Service and real-time media;</li>
-            <li>Speech-to-text and translation providers that process meeting audio to generate captions and translations;</li>
-            <li>Our payment processor, for subscription billing.</li>
+        <Section title="5. How We Share Information & Third-Party AI Processing">
+          <p>
+            We share information only with vetted service providers and AI processors necessary to deliver the features
+            you initiate in the Service, including:
+          </p>
+          <ul className="list-disc space-y-1.5 pl-6">
+            <li>
+              <span className="font-medium text-foreground">Real-time media &amp; cloud hosting (LiveKit &amp; AWS):</span>{' '}
+              transports encrypted live audio/video streams and stores encrypted workspace files and optional recordings;
+            </li>
+            <li>
+              <span className="font-medium text-foreground">
+                Speech-to-text, live translation, and AI summaries (xAI &amp; Deepgram):
+              </span>{' '}
+              processes meeting audio and transcript text to generate live captions, real-time voice translations, and
+              host-requested AI meeting summaries or transcript cleanup;
+            </li>
+            <li>
+              <span className="font-medium text-foreground">External meeting bot infrastructure (Recall.ai):</span>{' '}
+              used only when you explicitly dispatch a Notetaker bot to an external meeting link or opt in via Calendar
+              Sync;
+            </li>
+            <li>
+              <span className="font-medium text-foreground">Payment &amp; email delivery (Stripe &amp; Resend):</span>{' '}
+              processes subscription billing and transactional notifications.
+            </li>
           </ul>
           <p>
-            These providers process data on our behalf under contractual obligations. We may also disclose information
-            if required by law, to protect our rights or the safety of users, or in connection with a merger,
-            acquisition, or sale of assets (with notice where required).
+            These third-party providers process data solely on our instructions under contractual confidentiality and
+            data-protection obligations and do not sell your personal information. We may also disclose information if
+            required by law, to protect our rights or the safety of users, or in connection with a merger, acquisition,
+            or sale of assets (with notice where required).
           </p>
         </Section>
 
@@ -143,11 +178,12 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="7. Your Rights">
+        <Section title="7. Your Rights & Account Deletion">
           <p>
             Depending on where you live, you may have rights to access, correct, export, or delete your personal
-            information, and to object to or restrict certain processing. You can manage much of your data directly in
-            the Service (including deleting stored transcripts), or contact us at{' '}
+            information, and to object to or restrict certain processing. You can permanently delete your account and
+            personal workspace data at any time directly inside the app under <strong>Settings → Delete account</strong>,
+            delete individual meetings or transcripts from your workspace, or contact us at{' '}
             <a className="rounded-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
             </a>{' '}

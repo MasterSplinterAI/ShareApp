@@ -8,6 +8,7 @@ const { sendPasswordResetEmail } = require('../../lib/passwordReset');
 const { PERSONAL, TEAM, normalizeAccountTypeHint, resolveNewWorkspace } = require('../../lib/v2Workspace');
 const { getPrefs, setSignupPrefs, updatePrefs } = require('../../lib/communicationPrefs');
 const { queueContact, customerMutation } = require('../../lib/opsOutbox');
+const { deleteUserAccount } = require('../../lib/v2AccountDeletion');
 
 function emailValid(email) {
   return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -457,6 +458,23 @@ router.patch('/me', requireV2Auth, async (req, res) => {
   } catch (e) {
     console.error('[v2/auth/me PATCH]', e);
     res.status(500).json({ error: 'Failed' });
+  }
+});
+
+router.delete('/me', requireV2Auth, async (req, res) => {
+  try {
+    const result = await deleteUserAccount({
+      userId: req.v2Auth.userId,
+      currentPassword: req.body?.currentPassword,
+      confirmText: req.body?.confirmText,
+    });
+    if (!result.ok) {
+      return res.status(result.status || 400).json({ error: result.error });
+    }
+    res.json(result);
+  } catch (e) {
+    console.error('[v2/auth/me DELETE]', e);
+    res.status(500).json({ error: 'Failed to delete account' });
   }
 });
 

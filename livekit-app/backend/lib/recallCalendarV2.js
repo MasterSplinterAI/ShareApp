@@ -162,18 +162,20 @@ function buildMicrosoftClientAssertion({
   return `${unsignedToken}.${signature}`;
 }
 
-function mintCalendarOAuthState({ userId, orgId, provider = 'google_calendar' }) {
+function mintCalendarOAuthState({ userId, orgId, provider = 'google_calendar', returnTo = 'web' }) {
   const jwtSecret = String(process.env.JWT_SECRET_V2 || '').trim();
   if (!jwtSecret) {
     throw new Error('JWT_SECRET_V2 is required for Calendar OAuth state signing');
   }
   const normalizedProvider = normalizeCalendarPlatform(provider, 'google_calendar');
+  const normalizedReturnTo = returnTo === 'ios' ? 'ios' : 'web';
   const token = jwt.sign(
     {
       purpose: 'recall_calendar_oauth',
       userId: String(userId),
       orgId: String(orgId),
       provider: normalizedProvider,
+      returnTo: normalizedReturnTo,
     },
     jwtSecret,
     { expiresIn: '15m' }
@@ -196,6 +198,7 @@ function verifyCalendarOAuthState(rawState) {
       userId: String(payload.userId),
       orgId: String(payload.orgId),
       provider: normalizeCalendarPlatform(payload.provider, 'google_calendar'),
+      returnTo: payload.returnTo === 'ios' ? 'ios' : 'web',
     };
   } catch {
     return null;
@@ -214,7 +217,7 @@ function normalizeBaseUrl(raw) {
     .replace(/\/+$/, '');
 }
 
-function buildGoogleCalendarConnectUrl({ userId, orgId, publicBaseUrl } = {}) {
+function buildGoogleCalendarConnectUrl({ userId, orgId, publicBaseUrl, returnTo = 'web' } = {}) {
   if (!isGoogleCalendarOAuthConfigured()) {
     return { ok: false, status: 503, error: 'Google Calendar OAuth is not configured on this server.' };
   }
@@ -235,11 +238,14 @@ function buildGoogleCalendarConnectUrl({ userId, orgId, publicBaseUrl } = {}) {
   authUrl.searchParams.set('access_type', 'offline');
   authUrl.searchParams.set('prompt', 'select_account consent');
   authUrl.searchParams.set('include_granted_scopes', 'false');
-  authUrl.searchParams.set('state', mintCalendarOAuthState({ userId, orgId, provider: 'google_calendar' }));
+  authUrl.searchParams.set(
+    'state',
+    mintCalendarOAuthState({ userId, orgId, provider: 'google_calendar', returnTo })
+  );
   return { ok: true, provider: 'google_calendar', url: authUrl.toString() };
 }
 
-function buildMicrosoftOutlookConnectUrl({ userId, orgId, publicBaseUrl } = {}) {
+function buildMicrosoftOutlookConnectUrl({ userId, orgId, publicBaseUrl, returnTo = 'web' } = {}) {
   if (!isMicrosoftOutlookOAuthConfigured()) {
     return { ok: false, status: 503, error: 'Microsoft Outlook OAuth is not configured on this server.' };
   }
@@ -259,16 +265,19 @@ function buildMicrosoftOutlookConnectUrl({ userId, orgId, publicBaseUrl } = {}) 
     'offline_access openid email https://graph.microsoft.com/Calendars.Read'
   );
   authUrl.searchParams.set('prompt', 'select_account');
-  authUrl.searchParams.set('state', mintCalendarOAuthState({ userId, orgId, provider: 'microsoft_outlook' }));
+  authUrl.searchParams.set(
+    'state',
+    mintCalendarOAuthState({ userId, orgId, provider: 'microsoft_outlook', returnTo })
+  );
   return { ok: true, provider: 'microsoft_outlook', url: authUrl.toString() };
 }
 
-function buildCalendarConnectUrl({ provider = 'google_calendar', userId, orgId, publicBaseUrl } = {}) {
+function buildCalendarConnectUrl({ provider = 'google_calendar', userId, orgId, publicBaseUrl, returnTo = 'web' } = {}) {
   const normalized = normalizeCalendarPlatform(provider, 'google_calendar');
   if (normalized === 'microsoft_outlook') {
-    return buildMicrosoftOutlookConnectUrl({ userId, orgId, publicBaseUrl });
+    return buildMicrosoftOutlookConnectUrl({ userId, orgId, publicBaseUrl, returnTo });
   }
-  return buildGoogleCalendarConnectUrl({ userId, orgId, publicBaseUrl });
+  return buildGoogleCalendarConnectUrl({ userId, orgId, publicBaseUrl, returnTo });
 }
 
 async function completeLaliaCalendarOAuth(
@@ -276,15 +285,16 @@ async function completeLaliaCalendarOAuth(
   { publicBaseUrl, fetchImpl = global.fetch, retryOptions } = {}
 ) {
   const baseUrl = normalizeBaseUrl(publicBaseUrl);
+  const verified = verifyCalendarOAuthState(query.state);
+  const appPrefix = verified?.returnTo === 'ios' ? 'lalia://' : `${baseUrl}/`;
   const failRedirect = (reason, provider = null) => {
     const provParam = provider ? `&provider=${encodeURIComponent(provider)}` : '';
     return {
       ok: true,
-      redirectUrl: `${baseUrl}/v2/app/notetaker?calendar_error=${encodeURIComponent(reason)}${provParam}`,
+      redirectUrl: `${appPrefix}v2/app/notetaker?calendar_error=${encodeURIComponent(reason)}${provParam}`,
     };
   };
 
-  const verified = verifyCalendarOAuthState(query.state);
   if (!verified) {
     return failRedirect('invalid_or_expired_state');
   }
@@ -426,7 +436,7 @@ async function completeLaliaCalendarOAuth(
     await syncCalendarEventsFromRecall(calData.id, { fetchImpl, retryOptions }).catch(() => {});
   }
   const providerSuffix = provider === 'microsoft_outlook' ? '&provider=microsoft_outlook' : '';
-  return { ok: true, redirectUrl: `${baseUrl}/v2/app/notetaker?calendar=connected${providerSuffix}` };
+  return { ok: true, redirectUrl: `${appPrefix}v2/app/notetaker?calendar=connected${providerSuffix}` };
 }
 
 function extractOrganizerEmail(raw) {

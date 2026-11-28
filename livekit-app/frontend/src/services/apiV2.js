@@ -94,6 +94,7 @@ export const v2Auth = {
   switchWorkspace: (orgId) => apiV2.post('/auth/switch-workspace', { orgId }).then((r) => r.data),
   patchMe: (body) => apiV2.patch('/auth/me', body).then((r) => r.data),
   changePassword: (body) => apiV2.post('/auth/change-password', body).then((r) => r.data),
+  deleteAccount: (body) => apiV2.delete('/auth/me', { data: body }).then((r) => r.data),
   communicationPrefs: () => apiV2.get('/auth/communication-prefs').then((r) => r.data),
   updateCommunicationPrefs: (body) => apiV2.patch('/auth/communication-prefs', body).then((r) => r.data),
 };
@@ -255,22 +256,24 @@ export const v2Billing = {
         params: opts.reconcile ? { reconcile: '1' } : undefined,
       })
       .then((r) => r.data),
-  checkout: (planId, billingInterval) =>
+  checkout: (planId, billingInterval, opts = {}) =>
     apiV2
       .post('/billing/checkout', {
         planId,
         ...(billingInterval ? { billingInterval } : {}),
+        ...(opts.returnTo ? { returnTo: opts.returnTo } : {}),
       })
       .then((r) => r.data),
-  changePlan: async (planId, subscription, billingInterval) => {
+  changePlan: async (planId, subscription, billingInterval, opts = {}) => {
     const terminal = ['canceled', 'cancelled', 'incomplete_expired'].includes(String(subscription?.status || '').toLowerCase());
-    if (subscription?.stripe_subscription_id && !terminal) return v2Billing.portal();
+    const portalBody = opts.returnTo ? { returnTo: opts.returnTo } : {};
+    if (subscription?.stripe_subscription_id && !terminal) return v2Billing.portal(portalBody);
     try {
-      return await v2Billing.checkout(planId, billingInterval);
+      return await v2Billing.checkout(planId, billingInterval, opts);
     } catch (error) {
       // Another checkout may have completed since this page loaded.
       if (error.response?.status === 409 && error.response?.data?.code === 'subscription_exists') {
-        return v2Billing.portal();
+        return v2Billing.portal(portalBody);
       }
       throw error;
     }
@@ -425,8 +428,13 @@ export const v2Notetaker = {
   getSession: (id) => apiV2.get(`/notetaker/sessions/${encodeURIComponent(id)}`).then((r) => r.data),
   stopSession: (id) => apiV2.post(`/notetaker/sessions/${encodeURIComponent(id)}/stop`, {}).then((r) => r.data),
   calendars: () => apiV2.get('/notetaker/calendars').then((r) => r.data),
-  connectCalendarUrl: (provider = 'google_calendar') =>
-    apiV2.post('/notetaker/calendars/connect-url', { provider }).then((r) => r.data),
+  connectCalendarUrl: (provider = 'google_calendar', opts = {}) =>
+    apiV2
+      .post('/notetaker/calendars/connect-url', {
+        provider,
+        ...(opts.returnTo ? { returnTo: opts.returnTo } : {}),
+      })
+      .then((r) => r.data),
   patchCalendar: (id, body) =>
     apiV2.patch(`/notetaker/calendars/${encodeURIComponent(id)}`, body).then((r) => r.data),
   syncCalendar: (id) => apiV2.post(`/notetaker/calendars/${encodeURIComponent(id)}/sync`, {}).then((r) => r.data),

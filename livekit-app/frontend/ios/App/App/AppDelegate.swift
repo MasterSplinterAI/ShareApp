@@ -7,8 +7,128 @@ import UserNotifications
 import AVFoundation
 import AudioToolbox
 import MediaPlayer
+import StoreKit
+import AuthenticationServices
+import Network
 
 final class LaliaBridgeViewController: CAPBridgeViewController {
+    private let pathMonitor = NWPathMonitor()
+    private let monitorQueue = DispatchQueue(label: "cloud.lalia.app.network")
+    private var offlineOverlay: UIView?
+    private var hasLoadedOnce = false
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor(red: 9.0 / 255.0, green: 13.0 / 255.0, blue: 22.0 / 255.0, alpha: 1.0)
+        setupOfflineOverlay()
+        startNetworkMonitoring()
+    }
+
+    deinit {
+        pathMonitor.cancel()
+    }
+
+    private func setupOfflineOverlay() {
+        let container = UIView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+        container.backgroundColor = UIColor(red: 9.0 / 255.0, green: 13.0 / 255.0, blue: 22.0 / 255.0, alpha: 0.98)
+        container.isHidden = true
+
+        let card = UIStackView()
+        card.axis = .vertical
+        card.alignment = .center
+        card.spacing = 14
+        card.translatesAutoresizingMaskIntoConstraints = false
+
+        let iconView = UIImageView(image: UIImage(systemName: "wifi.slash"))
+        iconView.tintColor = UIColor.systemBlue
+        iconView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 38, weight: .semibold)
+
+        let titleLabel = UILabel()
+        titleLabel.text = "No Internet Connection"
+        titleLabel.font = UIFont.systemFont(ofSize: 20, weight: .semibold)
+        titleLabel.textColor = .white
+        titleLabel.textAlignment = .center
+
+        let bodyLabel = UILabel()
+        bodyLabel.text = "Lalia needs an active internet connection for live voice translation, calls, and meeting rooms."
+        bodyLabel.font = UIFont.systemFont(ofSize: 14, weight: .regular)
+        bodyLabel.textColor = UIColor(white: 0.72, alpha: 1.0)
+        bodyLabel.textAlignment = .center
+        bodyLabel.numberOfLines = 0
+
+        let retryBtn = UIButton(type: .system)
+        retryBtn.setTitle("Try Again", for: .normal)
+        retryBtn.setTitleColor(.white, for: .normal)
+        retryBtn.titleLabel?.font = UIFont.systemFont(ofSize: 15, weight: .semibold)
+        retryBtn.backgroundColor = UIColor.systemBlue
+        retryBtn.layer.cornerRadius = 10
+        retryBtn.contentEdgeInsets = UIEdgeInsets(top: 11, left: 24, bottom: 11, right: 24)
+        retryBtn.addTarget(self, action: #selector(handleRetryTap), for: .touchUpInside)
+
+        card.addArrangedSubview(iconView)
+        card.addArrangedSubview(titleLabel)
+        card.addArrangedSubview(bodyLabel)
+        card.addArrangedSubview(retryBtn)
+
+        container.addSubview(card)
+        view.addSubview(container)
+
+        NSLayoutConstraint.activate([
+            container.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            container.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            container.topAnchor.constraint(equalTo: view.topAnchor),
+            container.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            card.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+            card.centerYAnchor.constraint(equalTo: container.centerYAnchor),
+            card.leadingAnchor.constraint(greaterThanOrEqualTo: container.leadingAnchor, constant: 32),
+            card.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -32)
+        ])
+
+        self.offlineOverlay = container
+    }
+
+    private func startNetworkMonitoring() {
+        pathMonitor.pathUpdateHandler = { [weak self] path in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                let online = (path.status == .satisfied)
+                if online {
+                    let wasVisible = !(self.offlineOverlay?.isHidden ?? true)
+                    self.offlineOverlay?.isHidden = true
+                    if wasVisible || (!self.hasLoadedOnce && self.webView?.url == nil) {
+                        self.reloadAppRoot()
+                    }
+                    self.hasLoadedOnce = true
+                } else if !self.hasLoadedOnce {
+                    self.offlineOverlay?.isHidden = false
+                    if let overlay = self.offlineOverlay {
+                        self.view.bringSubviewToFront(overlay)
+                    }
+                }
+            }
+        }
+        pathMonitor.start(queue: monitorQueue)
+    }
+
+    @objc private func handleRetryTap() {
+        if pathMonitor.currentPath.status == .satisfied {
+            offlineOverlay?.isHidden = true
+            reloadAppRoot()
+        } else {
+            reloadAppRoot()
+        }
+    }
+
+    private func reloadAppRoot() {
+        guard let wv = self.webView else { return }
+        if wv.url != nil {
+            wv.reload()
+        } else if let target = URL(string: "https://lalia.cloud/v2/app") {
+            wv.load(URLRequest(url: target))
+        }
+    }
+
     override func webViewConfiguration(for instanceConfiguration: InstanceConfiguration) -> WKWebViewConfiguration {
         let config = super.webViewConfiguration(for: instanceConfiguration)
         config.allowsInlineMediaPlayback = true
@@ -34,18 +154,20 @@ final class LaliaBridgeViewController: CAPBridgeViewController {
     }
 }
 
-final class LaliaCallManager: NSObject, WKScriptMessageHandler, PKPushRegistryDelegate, CXProviderDelegate, UNUserNotificationCenterDelegate {
+final class LaliaCallManager: NSObject, WKScriptMessageHandler, PKPushRegistryDelegate, CXProviderDelegate, UNUserNotificationCenterDelegate, ASWebAuthenticationPresentationContextProviding {
     static let shared = LaliaCallManager()
 
     private let prefsAuthTokenKey = "lalia_v2_auth_token"
     private let prefsVoipTokenKey = "lalia_ios_voip_token"
     private let prefsApnsTokenKey = "lalia_ios_apns_token"
+    private let prefsStorefrontKey = "lalia_ios_storefront_country"
     private let apiBaseUrl = "https://lalia.cloud/api/v2"
 
     private weak var webView: WKWebView?
     private var voipRegistry: PKPushRegistry?
     private var callProvider: CXProvider?
     private let callController = CXCallController()
+    private var activeAuthSession: ASWebAuthenticationSession?
 
     private var pollTimer: Timer?
     private var inLiveRoom: Bool = false
@@ -69,9 +191,34 @@ final class LaliaCallManager: NSObject, WKScriptMessageHandler, PKPushRegistryDe
         setupCallKit()
         setupNotifications()
         setupVoipPushKit()
+        setupStorefrontObserver()
         setupLifecycleObservers()
         startCallPolling()
         sendDebugBeacon(event: "native_start", detail: [:])
+    }
+
+    private func setupStorefrontObserver() {
+        if #available(iOS 15.0, *) {
+            Task { [weak self] in
+                if let current = await Storefront.current {
+                    await MainActor.run {
+                        self?.updateStorefrontCountry(current.countryCode)
+                    }
+                }
+                for await updated in Storefront.updates {
+                    await MainActor.run {
+                        self?.updateStorefrontCountry(updated.countryCode)
+                    }
+                }
+            }
+        }
+    }
+
+    private func updateStorefrontCountry(_ countryCode: String) {
+        let clean = countryCode.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        guard !clean.isEmpty else { return }
+        UserDefaults.standard.set(clean, forKey: prefsStorefrontKey)
+        syncTokensToWebView()
     }
 
     private func clearNowPlayingInfo() {
@@ -111,6 +258,19 @@ final class LaliaCallManager: NSObject, WKScriptMessageHandler, PKPushRegistryDe
             },
             requestNotificationPermission: function() {
               post({ action: 'requestNotificationPermission' });
+            },
+            clearAuthToken: function() {
+              post({ action: 'clearAuthToken' });
+            },
+            openExternalUrl: function(url) {
+              post({ action: 'openExternalUrl', url: String(url || '') });
+            },
+            openAuthSession: function(url, callbackScheme) {
+              post({
+                action: 'openAuthSession',
+                url: String(url || ''),
+                callbackScheme: String(callbackScheme || 'lalia')
+              });
             }
           };
         })();
@@ -333,7 +493,8 @@ final class LaliaCallManager: NSObject, WKScriptMessageHandler, PKPushRegistryDe
     private func syncTokensToWebView() {
         let voip = UserDefaults.standard.string(forKey: prefsVoipTokenKey) ?? ""
         let apns = UserDefaults.standard.string(forKey: prefsApnsTokenKey) ?? ""
-        guard !voip.isEmpty || !apns.isEmpty else { return }
+        let storefront = UserDefaults.standard.string(forKey: prefsStorefrontKey) ?? ""
+        guard !voip.isEmpty || !apns.isEmpty || !storefront.isEmpty else { return }
         let bundleId = Bundle.main.bundleIdentifier ?? "cloud.lalia.app"
         let env = currentEnvironment
 
@@ -342,7 +503,8 @@ final class LaliaCallManager: NSObject, WKScriptMessageHandler, PKPushRegistryDe
           voipToken: "\(voip)",
           apnsToken: "\(apns)",
           bundleId: "\(bundleId)",
-          environment: "\(env)"
+          environment: "\(env)",
+          storefrontCountry: "\(storefront)"
         };
         window.dispatchEvent(new CustomEvent('lalia:ios-push-tokens', { detail: window.__laliaIosTokens }));
         """
@@ -830,8 +992,62 @@ final class LaliaCallManager: NSObject, WKScriptMessageHandler, PKPushRegistryDe
             }
             requestNotificationPermission()
             uploadIosTokensToBackend()
+        case "clearAuthToken":
+            UserDefaults.standard.removeObject(forKey: prefsAuthTokenKey)
+            endAllActiveCallKitCalls()
+        case "openExternalUrl":
+            if let raw = body["url"] as? String, let target = URL(string: raw) {
+                DispatchQueue.main.async {
+                    UIApplication.shared.open(target, options: [:], completionHandler: nil)
+                }
+            }
+        case "openAuthSession":
+            if let raw = body["url"] as? String, let target = URL(string: raw) {
+                let scheme = (body["callbackScheme"] as? String) ?? "lalia"
+                startOAuthSession(url: target, callbackScheme: scheme)
+            }
         default:
             break
+        }
+    }
+
+    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        if let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene,
+           let win = scene.windows.first(where: { $0.isKeyWindow }) ?? scene.windows.first {
+            return win
+        }
+        return ASPresentationAnchor()
+    }
+
+    private func startOAuthSession(url: URL, callbackScheme: String) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            self.activeAuthSession?.cancel()
+            let session = ASWebAuthenticationSession(
+                url: url,
+                callbackURLScheme: callbackScheme
+            ) { [weak self] callbackUrl, _ in
+                self?.activeAuthSession = nil
+                if let cb = callbackUrl {
+                    self?.handleIncomingDeepLink(cb)
+                }
+            }
+            session.presentationContextProvider = self
+            session.prefersEphemeralWebBrowserSession = false
+            self.activeAuthSession = session
+            session.start()
+        }
+    }
+
+    func handleIncomingDeepLink(_ url: URL) {
+        let escaped = url.absoluteString.replacingOccurrences(of: "\"", with: "\\\"")
+        let js = """
+        window.dispatchEvent(new CustomEvent('lalia:ios-call-navigate', {
+          detail: { url: "\(escaped)", joinUrl: "\(escaped)" }
+        }));
+        """
+        DispatchQueue.main.async { [weak self] in
+            self?.webView?.evaluateJavaScript(js, completionHandler: nil)
         }
     }
 }

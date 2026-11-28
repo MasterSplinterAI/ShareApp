@@ -6,6 +6,7 @@ import HomeScreen from './components/HomeScreen'
 import ErrorBoundary from './components/ErrorBoundary'
 import DomTranslationFallback from './components/DomTranslationFallback'
 import NativeAppBridge from './components/NativeAppBridge'
+import { isNativeApp } from './lib/nativePlatform'
 import { lazyWithRetry } from './lib/lazyWithRetry'
 
 const MeetingRoom = lazyWithRetry(() => import('./components/MeetingRoom'), 'MeetingRoom')
@@ -113,6 +114,14 @@ function RouteFallback() {
   )
 }
 
+function RootRoute() {
+  if (isNativeApp()) {
+    const hasToken = typeof localStorage !== 'undefined' && Boolean(localStorage.getItem('v2_token'));
+    return <Navigate to={hasToken ? '/v2/app' : '/v2/login'} replace />;
+  }
+  return <HomeScreen />;
+}
+
 function App() {
   const location = useLocation();
 
@@ -181,7 +190,7 @@ function App() {
             <Route path="superadmin/*" element={<SuperAdminRedirect />} />
           </Route>
         </Route>
-        <Route path="/" element={<HomeScreen />} />
+        <Route path="/" element={<RootRoute />} />
         <Route path="/login" element={<SearchAwareRedirect to="/v2/login" />} />
         <Route path="/signup" element={<SearchAwareRedirect to="/v2/signup" />} />
         <Route path="/reset-password" element={<SearchAwareRedirect to="/v2/reset-password" />} />

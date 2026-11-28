@@ -28,6 +28,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         SceneDelegateProxy.shared.scene(scene, openURLContexts: URLContexts)
+        if let firstUrl = URLContexts.first?.url {
+            LaliaCallManager.shared.handleIncomingDeepLink(firstUrl)
+        }
     }
 
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {

@@ -148,7 +148,7 @@ router.post('/checkout', requireV2Auth, async (req, res) => {
     if (!['owner', 'admin'].includes(req.v2Auth.role)) {
       return res.status(403).json({ error: 'Forbidden' });
     }
-    const { planId, billingInterval: rawInterval } = req.body || {};
+    const { planId, billingInterval: rawInterval, returnTo } = req.body || {};
     if (!planId || typeof planId !== 'string') {
       return res.status(400).json({ error: 'planId required' });
     }
@@ -235,14 +235,21 @@ router.post('/checkout', requireV2Auth, async (req, res) => {
       }
     }
     const base = frontendBaseUrl();
+    const isIosReturn = returnTo === 'ios';
+    const successUrl = isIosReturn
+      ? `${base}/api/v2/billing/ios-return?billing=success`
+      : `${base}/v2/app/settings?section=billing&billing=success`;
+    const cancelUrl = isIosReturn
+      ? `${base}/api/v2/billing/ios-return?billing=cancel`
+      : `${base}/v2/app/settings?section=billing&billing=cancel`;
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       // Delayed-payment methods need a separate fulfillment policy before enabling.
       payment_method_types: ['card'],
       customer: customerId,
       line_items: [{ price: targetPriceId, quantity: 1 }],
-      success_url: `${base}/v2/app/settings?section=billing&billing=success`,
-      cancel_url: `${base}/v2/app/settings?section=billing&billing=cancel`,
+      success_url: successUrl,
+      cancel_url: cancelUrl,
       metadata: { org_id: req.v2Auth.orgId, plan_id: planId, billing_interval: billingInterval },
       subscription_data: {
         metadata: { org_id: req.v2Auth.orgId, plan_id: planId, billing_interval: billingInterval },
@@ -282,8 +289,11 @@ router.post('/portal', requireV2Auth, async (req, res) => {
     }
     const stripe = getStripeClient(settings);
     const base = frontendBaseUrl();
-    const { flow } = req.body || {};
-    const returnUrl = `${base}/v2/app/settings?section=billing&billing=portal`;
+    const { flow, returnTo } = req.body || {};
+    const returnUrl =
+      returnTo === 'ios'
+        ? `${base}/api/v2/billing/ios-return?billing=portal`
+        : `${base}/v2/app/settings?section=billing&billing=portal`;
     const sessionParams = {
       customer: sub.stripe_customer_id,
       return_url: returnUrl,
@@ -433,6 +443,35 @@ router.post('/settle-overages', requireV2Auth, async (req, res) => {
     console.error('[v2/billing/settle-overages]', e);
     res.status(500).json({ error: 'Settlement failed' });
   }
+});
+
+router.get('/ios-return', (req, res) => {
+  const allowed = new Set(['success', 'cancel', 'portal']);
+  const billing = allowed.has(String(req.query?.billing || '')) ? String(req.query.billing) : 'portal';
+  const deepLink = `lalia://v2/app/settings?section=billing&billing=${encodeURIComponent(billing)}`;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Returning to Lalia…</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #090d16; color: #f8fafc; padding: 24px; text-align: center; }
+    .card { max-width: 360px; background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 28px 24px; }
+    a { display: inline-block; margin-top: 16px; background: #2563eb; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 10px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.5; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 style="margin:0;font-size:18px;">Billing updated</h2>
+    <p>Tap below if Lalia doesn't reopen automatically.</p>
+    <a href="${deepLink}">Return to Lalia</a>
+  </div>
+  <script>window.location.replace(${JSON.stringify(deepLink)});</script>
+</body>
+</html>`);
 });
 
 module.exports = router;

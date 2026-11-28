@@ -6,6 +6,7 @@ import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Button } from '../components/ui/button';
 import { useTranslation } from '../lib/i18n/I18nProvider';
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '../lib/supportEmail';
+import { isNativeApp, clearIosNativeAuth } from '../lib/nativePlatform';
 import V2AppShell from './components/V2AppShell';
 import LaliaSupportLauncher from './components/LaliaSupportLauncher';
 import { v2Auth } from '../services/apiV2';
@@ -34,20 +35,54 @@ export default function V2Layout() {
 
   const logout = () => {
     localStorage.removeItem('v2_token');
+    clearIosNativeAuth();
     navigate('/v2/login', { replace: true });
   };
 
   if (isPublicAuth) {
+    const native = isNativeApp();
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <MarketingNav />
+        {native ? (
+          <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 pt-[var(--safe-top)] backdrop-blur-md">
+            <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+              <span className="flex items-center gap-2 text-sm font-semibold tracking-tight">
+                <LayoutDashboard className="h-5 w-5 text-primary" />
+                Lalia
+              </span>
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher />
+                {location.pathname !== '/v2/login' && (
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link to="/v2/login">{t('nav.signIn')}</Link>
+                  </Button>
+                )}
+                {location.pathname !== '/v2/signup' && (
+                  <Button size="sm" asChild>
+                    <Link to="/v2/signup">{t('nav.startFree')}</Link>
+                  </Button>
+                )}
+              </div>
+            </div>
+          </header>
+        ) : (
+          <MarketingNav />
+        )}
         <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <Outlet />
         </main>
         <footer className="px-4 pb-12 text-center text-sm text-muted-foreground">
-          <a href={SUPPORT_MAILTO} className="underline underline-offset-4 hover:text-foreground">
-            {SUPPORT_EMAIL}
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">
+              Privacy
+            </Link>
+            <Link to="/terms" className="underline underline-offset-4 hover:text-foreground">
+              Terms
+            </Link>
+            <a href={SUPPORT_MAILTO} className="underline underline-offset-4 hover:text-foreground">
+              {SUPPORT_EMAIL}
+            </a>
+          </div>
         </footer>
         <LaliaSupportLauncher audience="public" />
       </div>
