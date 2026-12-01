@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate locale-prefixed marketing HTML + hreflang + sitemap entries.
+ * Generate locale-prefixed marketing HTML + hreflang + JSON-LD + sitemap entries.
  *
  * English stays unprefixed (`/`). Prefixed locales write under `public/{locale}/`.
  * Untranslated blog bodies keep English copy with canonical → English + noindex
@@ -16,7 +16,6 @@ import {
   MARKETING_ROUTES,
   BLOG_SLUGS,
   absoluteUrl,
-  localePath,
   hreflangTag,
   htmlLang,
 } from './config.mjs';
@@ -42,37 +41,158 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
+function stripTags(s) {
+  return String(s || '')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractFaqEntities(html) {
+  const faqMatch = html.match(/<div class="faq-list[^"]*">([\s\S]*?)<\/section>/i);
+  if (!faqMatch) return [];
+  const items = [];
+  const re = /<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/gi;
+  let m;
+  while ((m = re.exec(faqMatch[1])) !== null) {
+    const q = stripTags(m[1]);
+    const a = stripTags(m[2]);
+    if (q && a) {
+      items.push({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      });
+    }
+  }
+  return items;
+}
+
+function buildJsonLdForRoute(route, html, { locale, canonical, title, description }) {
+  if (route.id === 'home') {
+    const faqEntities = extractFaqEntities(html);
+    const graph = [
+      {
+        '@type': 'Organization',
+        '@id': `${ORIGIN}/#organization`,
+        name: 'Lalia',
+        url: `${ORIGIN}/`,
+        logo: `${ORIGIN}/icon-512.png`,
+        email: 'support@lalia.cloud',
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${ORIGIN}/#website`,
+        url: `${ORIGIN}/`,
+        name: 'Lalia',
+        inLanguage: htmlLang(locale),
+        publisher: { '@id': `${ORIGIN}/#organization` },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${ORIGIN}/#software`,
+        name: 'Lalia',
+        url: canonical,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web, iOS, Android',
+        description: description || stringsFor('en').descHome,
+        inLanguage: htmlLang(locale),
+        featureList: [
+          'Real-time phrase-level spoken voice translation and live bilingual captions across 61 languages',
+          '1-on-1 direct calling with native iOS CallKit incoming call alerts and zero-download browser guest links',
+          'External AI Meeting Notetaker for Zoom, Google Meet, Microsoft Teams, and Webex',
+          'Google Calendar and Microsoft Outlook automatic meeting sync',
+          'Opt-in cloud recordings, speaker-diarized transcripts, and AI summaries, decisions, and action items',
+        ],
+        offers: [
+          {
+            '@type': 'Offer',
+            name: 'Free',
+            price: '0',
+            priceCurrency: 'USD',
+            url: `${ORIGIN}/v2/signup`,
+            description: '60 participant-minutes and 60 translation minutes per month, no credit card required.',
+          },
+        ],
+      },
+    ];
+    if (faqEntities.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        mainEntity: faqEntities,
+      });
+    }
+    return { '@context': 'https://schema.org', '@graph': graph };
+  }
+
+  if (route.id === 'languages') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title || stringsFor(locale).titleLanguages,
+      description: description || stringsFor(locale).descLanguages,
+      url: canonical,
+      inLanguage: htmlLang(locale),
+      isPartOf: { '@type': 'WebSite', name: 'Lalia', url: `${ORIGIN}/` },
+    };
+  }
+
+  return null;
+}
+
 function buildHreflangBlock(enPath, { indexable = true } = {}) {
   const links = ALL_LOCALES.map((locale) => {
     const href = absoluteUrl(locale, enPath);
     return `<link rel="alternate" hreflang="${hreflangTag(locale)}" href="${href}" />`;
   });
   links.push(`<link rel="alternate" hreflang="x-default" href="${absoluteUrl('en', enPath)}" />`);
-  const canonicalLocale = 'en';
-  const canonical = absoluteUrl(canonicalLocale, enPath);
-  // Indexable locale pages canonical to themselves; thin blog posts canonical to English.
+  const canonical = absoluteUrl('en', enPath);
   return { links: links.join('\n'), defaultCanonical: canonical, indexable };
 }
 
-function injectHead(html, { locale, enPath, title, description, indexable, selfCanonical }) {
+function injectHead(html, { route, locale, enPath, title, description, indexable, selfCanonical }) {
   const { links } = buildHreflangBlock(enPath);
   const canonical = selfCanonical || absoluteUrl(locale === 'en' || indexable ? locale : 'en', enPath);
   const robots = indexable ? '' : '<meta name="robots" content="noindex,follow" />\n';
   const block = `${robots}<link rel="canonical" href="${canonical}" />\n${links}\n`;
 
   let out = html;
+  // Keep asset cache-buster aligned across home, blog, and languages shells
+  out = out.replace(/\/studio-assets\/elementor\.css\?v=launch03/g, '/studio-assets/elementor.css?v=launch04');
+  out = out.replace(/\/studio-assets\/elementor\.js\?v=launch03/g, '/studio-assets/elementor.js?v=launch04');
+
   out = out.replace(/<html\b([^>]*)>/i, (m, attrs) => {
     let next = attrs.replace(/\slang="[^"]*"/i, '');
     next = next.replace(/\sdata-mkt-locale="[^"]*"/i, '');
     return `<html${next} lang="${htmlLang(locale)}" data-mkt-locale="${locale}">`;
   });
 
-  // Refresh or insert title / description
+  // Strip prior generated SEO blocks AND any duplicate standalone canonical links before injecting fresh
+  out = out.replace(/\n?<!-- mkt-hreflang-begin -->[\s\S]*?<!-- mkt-hreflang-end -->\n?/g, '\n');
+  out = out.replace(/\n?<!-- mkt-jsonld-begin -->[\s\S]*?<!-- mkt-jsonld-end -->\n?/g, '\n');
+  out = out.replace(/\s*<link\s+rel=["']canonical["'][^>]*>\s*/gi, '\n');
+
+  // Refresh or insert title / description / OpenGraph tags
   if (title) {
     if (/<title>[^<]*<\/title>/i.test(out)) {
       out = out.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
     } else {
       out = out.replace(/<head[^>]*>/i, (h) => `${h}\n<title>${escapeHtml(title)}</title>`);
+    }
+    if (/<meta\s+property=["']og:title["'][^>]*>/i.test(out)) {
+      out = out.replace(
+        /<meta\s+property=["']og:title["']\s+content=["'][^"']*["']\s*\/?>/i,
+        `<meta property="og:title" content="${escapeHtml(title)}" />`
+      );
+    } else {
+      out = out.replace(/<\/head>/i, `<meta property="og:title" content="${escapeHtml(title)}" />\n</head>`);
     }
   }
   if (description) {
@@ -84,14 +204,41 @@ function injectHead(html, { locale, enPath, title, description, indexable, selfC
     } else {
       out = out.replace(/<head[^>]*>/i, (h) => `${h}\n<meta name="description" content="${escapeHtml(description)}" />`);
     }
+    if (/<meta\s+property=["']og:description["'][^>]*>/i.test(out)) {
+      out = out.replace(
+        /<meta\s+property=["']og:description["']\s+content=["'][^"']*["']\s*\/?>/i,
+        `<meta property="og:description" content="${escapeHtml(description)}" />`
+      );
+    } else {
+      out = out.replace(/<\/head>/i, `<meta property="og:description" content="${escapeHtml(description)}" />\n</head>`);
+    }
+  }
+  if (/<meta\s+property=["']og:url["'][^>]*>/i.test(out)) {
+    out = out.replace(
+      /<meta\s+property=["']og:url["']\s+content=["'][^"']*["']\s*\/?>/i,
+      `<meta property="og:url" content="${canonical}" />`
+    );
+  } else {
+    out = out.replace(/<\/head>/i, `<meta property="og:url" content="${canonical}" />\n</head>`);
+  }
+  if (!/<meta\s+name=["']twitter:card["'][^>]*>/i.test(out)) {
+    out = out.replace(/<\/head>/i, `<meta name="twitter:card" content="summary_large_image" />\n</head>`);
   }
 
-  // Strip prior generated SEO block markers then inject fresh
-  out = out.replace(/\n?<!-- mkt-hreflang-begin -->[\s\S]*?<!-- mkt-hreflang-end -->\n?/g, '\n');
   out = out.replace(
     /<head[^>]*>/i,
     (h) => `${h}\n<!-- mkt-hreflang-begin -->\n${block}<!-- mkt-hreflang-end -->`
   );
+
+  const jsonLd = buildJsonLdForRoute(route, out, { locale, canonical, title, description });
+  if (jsonLd) {
+    const safeJson = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+    out = out.replace(
+      /<\/head>/i,
+      `<!-- mkt-jsonld-begin -->\n<script type="application/ld+json">${safeJson}</script>\n<!-- mkt-jsonld-end -->\n</head>`
+    );
+  }
+
   return out;
 }
 
@@ -129,17 +276,21 @@ function applyChromeStrings(html, locale, route) {
 
   const replacements = [
     ['Experience Lalia', s.navExperience],
-    ['Why Lalia', s.navWhy],
+    ['>Products<', `>${s.navWhy}<`],
+    ['>Why Lalia<', `>${s.navWhy}<`],
+    ['>AI Notetaker<', `>${s.navNotetaker}<`],
     ['How it works', s.navHow],
     ['Pricing', s.navPricing],
     ['>Blog<', `>${s.navBlog}<`],
     ['>Languages<', `>${s.navLanguages}<`],
     ['Sign in', s.navSignIn],
+    ['>Live demo<', `>${s.navDemo}<`],
     ['Try the live demo', s.navDemo],
     ['Get started', s.navGetStarted],
     ['Start free', s.navStartFree],
     ['>Available after beta<', `>${s.paidAfterBeta}<`],
     ['Start talking for free', s.ctaStart],
+    ['Hear a live sample', s.ctaSee],
     ['See how it feels', s.ctaSee],
     ['A SMALLER WORLD. A BIGGER CONVERSATION.', s.heroEyebrow],
     ['A world of languages.<br>One human connection.', s.footerTag.replace('. ', '.<br>')],
@@ -203,7 +354,7 @@ function metaForRoute(route, locale) {
   if (route.id === 'languages') return { title: s.titleLanguages, description: s.descLanguages, indexable: true };
   if (route.id === 'blog-index') {
     return {
-      title: `${s.titleBlog} — Lalia`,
+      title: locale === 'en' ? s.titleBlog : `${s.titleBlog} — Lalia`,
       description: s.descHome,
       indexable: true,
     };
@@ -224,10 +375,11 @@ async function processRoute(route) {
   }
   const raw = await readFile(srcPath, 'utf8');
 
-  // Patch English source in place with hreflang (keeps content, adds SEO head)
+  // Patch English source in place with hreflang + JSON-LD + single canonical
   {
     const meta = metaForRoute(route, 'en');
     const enHtml = injectHead(raw, {
+      route,
       locale: 'en',
       enPath: route.enPath,
       title: meta.title,
@@ -244,6 +396,7 @@ async function processRoute(route) {
     html = applyChromeStrings(html, locale, route);
     html = rewriteInternalLinks(html, locale);
     html = injectHead(html, {
+      route,
       locale,
       enPath: route.enPath,
       title: meta.title,

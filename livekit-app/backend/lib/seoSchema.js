@@ -5,8 +5,12 @@ const { createSeoSchemaHost, injectSeoSchema, seoPagePath } = require('@rhule/op
 const schemaHost = createSeoSchemaHost('lalia', path.join(__dirname, '../uploads/.seo-schema.json'));
 const staticRoot = () => path.resolve(process.env.MARKETING_STATIC_ROOT || path.join(__dirname, '../../frontend'));
 
-async function serveSeoHtml(req, res, next, file) {
-  const schema = schemaHost.get(req.path);
+async function serveSeoHtml(req, res, next, file, fallbackPaths = []) {
+  let schema = schemaHost.get(req.path);
+  for (const candidate of fallbackPaths) {
+    if (schema) break;
+    schema = schemaHost.get(candidate);
+  }
   if (!schema) {
     return res.sendFile(file, { cacheControl: false }, error => {
       if (error?.status === 404) res.sendStatus(404);
@@ -22,16 +26,22 @@ async function serveSeoHtml(req, res, next, file) {
   }
 }
 
+const BARE_LOCALE_ROOT_RE = /^\/(?:de|es|fr|ja|pt|zh-CN)$/;
+
 function serveStaticMarketingPage(req, res, next) {
   let target;
   try { target = seoPagePath('lalia', req.path); }
   catch { return next(); }
-  if (target !== '/' && !req.path.endsWith('/') && !req.path.endsWith('/index.html')) {
+  // Bare locale roots (/es -> /es/) use trailing slash in canonicals & sitemap;
+  // subpages (/languages, /es/languages, /es/blog) canonicalize without trailing slash.
+  if (BARE_LOCALE_ROOT_RE.test(req.path)) {
     const queryIndex = req.originalUrl.indexOf('?');
     return res.redirect(301, target + '/' + (queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex)));
   }
   res.set('Cache-Control', 'no-store');
-  return serveSeoHtml(req, res, next, path.join(staticRoot(), target, 'index.html'));
+  const norm = target === '/' ? '/' : target.replace(/\/+$/, '');
+  const fallbacks = norm === '/' ? ['/'] : [norm, `${norm}/`];
+  return serveSeoHtml(req, res, next, path.join(staticRoot(), target, 'index.html'), fallbacks);
 }
 
 module.exports = { schemaHost, serveSeoHtml, serveStaticMarketingPage };

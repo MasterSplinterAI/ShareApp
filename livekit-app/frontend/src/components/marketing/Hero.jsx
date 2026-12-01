@@ -33,7 +33,7 @@ export function Hero() {
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground">
             <Globe2 className="h-3.5 w-3.5 text-primary" />
-            Live Bilingual Captions (30+ Languages)
+            Live Bilingual Captions (61 Languages)
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground">
             <Users className="h-3.5 w-3.5 text-primary" />
