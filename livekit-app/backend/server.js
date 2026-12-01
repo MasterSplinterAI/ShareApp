@@ -184,7 +184,10 @@ app.post('/api/marketing/transfer',require('./lib/marketingAuthority').marketing
 
 const { schemaHost, serveStaticMarketingPage } = require('./lib/seoSchema');
 app.get(/^\/(?:index\.html)?$/, serveStaticMarketingPage);
-app.get(/^\/(?:languages|(?:de|es|fr|ja|pt|zh-CN)(?:\/(?:languages|blog(?:\/[a-z0-9-]+)?))?)(?:\/index\.html|\/)?$/, serveStaticMarketingPage);
+app.get(
+  /^\/(?:languages|ai-meeting-notetaker|multilingual-video-calls|zoom-live-translation|google-meet-translation|microsoft-teams-translation|translate\/[a-z0-9-]+|(?:de|es|fr|ja|pt|zh-CN)(?:\/(?:languages|ai-meeting-notetaker|multilingual-video-calls|zoom-live-translation|google-meet-translation|microsoft-teams-translation|translate\/[a-z0-9-]+|blog(?:\/[a-z0-9-]+)?))?)(?:\/index\.html|\/)?$/,
+  serveStaticMarketingPage
+);
 
 // @rhule/marketing-kit — Admin console API + public SEO + Resend webhooks
 try {

@@ -198,6 +198,13 @@ function App() {
         <Route path="/app/*" element={<AppSubpathRedirect />} />
         <Route path="/blog" element={<BlogStaticRedirect />} />
         <Route path="/blog/*" element={<BlogStaticRedirect />} />
+        <Route path="/languages" element={<BlogStaticRedirect />} />
+        <Route path="/ai-meeting-notetaker" element={<BlogStaticRedirect />} />
+        <Route path="/multilingual-video-calls" element={<BlogStaticRedirect />} />
+        <Route path="/zoom-live-translation" element={<BlogStaticRedirect />} />
+        <Route path="/google-meet-translation" element={<BlogStaticRedirect />} />
+        <Route path="/microsoft-teams-translation" element={<BlogStaticRedirect />} />
+        <Route path="/translate/*" element={<BlogStaticRedirect />} />
         <Route path="/preview" element={<PreviewStaticRedirect />} />
         <Route path="/preview/*" element={<PreviewStaticRedirect />} />
         <Route path="/demo" element={<TranslationLabDemo />} />

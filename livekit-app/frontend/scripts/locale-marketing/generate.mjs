@@ -3,7 +3,7 @@
  * Generate locale-prefixed marketing HTML + hreflang + JSON-LD + sitemap entries.
  *
  * English stays unprefixed (`/`). Prefixed locales write under `public/{locale}/`.
- * Untranslated blog bodies keep English copy with canonical → English + noindex
+ * Untranslated blog/pillar/corridor bodies keep English copy with canonical → English + noindex
  * so we do not publish thin duplicate URLs in the sitemap.
  */
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
@@ -14,6 +14,8 @@ import {
   PREFIXED_LOCALES,
   ORIGIN,
   MARKETING_ROUTES,
+  PILLAR_SLUGS,
+  CORRIDOR_SLUGS,
   BLOG_SLUGS,
   absoluteUrl,
   hreflangTag,
@@ -55,12 +57,10 @@ function stripTags(s) {
 }
 
 function extractFaqEntities(html) {
-  const faqMatch = html.match(/<div class="faq-list[^"]*">([\s\S]*?)<\/section>/i);
-  if (!faqMatch) return [];
   const items = [];
   const re = /<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/gi;
   let m;
-  while ((m = re.exec(faqMatch[1])) !== null) {
+  while ((m = re.exec(html)) !== null) {
     const q = stripTags(m[1]);
     const a = stripTags(m[2]);
     if (q && a) {
@@ -74,7 +74,17 @@ function extractFaqEntities(html) {
   return items;
 }
 
+function extractDocTitleAndDesc(html) {
+  const t = html.match(/<title>([^<]*)<\/title>/i)?.[1] || '';
+  const d = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1] || '';
+  return { title: stripTags(t), description: stripTags(d) };
+}
+
 function buildJsonLdForRoute(route, html, { locale, canonical, title, description }) {
+  const docMeta = extractDocTitleAndDesc(html);
+  const resolvedTitle = title || docMeta.title || 'Lalia';
+  const resolvedDesc = description || docMeta.description || stringsFor('en').descHome;
+
   if (route.id === 'home') {
     const faqEntities = extractFaqEntities(html);
     const graph = [
@@ -101,7 +111,7 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
         url: canonical,
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, iOS, Android',
-        description: description || stringsFor('en').descHome,
+        description: resolvedDesc,
         inLanguage: htmlLang(locale),
         featureList: [
           'Real-time phrase-level spoken voice translation and live bilingual captions across 61 languages',
@@ -132,12 +142,68 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
     return { '@context': 'https://schema.org', '@graph': graph };
   }
 
+  if (route.pillarSlug || route.corridorSlug) {
+    if (locale !== 'en') return null;
+    const faqEntities = extractFaqEntities(html);
+    const isSoftwarePillar =
+      route.pillarSlug === 'ai-meeting-notetaker' || route.pillarSlug === 'multilingual-video-calls';
+    const breadcrumbs = route.corridorSlug
+      ? [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Languages', item: `${ORIGIN}/languages` },
+          { '@type': 'ListItem', position: 3, name: resolvedTitle, item: canonical },
+        ]
+      : [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: resolvedTitle, item: canonical },
+        ];
+
+    const graph = [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs,
+      },
+      isSoftwarePillar
+        ? {
+            '@type': 'SoftwareApplication',
+            name: resolvedTitle,
+            url: canonical,
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web, iOS, Android',
+            description: resolvedDesc,
+            inLanguage: 'en',
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+              url: `${ORIGIN}/v2/signup`,
+            },
+          }
+        : {
+            '@type': 'WebPage',
+            name: resolvedTitle,
+            description: resolvedDesc,
+            url: canonical,
+            inLanguage: 'en',
+            isPartOf: { '@type': 'WebSite', name: 'Lalia', url: `${ORIGIN}/` },
+          },
+    ];
+    if (faqEntities.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        mainEntity: faqEntities,
+      });
+    }
+    return { '@context': 'https://schema.org', '@graph': graph };
+  }
+
   if (route.id === 'languages') {
     return {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: title || stringsFor(locale).titleLanguages,
-      description: description || stringsFor(locale).descLanguages,
+      name: resolvedTitle,
+      description: resolvedDesc,
       url: canonical,
       inLanguage: htmlLang(locale),
       isPartOf: { '@type': 'WebSite', name: 'Lalia', url: `${ORIGIN}/` },
@@ -164,9 +230,9 @@ function injectHead(html, { route, locale, enPath, title, description, indexable
   const block = `${robots}<link rel="canonical" href="${canonical}" />\n${links}\n`;
 
   let out = html;
-  // Keep asset cache-buster aligned across home, blog, and languages shells
-  out = out.replace(/\/studio-assets\/elementor\.css\?v=launch03/g, '/studio-assets/elementor.css?v=launch04');
-  out = out.replace(/\/studio-assets\/elementor\.js\?v=launch03/g, '/studio-assets/elementor.js?v=launch04');
+  // Keep asset cache-buster aligned across all marketing shells
+  out = out.replace(/\/studio-assets\/elementor\.css(?:\?v=[a-z0-9_-]+)?/g, '/studio-assets/elementor.css?v=launch05');
+  out = out.replace(/\/studio-assets\/elementor\.js(?:\?v=[a-z0-9_-]+)?/g, '/studio-assets/elementor.js?v=launch05');
 
   out = out.replace(/<html\b([^>]*)>/i, (m, attrs) => {
     let next = attrs.replace(/\slang="[^"]*"/i, '');
@@ -180,19 +246,25 @@ function injectHead(html, { route, locale, enPath, title, description, indexable
   out = out.replace(/\s*<link\s+rel=["']canonical["'][^>]*>\s*/gi, '\n');
 
   // Refresh or insert title / description / OpenGraph tags
+  const docMeta = extractDocTitleAndDesc(out);
+  const ogTitle = title || docMeta.title;
+  const ogDesc = description || docMeta.description;
+
   if (title) {
     if (/<title>[^<]*<\/title>/i.test(out)) {
       out = out.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
     } else {
       out = out.replace(/<head[^>]*>/i, (h) => `${h}\n<title>${escapeHtml(title)}</title>`);
     }
+  }
+  if (ogTitle) {
     if (/<meta\s+property=["']og:title["'][^>]*>/i.test(out)) {
       out = out.replace(
         /<meta\s+property=["']og:title["']\s+content=["'][^"']*["']\s*\/?>/i,
-        `<meta property="og:title" content="${escapeHtml(title)}" />`
+        `<meta property="og:title" content="${escapeHtml(ogTitle)}" />`
       );
     } else {
-      out = out.replace(/<\/head>/i, `<meta property="og:title" content="${escapeHtml(title)}" />\n</head>`);
+      out = out.replace(/<\/head>/i, `<meta property="og:title" content="${escapeHtml(ogTitle)}" />\n</head>`);
     }
   }
   if (description) {
@@ -204,13 +276,15 @@ function injectHead(html, { route, locale, enPath, title, description, indexable
     } else {
       out = out.replace(/<head[^>]*>/i, (h) => `${h}\n<meta name="description" content="${escapeHtml(description)}" />`);
     }
+  }
+  if (ogDesc) {
     if (/<meta\s+property=["']og:description["'][^>]*>/i.test(out)) {
       out = out.replace(
         /<meta\s+property=["']og:description["']\s+content=["'][^"']*["']\s*\/?>/i,
-        `<meta property="og:description" content="${escapeHtml(description)}" />`
+        `<meta property="og:description" content="${escapeHtml(ogDesc)}" />`
       );
     } else {
-      out = out.replace(/<\/head>/i, `<meta property="og:description" content="${escapeHtml(description)}" />\n</head>`);
+      out = out.replace(/<\/head>/i, `<meta property="og:description" content="${escapeHtml(ogDesc)}" />\n</head>`);
     }
   }
   if (/<meta\s+property=["']og:url["'][^>]*>/i.test(out)) {
@@ -242,6 +316,10 @@ function injectHead(html, { route, locale, enPath, title, description, indexable
   return out;
 }
 
+const LOCALIZED_SLUGS_RE = new RegExp(
+  `^\\/(?:blog|languages|translate|${PILLAR_SLUGS.join('|')})(?=\\/|\\?|#|$)`
+);
+
 function rewriteInternalLinks(html, locale) {
   if (locale === 'en') return html;
   const prefix = `/${locale}`;
@@ -252,7 +330,7 @@ function rewriteInternalLinks(html, locale) {
     if (!href || href.startsWith('#') || keepPrefix.test(href)) return full;
     if (href === '/') return `href=${q}${prefix}/${q}`;
     if (href.startsWith('/#')) return `href=${q}${prefix}/${href.slice(1)}${q}`;
-    if (href.startsWith('/blog') || href.startsWith('/languages')) {
+    if (LOCALIZED_SLUGS_RE.test(href)) {
       return `href=${q}${prefix}${href}${q}`;
     }
     return full;
@@ -322,20 +400,24 @@ function applyChromeStrings(html, locale, route) {
       /The world is <br>one <span class="mint">conversation\.<\/span>/,
       `${s.heroTitleLead} <br>${s.heroOne} <span class="mint">${s.heroTitleMint}</span>`
     );
-    // Replace the English hero description paragraph body when present.
     out = out.replace(
       /(<p class="hero-description">)[\s\S]*?(<\/p>)/,
       (_match, open, close) => `${open}${escapeHtml(s.heroDesc)}${close}`
     );
   }
 
-  if (route.blogSlug && locale !== 'en') {
+  if ((route.blogSlug || route.pillarSlug || route.corridorSlug) && locale !== 'en') {
     const note = `<p class="mkt-untranslated-note" style="margin:0.75rem 0 0;font-size:0.95rem;opacity:0.85">${escapeHtml(
       s.untranslatedNote
     )}</p>`;
     if (out.includes('article-deck')) {
       out = out.replace(
         /(<p class="article-deck"[^>]*>[\s\S]*?<\/p>)/,
+        `$1\n${note}`
+      );
+    } else if (out.includes('seo-lead')) {
+      out = out.replace(
+        /(<p class="seo-lead"[^>]*>[\s\S]*?<\/p>)/,
         `$1\n${note}`
       );
     } else if (out.includes('journal-featured') || out.includes('article-heading')) {
@@ -359,11 +441,11 @@ function metaForRoute(route, locale) {
       indexable: true,
     };
   }
-  // Blog posts: locale URL exists for switcher continuity but is noindex until translated.
+  // English-authored pillars, corridors, and blog posts: indexable on English; noindex on prefixed locales until translated.
   return {
-    title: null, // keep English article title
+    title: null,
     description: null,
-    indexable: false,
+    indexable: locale === 'en',
   };
 }
 
@@ -413,7 +495,7 @@ async function processRoute(route) {
   }
 }
 
-/** xhtml hreflang-enriched sitemap for home/languages/blog index */
+/** xhtml hreflang-enriched sitemap for home/languages/blog/pillars/corridors */
 function buildSitemapXmlWithXhtml() {
   const today = new Date().toISOString().slice(0, 10);
   const entries = [];
@@ -431,6 +513,22 @@ function buildSitemapXmlWithXhtml() {
         `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n${xDefault}\n    <changefreq>weekly</changefreq>\n    <priority>${enPath === '/' ? (locale === 'en' ? '1.0' : '0.9') : '0.7'}</priority>\n  </url>`
       );
     }
+  }
+
+  for (const slug of PILLAR_SLUGS) {
+    const enPath = `/${slug}`;
+    const loc = absoluteUrl('en', enPath);
+    entries.push(
+      `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>`
+    );
+  }
+
+  for (const slug of CORRIDOR_SLUGS) {
+    const enPath = `/translate/${slug}`;
+    const loc = absoluteUrl('en', enPath);
+    entries.push(
+      `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+    );
   }
 
   for (const slug of BLOG_SLUGS) {
@@ -466,7 +564,6 @@ async function main() {
 
   const sitemap = buildSitemapXmlWithXhtml();
   await writeFile(path.join(PUBLIC, 'sitemap.xml'), sitemap, 'utf8');
-  // Also stash for backend merge if marketing-kit owns live /sitemap.xml
   await mkdir(path.join(PUBLIC, 'marketing'), { recursive: true });
   await writeFile(path.join(PUBLIC, 'marketing/locale-sitemap-fragment.xml'), sitemap, 'utf8');
   console.log('locale-marketing: wrote public/sitemap.xml and marketing/locale-sitemap-fragment.xml');

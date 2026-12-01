@@ -156,6 +156,7 @@ function MeetingRoom() {
   const [transcriptPersistEnabled, setTranscriptPersistEnabled] = useState(false);
   const [transcriptStorageEnabled, setTranscriptStorageEnabled] = useState(null);
   const [reconnecting, setReconnecting] = useState(false);
+  const [guestLeftCall, setGuestLeftCall] = useState(false);
   const intentionalLeaveRef = useRef(false);
   const reconnectingRef = useRef(false);
   const [previewMedia, setPreviewMedia] = useState({
@@ -459,8 +460,12 @@ function MeetingRoom() {
       navigate('/v2/app');
       return;
     }
+    if (prejoinChoices) {
+      setGuestLeftCall(true);
+      return;
+    }
     navigate('/');
-  }, [navigate, participantInfo?.meetingId]);
+  }, [navigate, participantInfo?.meetingId, prejoinChoices]);
 
   const handleGiveUpConnection = useCallback(() => {
     setReconnecting(false);
@@ -494,6 +499,57 @@ function MeetingRoom() {
       window.removeEventListener('orientationchange', handleOrientationChange);
     };
   }, []);
+
+  if (guestLeftCall) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-foreground">
+        <div className="w-full max-w-md rounded-2xl border border-border bg-card p-7 text-center shadow-lg">
+          <div className="mx-auto mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
+            Call ended · Lalia
+          </div>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Thanks for joining{meetingTitle ? ` “${meetingTitle}”` : ''}
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Want your own live translated video room across 61 languages—or an AI Notetaker for Zoom, Google Meet, and Teams? Start free with 60 minutes every month, no credit card needed.
+          </p>
+          <div className="mt-6 flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => navigate('/v2/signup')}
+              className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Create free workspace
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/demo')}
+              className="w-full rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted/50"
+            >
+              Try live voice demo
+            </button>
+          </div>
+          <div className="mt-5 flex items-center justify-center gap-4 text-xs text-muted-foreground">
+            <button
+              type="button"
+              onClick={() => {
+                setGuestLeftCall(false);
+                setPrejoinChoices(null);
+                setToken(null);
+              }}
+              className="hover:text-foreground hover:underline"
+            >
+              Rejoin room
+            </button>
+            <span>·</span>
+            <a href="/" className="hover:text-foreground hover:underline">
+              Lalia home
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (error) {
     return (

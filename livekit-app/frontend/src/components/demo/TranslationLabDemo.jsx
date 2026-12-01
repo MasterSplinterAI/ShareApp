@@ -98,6 +98,12 @@ export default function TranslationLabDemo() {
 
   useEffect(() => {
     demoLabService.config().then(setConfig).catch(() => {});
+    if (typeof window !== 'undefined') {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'pt' || q === 'pt-BR') setScenarioId('customer');
+      else if (q === 'fr' || q === 'de') setScenarioId('interview');
+      else if (q === 'es' || q === 'ja') setScenarioId('standup');
+    }
   }, []);
 
   useEffect(() => {

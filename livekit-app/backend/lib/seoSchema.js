@@ -5,6 +5,20 @@ const { createSeoSchemaHost, injectSeoSchema, seoPagePath } = require('@rhule/op
 const schemaHost = createSeoSchemaHost('lalia', path.join(__dirname, '../uploads/.seo-schema.json'));
 const staticRoot = () => path.resolve(process.env.MARKETING_STATIC_ROOT || path.join(__dirname, '../../frontend'));
 
+const EXTRA_STATIC_SEO_RE =
+  /^\/(?:(?:de|es|fr|ja|pt|zh-CN)\/)?(?:ai-meeting-notetaker|multilingual-video-calls|zoom-live-translation|google-meet-translation|microsoft-teams-translation|translate\/[a-z0-9-]+)$/;
+
+function resolveMarketingTarget(reqPath) {
+  try {
+    return seoPagePath('lalia', reqPath);
+  } catch {
+    if (typeof reqPath !== 'string' || reqPath.includes('..') || reqPath.includes('//')) return null;
+    const canonical = reqPath.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+    if (EXTRA_STATIC_SEO_RE.test(canonical)) return canonical;
+    return null;
+  }
+}
+
 async function serveSeoHtml(req, res, next, file, fallbackPaths = []) {
   let schema = schemaHost.get(req.path);
   for (const candidate of fallbackPaths) {
@@ -29,11 +43,10 @@ async function serveSeoHtml(req, res, next, file, fallbackPaths = []) {
 const BARE_LOCALE_ROOT_RE = /^\/(?:de|es|fr|ja|pt|zh-CN)$/;
 
 function serveStaticMarketingPage(req, res, next) {
-  let target;
-  try { target = seoPagePath('lalia', req.path); }
-  catch { return next(); }
+  const target = resolveMarketingTarget(req.path);
+  if (!target) return next();
   // Bare locale roots (/es -> /es/) use trailing slash in canonicals & sitemap;
-  // subpages (/languages, /es/languages, /es/blog) canonicalize without trailing slash.
+  // subpages (/languages, /ai-meeting-notetaker, /translate/..., /es/...) canonicalize without trailing slash.
   if (BARE_LOCALE_ROOT_RE.test(req.path)) {
     const queryIndex = req.originalUrl.indexOf('?');
     return res.redirect(301, target + '/' + (queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex)));

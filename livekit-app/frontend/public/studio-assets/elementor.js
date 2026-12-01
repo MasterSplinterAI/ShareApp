@@ -695,6 +695,35 @@
                 }
             });
         });
+        scope.querySelectorAll('[data-audio-sample]').forEach(btn => {
+            if (initialized.has(btn)) return;
+            initialized.add(btn);
+            let audioEl = null;
+            const defaultLabel = btn.innerHTML;
+            const reset = () => {
+                audioEl = null;
+                btn.classList.remove('is-playing');
+                btn.setAttribute('aria-pressed', 'false');
+                btn.innerHTML = defaultLabel;
+            };
+            btn.addEventListener('click', () => {
+                if (audioEl) {
+                    try { audioEl.pause(); audioEl.currentTime = 0; } catch {}
+                    reset();
+                    return;
+                }
+                const src = btn.getAttribute('data-audio-sample');
+                if (!src) return;
+                const a = new Audio(src);
+                audioEl = a;
+                btn.classList.add('is-playing');
+                btn.setAttribute('aria-pressed', 'true');
+                btn.textContent = 'Stop voice sample ■';
+                a.addEventListener('ended', reset);
+                a.addEventListener('error', reset);
+                a.play().catch(reset);
+            });
+        });
         scope.querySelectorAll('.summary-tabs').forEach(tabs => {
             if (initialized.has(tabs))
                 return;

@@ -2,7 +2,7 @@
  * Marketing locale path-prefix config.
  *
  * Pattern (documented for Kenneth):
- * - English canonical URLs have NO prefix: `/`, `/blog`, `/languages`
+ * - English canonical URLs have NO prefix: `/`, `/blog`, `/languages`, `/ai-meeting-notetaker`, `/translate/...`
  * - `/en` and `/en/...` 301 → unprefixed English equivalents
  * - Other UI locales live under `/{locale}/...` e.g. `/es/blog/...`
  * - Meeting join/create keep `?lang=` (app behavior, not marketing SEO)
@@ -38,7 +38,24 @@ export function absoluteUrl(locale, path = '/') {
   return `${ORIGIN}${p}`;
 }
 
+export const PILLAR_SLUGS = [
+  'ai-meeting-notetaker',
+  'multilingual-video-calls',
+  'zoom-live-translation',
+  'google-meet-translation',
+  'microsoft-teams-translation',
+];
+
+export const CORRIDOR_SLUGS = [
+  'english-spanish',
+  'english-japanese',
+  'english-portuguese',
+  'english-mandarin',
+];
+
 export const BLOG_SLUGS = [
+  'zoom-translated-captions-vs-live-voice-translation',
+  'best-multilingual-ai-meeting-notetakers',
   'why-phrase-level-commits-beat-word-by-word-streaming',
   'designing-bilingual-rooms-where-nobody-waits',
   'interpreter-or-live-ai-translation',
@@ -51,6 +68,20 @@ export const MARKETING_ROUTES = [
   { id: 'home', enPath: '/', source: 'studio-home.html', outFile: 'index.html' },
   { id: 'languages', enPath: '/languages', source: 'languages/index.html', outFile: 'languages/index.html' },
   { id: 'blog-index', enPath: '/blog', source: 'blog/index.html', outFile: 'blog/index.html' },
+  ...PILLAR_SLUGS.map((slug) => ({
+    id: `pillar:${slug}`,
+    enPath: `/${slug}`,
+    source: `${slug}/index.html`,
+    outFile: `${slug}/index.html`,
+    pillarSlug: slug,
+  })),
+  ...CORRIDOR_SLUGS.map((slug) => ({
+    id: `corridor:${slug}`,
+    enPath: `/translate/${slug}`,
+    source: `translate/${slug}/index.html`,
+    outFile: `translate/${slug}/index.html`,
+    corridorSlug: slug,
+  })),
   ...BLOG_SLUGS.map((slug) => ({
     id: `blog:${slug}`,
     enPath: `/blog/${slug}`,

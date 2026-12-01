@@ -295,6 +295,88 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://lalia.cloud/ai-meeting-notetaker</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/multilingual-video-calls</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/zoom-live-translation</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/google-meet-translation</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/microsoft-teams-translation</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/translate/english-spanish</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/translate/english-japanese</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/translate/english-portuguese</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/translate/english-mandarin</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/blog/zoom-translated-captions-vs-live-voice-translation</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/blog/zoom-translated-captions-vs-live-voice-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/blog/zoom-translated-captions-vs-live-voice-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/blog/zoom-translated-captions-vs-live-voice-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/blog/zoom-translated-captions-vs-live-voice-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/blog/zoom-translated-captions-vs-live-voice-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/blog/zoom-translated-captions-vs-live-voice-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/blog/zoom-translated-captions-vs-live-voice-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/blog/zoom-translated-captions-vs-live-voice-translation" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/blog/best-multilingual-ai-meeting-notetakers</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/blog/best-multilingual-ai-meeting-notetakers" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/blog/best-multilingual-ai-meeting-notetakers" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/blog/best-multilingual-ai-meeting-notetakers" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/blog/best-multilingual-ai-meeting-notetakers" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/blog/best-multilingual-ai-meeting-notetakers" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/blog/best-multilingual-ai-meeting-notetakers" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/blog/best-multilingual-ai-meeting-notetakers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/blog/best-multilingual-ai-meeting-notetakers" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://lalia.cloud/blog/why-phrase-level-commits-beat-word-by-word-streaming</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/blog/why-phrase-level-commits-beat-word-by-word-streaming" />
