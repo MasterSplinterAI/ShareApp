@@ -609,3 +609,9 @@ echo "=== Atomic deploy finished ==="
 echo "Active upstream & health check:"
 ssh -i "$PEM_KEY" "$REMOTE_USER@$REMOTE_HOST" \
   "grep -E 'server 127\.0\.0\.1' '$UPSTREAM_CONF'; ACTIVE_PORT=\$(grep -Eo '127\.0\.0\.1:(3101|3102)' '$UPSTREAM_CONF' | head -n1 | cut -d: -f2); curl -sS -o /dev/null -w '  /api/health ('\$ACTIVE_PORT'): %{http_code}\n' http://127.0.0.1:\$ACTIVE_PORT/api/health; curl -sS -o /dev/null -w '  /api/v2/health ('\$ACTIVE_PORT'): %{http_code}\n' http://127.0.0.1:\$ACTIVE_PORT/api/v2/health; curl -sS -o /dev/null -w '  /api/v2/support/health ('\$ACTIVE_PORT'): %{http_code}\n' http://127.0.0.1:\$ACTIVE_PORT/api/v2/support/health"
+
+if [ "${SKIP_INDEXNOW:-false}" != "true" ] && [ -f "$SCRIPT_DIR/livekit-app/frontend/scripts/locale-marketing/indexnow-ping.mjs" ]; then
+  echo ""
+  echo "Pinging IndexNow with live sitemap URLs..."
+  node "$SCRIPT_DIR/livekit-app/frontend/scripts/locale-marketing/indexnow-ping.mjs" --soft || true
+fi

@@ -51,9 +51,22 @@ export const CORRIDOR_SLUGS = [
   'english-japanese',
   'english-portuguese',
   'english-mandarin',
+  'english-german',
+  'english-french',
+  'english-korean',
+  'english-arabic',
+  'english-hindi',
+  'english-italian',
+  'english-vietnamese',
+  'english-ukrainian',
 ];
 
 export const BLOG_SLUGS = [
+  'translate-client-calls-without-app-downloads',
+  'connect-google-calendar-and-outlook-to-ai-meeting-notetaker',
+  'direct-translated-phone-style-calls-on-iphone-and-web',
+  'us-latam-nearshore-engineering-standups-english-spanish-portuguese',
+  'cross-border-manufacturing-supplier-calls-mandarin-vietnamese',
   'zoom-translated-captions-vs-live-voice-translation',
   'best-multilingual-ai-meeting-notetakers',
   'why-phrase-level-commits-beat-word-by-word-streaming',

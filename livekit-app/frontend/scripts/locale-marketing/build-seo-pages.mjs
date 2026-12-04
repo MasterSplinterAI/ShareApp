@@ -275,7 +275,7 @@ async function syncBlogIndex() {
 
   const cardsHtml = BLOG_POSTS.map(
     (post, idx) =>
-      `<article class="journal-story ${idx === 0 ? 'journal-featured' : ''}"><a class="story-art-link" href="/blog/${esc(post.slug)}" aria-label="Read ${esc(post.title)}">${renderJournalArtHtml(post, true)}</a><div class="story-copy"><p class="eyebrow">${idx === 0 ? 'FEATURED GUIDE' : 'BUYER’S GUIDE'}</p><div class="story-meta"><span>${esc(post.dateDisplay)}</span><span aria-hidden="true">·</span><span>${post.readMinutes} min read</span></div><h2><a href="/blog/${esc(post.slug)}">${esc(post.title)}</a></h2><p class="story-excerpt">${esc(post.deck)}</p><a class="story-read" href="/blog/${esc(post.slug)}">Read the guide <span>↗</span></a></div></article>`
+      `<article class="journal-story ${idx === 0 ? 'journal-featured' : ''}"><a class="story-art-link" href="/blog/${esc(post.slug)}" aria-label="Read ${esc(post.title)}">${renderJournalArtHtml(post, true)}</a><div class="story-copy"><p class="eyebrow">${idx === 0 ? 'FEATURED GUIDE' : esc(post.eyebrow)}</p><div class="story-meta"><span>${esc(post.dateDisplay)}</span><span aria-hidden="true">·</span><span>${post.readMinutes} min read</span></div><h2><a href="/blog/${esc(post.slug)}">${esc(post.title)}</a></h2><p class="story-excerpt">${esc(post.deck)}</p><a class="story-read" href="/blog/${esc(post.slug)}">Read the guide <span>↗</span></a></div></article>`
   ).join('\n');
 
   const block = `<!-- mkt-phase1-posts-begin -->\n${cardsHtml}\n<!-- mkt-phase1-posts-end -->`;
@@ -287,6 +287,42 @@ async function syncBlogIndex() {
     `$1\n${block}`
   );
   await writeFile(blogIndexPath, html, 'utf8');
+}
+
+async function syncLanguagesCorridorLinks() {
+  const languagesPath = path.join(PUBLIC, 'languages/index.html');
+  let html = await readFile(languagesPath, 'utf8');
+  html = html.replace(/\n?<!-- mkt-corridors-begin -->[\s\S]*?<!-- mkt-corridors-end -->\n?/g, '\n');
+
+  const linksHtml = CORRIDOR_PAGES.map(
+    (c) => `<a class="lang-corridor-pill" href="/translate/${esc(c.slug)}"><strong>${esc(c.h1Lead)}</strong><span>Explore corridor ↗</span></a>`
+  ).join('');
+
+  const section = `<!-- mkt-corridors-begin -->
+    <section class="lang-corridors" aria-labelledby="corridors-heading">
+      <style>
+        .lang-corridors { margin-top: 3rem; padding-top: 2.25rem; border-top: 1px solid rgba(40, 70, 120, 0.14); }
+        html[data-theme="dark"] .lang-corridors { border-top-color: rgba(180, 200, 240, 0.16); }
+        .lang-corridors h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -0.03em; margin: 0.45rem 0 0.65rem; }
+        .lang-corridors p { max-width: 42rem; color: #5c6d88; margin: 0 0 1.25rem; line-height: 1.5; }
+        html[data-theme="dark"] .lang-corridors p { color: #a7b8d8; }
+        .lang-corridor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+        .lang-corridor-pill { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.9rem 1.05rem; border-radius: 1rem; text-decoration: none; color: inherit; background: rgba(255,255,255,0.78); border: 1px solid rgba(40, 70, 120, 0.1); transition: border-color .15s ease, transform .15s ease; }
+        .lang-corridor-pill:hover { border-color: #3d62b0; transform: translateY(-1px); }
+        html[data-theme="dark"] .lang-corridor-pill { background: rgba(20, 30, 48, 0.85); border-color: rgba(180, 200, 240, 0.14); }
+        .lang-corridor-pill strong { font-size: 0.98rem; }
+        .lang-corridor-pill span { font-size: 0.85rem; color: #3d62b0; font-weight: 600; }
+        html[data-theme="dark"] .lang-corridor-pill span { color: #8ab4f8; }
+      </style>
+      <p class="lang-kicker">POPULAR BILINGUAL CORRIDORS</p>
+      <h2 id="corridors-heading">Explore live voice translation workflows by language pair</h2>
+      <p>Listen to neural voice samples, review grammar timing details, and jump directly into a bilingual room or interactive demo.</p>
+      <div class="lang-corridor-grid">${linksHtml}</div>
+    </section>
+<!-- mkt-corridors-end -->`;
+
+  html = html.replace(/<\/main>/i, `${section}\n  </main>`);
+  await writeFile(languagesPath, html, 'utf8');
 }
 
 async function syncSeedPostsJson() {
@@ -363,6 +399,7 @@ async function main() {
   }
 
   await syncBlogIndex();
+  await syncLanguagesCorridorLinks();
   await patchLegacy30PlusInExistingArticles();
   await syncSeedPostsJson();
 }

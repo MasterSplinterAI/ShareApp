@@ -4,6 +4,393 @@
 
 export const BLOG_POSTS = [
   {
+    slug: 'translate-client-calls-without-app-downloads',
+    eyebrow: 'WORKFLOW GUIDE · ZERO FRICTION',
+    title: 'How to translate client video calls in a browser with zero app downloads',
+    h1Lead: 'Translate client calls',
+    h1Mint: 'with zero downloads.',
+    deck: 'Asking an external prospect, patient, or supplier to install desktop software before their first call kills momentum. Here is how browser-native translated rooms remove guest drop-off.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T16:40:00+00:00',
+    readMinutes: 6,
+    artCaption: 'ONE LINK · BROWSER JOIN',
+    artMsgOne: { tag: 'HOST INVITE', text: 'Send link or QR code in seconds.' },
+    artMsgTwo: { tag: 'EXTERNAL GUEST', text: 'Tap Chrome or Safari. Pick your language.' },
+    artFootnote: 'No installer, no guest account, and private audio lanes.',
+    toc: [
+      { id: 'first-five-minutes', label: 'Why install prompts derail bilingual calls' },
+      { id: 'browser-join-flow', label: 'How zero-install browser rooms work' },
+      { id: 'mobile-qr-access', label: 'Mobile Safari, Chrome & QR code intake' },
+      { id: 'host-checklist', label: 'Five-step host checklist before dialing' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">You have thirty minutes booked with a prospective client in Mexico City, an equipment supplier in Osaka, or a candidate in Paris. When the calendar hour strikes, nobody wants to spend the first eight minutes downloading an updater, resetting a forgotten login, or fighting an organization’s device permissions.</p>
+
+<p class="wp-block-paragraph">Adding a language barrier doubles that friction. When an invite requires both unfamiliar software <em>and</em> browser translation extensions, external guests frequently bail out to slow text messaging instead of talking live.</p>
+
+<h2 class="wp-block-heading" id="first-five-minutes">Why install prompts derail bilingual calls</h2>
+
+<p class="wp-block-paragraph">External guests are almost always joining from whatever device is in front of them—a locked-down work laptop, a personal iPhone in a parked car, or an Android tablet on a factory floor.</p>
+
+<ul class="wp-block-list">
+<li><strong>No admin rights on corporate laptops.</strong> Many enterprise computers block new <code>.dmg</code> or <code>.exe</code> installers without IT approval.</li>
+<li><strong>Account fatigue kills spontaneous intake.</strong> Expecting a first-time caller to verify an email address and choose a password before saying hello shrinks show-up rates.</li>
+<li><strong>Extensions break across mobile devices.</strong> Desktop-only caption plugins leave anyone joining from iOS or Android out of the translation loop.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>The best translation tool is one your guest<br>already has installed: their browser.</p></div>
+
+<h2 class="wp-block-heading" id="browser-join-flow">How zero-install browser rooms work</h2>
+
+<p class="wp-block-paragraph">Inside <a href="/multilingual-video-calls">Lalia’s browser-native video rooms</a>, WebRTC audio, video, screen sharing, and real-time voice translation run directly inside the browser tab. Only the host needs a Lalia workspace.</p>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Create or schedule a room in Lalia.</strong> Pick your own speaking language and copy the guest invite link (or reveal a scannable QR code on screen).</li>
+<li><strong>Send the link anywhere guests already reply.</strong> Drop the URL into a calendar invite, WhatsApp thread, SMS, or email.</li>
+<li><strong>Guests join in Chrome, Safari, or Edge.</strong> On the join screen, they type their display name, pick from <a href="/languages">61 languages and regional dialects</a>—such as <a href="/translate/english-spanish">Español (México)</a> or <a href="/translate/english-french">Français (Canada)</a>—and enter with mic and speakers ready.</li>
+<li><strong>Private per-listener translation plays automatically.</strong> Each side hears phrase-level neural speech in their chosen language while reading live streaming captions underneath.</li>
+</ol>
+
+<h2 class="wp-block-heading" id="mobile-qr-access">Mobile Safari, Chrome &amp; QR code intake</h2>
+
+<p class="wp-block-paragraph">For in-person service desks, retail consultations, clinics, and property walkthroughs, sharing a room via QR code lets the visitor scan from their own smartphone camera, put in one earbud, and converse comfortably with staff in English, Spanish, Hindi, Arabic, or any supported language without touching a shared handset.</p>
+
+<h2 class="wp-block-heading" id="host-checklist">Five-step host checklist before dialing</h2>
+
+<ul class="wp-block-list">
+<li>Test your corridor ahead of time in the <a href="/demo">interactive Translation Lab</a> if it is your first call with a new team.</li>
+<li>Send the guest link in the calendar body alongside a plain two-line note: <em>“No download needed—click to open in Safari or Chrome and choose your language.”</em></li>
+<li>Switch on Voice-Only mode for guests calling from low-bandwidth cellular zones so speech clarity stays prioritized.</li>
+<li>If you want a bilingual record of agreements, enable transcript storage so <a href="/ai-meeting-notetaker">Lalia’s AI summary &amp; action items</a> are ready immediately when the call ends.</li>
+</ul>
+
+<p class="wp-block-paragraph"><em>Note:</em> For formal medical diagnoses, courtroom hearings, or regulated proceedings that legally mandate human interpretation, always coordinate a certified interpreter.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Do external guests consume extra paid licenses?</strong><br>No. Guests never need a paid seat or Lalia login. Rooms meter cleanly against the host workspace’s monthly minute pool, starting with 60 free participant-minutes and 60 free translation minutes every month.</p>
+
+<p class="wp-block-paragraph"><strong>What if the client insists on staying in Zoom, Google Meet, or Microsoft Teams?</strong><br>Connect your calendar or paste their external meeting URL into <a href="/ai-meeting-notetaker">Lalia’s AI Notetaker</a> so you still capture speaker-diarized transcripts, post-call translation, and recaps—even when a guest controls the meeting link.</p>
+`,
+    endHeadline: 'Send one link.<br>Talk like neighbors.',
+    endSub: 'Host your first browser-based translated call free—60 participant-minutes and 60 translation minutes included every month.',
+    faqs: [
+      {
+        q: 'Do external clients need to download software or create an account to join a translated Lalia call?',
+        a: 'No. External guests click your shareable link or scan a QR code in Chrome, Safari, or Edge, pick their language across 61 supported options, and start talking immediately.',
+      },
+      {
+        q: 'How much does it cost to test a browser guest call?',
+        a: 'Every Free Lalia workspace includes 60 participant-minutes and 60 translation minutes per month with no credit card required.',
+      },
+    ],
+  },
+  {
+    slug: 'connect-google-calendar-and-outlook-to-ai-meeting-notetaker',
+    eyebrow: 'WORKFLOW GUIDE · CALENDAR AUTO-JOIN',
+    title: 'How to connect Google Calendar and Microsoft Outlook to an AI meeting notetaker',
+    h1Lead: 'Connect Google &amp; Outlook',
+    h1Mint: 'to auto-capture meetings.',
+    deck: 'Stop scrambling to paste invite URLs two minutes before a call starts. Sync Google Calendar or Microsoft Outlook once and choose exactly which Zoom, Meet, Teams, and Webex calls Lalia joins.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T16:30:00+00:00',
+    readMinutes: 6,
+    artCaption: 'GOOGLE CALENDAR + MICROSOFT OUTLOOK',
+    artMsgOne: { tag: 'CALENDAR SYNC', text: 'Detects Zoom, Meet, Teams & Webex.' },
+    artMsgTwo: { tag: 'PER-MEETING CONTROL', text: 'Toggle sensitive calls off in one click.' },
+    artFootnote: 'Automatic join, ad-hoc URL paste, or email invite.',
+    toc: [
+      { id: 'three-capture-paths', label: 'Three ways to send Lalia to an external call' },
+      { id: 'oauth-setup', label: 'Setting up Google Calendar and Microsoft Outlook' },
+      { id: 'privacy-toggles', label: 'Privacy guardrails and per-event controls' },
+      { id: 'ad-hoc-links', label: 'Spontaneous meetings and dedicated email invites' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">The real value of an AI meeting notetaker is consistency: having reliable speaker-labeled notes across client check-ins on Zoom, engineering reviews on Google Meet, enterprise procurement calls on Microsoft Teams, and partner webinars on Webex without lifting a finger every hour.</p>
+
+<p class="wp-block-paragraph">Connecting your calendar once automates capture across every external platform while leaving you completely in charge of which conversations stay off the record.</p>
+
+<h2 class="wp-block-heading" id="three-capture-paths">Three ways to send Lalia to an external call</h2>
+
+<p class="wp-block-paragraph"><a href="/ai-meeting-notetaker">Lalia’s External AI Notetaker</a> supports three complementary dispatch modes from a single workspace view:</p>
+
+<ul class="wp-block-list">
+<li><strong>Automatic calendar sync (Google Calendar &amp; Microsoft Outlook):</strong> Connect via OAuth and let Lalia spot upcoming events with a <a href="/zoom-live-translation">Zoom</a>, <a href="/google-meet-translation">Google Meet</a>, <a href="/microsoft-teams-translation">Microsoft Teams</a>, or Webex link.</li>
+<li><strong>Ad-hoc URL dispatch:</strong> Someone Slack-messaged a meeting link five minutes ago? Paste the URL straight into Lalia’s Notetaker dashboard to dispatch immediately.</li>
+<li><strong>Dedicated workspace email invite:</strong> Invite or CC your workspace’s Lalia capture address on any external calendar invitation—handy for assistants, coordinators, or multi-calendar workflows.</li>
+</ul>
+
+<h2 class="wp-block-heading" id="oauth-setup">Setting up Google Calendar and Microsoft Outlook</h2>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Open Notetaker inside your Lalia workspace</strong> and pick <em>Connect Google Calendar</em> or <em>Connect Outlook / Microsoft 365</em>.</li>
+<li><strong>Approve read access for calendar events.</strong> Lalia reads scheduled event titles, times, attendee metadata, and meeting join URLs—you can connect both Google and Microsoft calendars if you juggle client tenants.</li>
+<li><strong>Review your synced upcoming schedule.</strong> Every detected Zoom, Google Meet, Microsoft Teams, or Webex session appears on your Notetaker timeline automatically.</li>
+<li><strong>Collect diarized transcripts and AI recaps minutes after wrap-up.</strong> Open the completed meeting card for Summary, Decisions, Action Items, PDF/text downloads, or Markdown export.</li>
+</ol>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Automate routine standups.<br>Exclude confidential 1-on-1s in one click.</p></div>
+
+<h2 class="wp-block-heading" id="privacy-toggles">Privacy guardrails and per-event controls</h2>
+
+<p class="wp-block-paragraph">No team wants an uninvited notetaker silently queuing up for HR reviews, legal counsel, or personal doctor appointments. Lalia gives you direct pre-call controls on the synced calendar list:</p>
+
+<ul class="wp-block-list">
+<li><strong>Toggle any scheduled meeting on or off</strong> right from your upcoming timeline before the start time.</li>
+<li><strong>Automatic vs. manual rules</strong> so external client demos capture by default while private 1:1 blocks stay excluded.</li>
+<li><strong>Visible meeting presence</strong> inside external Zoom/Meet/Teams/Webex calls—plus host-side remove/admit waiting-room compatibility so hosts remain in control.</li>
+</ul>
+
+<h2 class="wp-block-heading" id="ad-hoc-links">Pairing external Notetaker sync with live bilingual rooms</h2>
+
+<p class="wp-block-paragraph">Notice the clean workflow split: Lalia’s external Notetaker records, transcribes with speaker labels, supports post-call translation, and generates AI summaries inside Zoom, Meet, Teams, and Webex calls hosted elsewhere. Whenever both sides need <em>live bidirectional spoken voice translation</em>—for example <a href="/translate/english-german">English ↔ German</a> or <a href="/translate/english-japanese">English ↔ Japanese</a>—launch a browser-native Lalia room and invite participants with a single URL.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Can I connect both Google Calendar and Microsoft Outlook to the same Lalia account?</strong><br>Yes. Workspace members frequently connect a primary Google Workspace calendar alongside a secondary Microsoft 365 calendar so external Teams and Meet invitations stay in one place.</p>
+
+<p class="wp-block-paragraph"><strong>Can I pause or stop Lalia from joining a specific meeting?</strong><br>Yes. Toggle the meeting off in your synced schedule before it begins, or dismiss the notetaker from the host waiting room/participant panel at any point.</p>
+`,
+    endHeadline: 'Every external platform.<br>One clean recap feed.',
+    endSub: 'Connect Google Calendar or Microsoft Outlook to Lalia Notetaker free with 60 monthly minutes included.',
+    faqs: [
+      {
+        q: 'Which calendars and video platforms work with Lalia Notetaker auto-join?',
+        a: 'Lalia syncs with Google Calendar and Microsoft Outlook via OAuth and captures Zoom, Google Meet, Microsoft Teams, and Webex meetings automatically.',
+      },
+      {
+        q: 'Can I dispatch Lalia to a meeting that is not on my calendar?',
+        a: 'Yes. You can paste any ad-hoc Zoom, Meet, Teams, or Webex join URL directly in the Notetaker dashboard or invite your dedicated workspace capture email.',
+      },
+    ],
+  },
+  {
+    slug: 'direct-translated-phone-style-calls-on-iphone-and-web',
+    eyebrow: 'PRODUCT WORKFLOW · 1:1 DIRECT CALLING',
+    title: 'Direct translated phone-style calls on iPhone and web: how 1:1 voice translation works',
+    h1Lead: 'Direct 1:1 calling',
+    h1Mint: 'with live translation.',
+    deck: 'Not every cross-language conversation deserves a calendar invite or meeting room link. Call teammates, suppliers, or relatives 1-on-1—with real-time spoken translation and native iPhone ring alerts.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T16:20:00+00:00',
+    readMinutes: 5,
+    artCaption: '1:1 DIRECT CALLING + IPHONE CALLKIT',
+    artMsgOne: { tag: 'YOU RING · ENGLISH', text: 'Tap a contact. Speak naturally.' },
+    artMsgTwo: { tag: 'THEIR SCREEN · PORTUGUESE', text: 'Native incoming ring + live voice lane.' },
+    artFootnote: 'Quick unscheduled calls without calendar overhead.',
+    toc: [
+      { id: 'beyond-calendar-links', label: 'Why calendar links fail quick unscheduled calls' },
+      { id: 'iphone-callkit', label: 'Native incoming calls on iPhone and browser' },
+      { id: 'voice-first-scenarios', label: 'Best everyday uses for 1:1 direct calling' },
+      { id: 'group-vs-direct', label: 'When to pick 1:1 calling vs. a multi-person room' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">Think about how many important work or family conversations take three minutes instead of thirty: confirming a shipping dock change, checking a prescription pickup, coordinating dinner with in-laws, or asking an international teammate one urgent question before shipping a build.</p>
+
+<p class="wp-block-paragraph">Creating a video meeting room, copying a URL, texting it, waiting for someone to open a browser, and picking languages for a 90-second check-in is overkill. That is why Lalia built <strong>1:1 Direct Calling</strong> right beside scheduled multi-person video rooms.</p>
+
+<h2 class="wp-block-heading" id="beyond-calendar-links">Why calendar links fail quick unscheduled calls</h2>
+
+<p class="wp-block-paragraph">Most bilingual communication tools behave as if every conversation is a pre-booked conference:</p>
+
+<ul class="wp-block-list">
+<li><strong>No real ring notification.</strong> Sending a room link in chat only works if the other person happens to be staring at notifications right then.</li>
+<li><strong>Slow cold starts.</strong> Launching a link and clicking through setup steps turns a quick check-in into an unnecessary calendar chore.</li>
+<li><strong>Awkward handheld pass-back translators.</strong> Holding one phone between two people only works across a desk—never across cities, borders, or busy job sites.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Sometimes you do not need a meeting room.<br>You just need to ring someone and be understood.</p></div>
+
+<h2 class="wp-block-heading" id="iphone-callkit">Native incoming calls on iPhone and browser</h2>
+
+<p class="wp-block-paragraph">Inside your Lalia workspace on web and iOS, contacts ring directly:</p>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Pick a contact or friend</strong> from your Lalia directory (or tap someone inside a recent conversation).</li>
+<li><strong>Their phone or browser rings right away.</strong> On iOS, native Apple CallKit integration presents a full-screen incoming call alert just like a standard phone call—even when the device is locked.</li>
+<li><strong>Each side speaks and hears their own language.</strong> You speak <a href="/translate/english-spanish">English</a> while they speak <a href="/translate/english-spanish">Spanish</a>, <a href="/translate/english-portuguese">Portuguese</a>, <a href="/translate/english-arabic">Arabic</a>, or any of Lalia’s <a href="/languages">61 supported languages and dialects</a>.</li>
+<li><strong>Live captions stay visible as backup</strong> whenever noisy street audio or technical serial numbers require a quick visual double-check.</li>
+</ol>
+
+<h2 class="wp-block-heading" id="voice-first-scenarios">Best everyday uses for 1:1 direct calling</h2>
+
+<ul class="wp-block-list">
+<li><strong>Field operations &amp; logistics coordinators:</strong> Confirm gate numbers, customs paperwork, or delivery exceptions with drivers and dispatchers on the road.</li>
+<li><strong>Multilingual families &amp; caregivers:</strong> Let grandparents, parents, and extended family talk naturally without relying on a younger relative to interpret every holiday or Sunday call.</li>
+<li><strong>Executive &amp; founder follow-ups:</strong> Ring a regional partner or country manager for two minutes right after reviewing a quote.</li>
+</ul>
+
+<h2 class="wp-block-heading" id="group-vs-direct">When to pick 1:1 calling vs. a multi-person room</h2>
+
+<p class="wp-block-paragraph">Use <strong>1:1 direct calling</strong> whenever you are calling an established contact for an unscheduled voice or video check-in. When you are inviting external guests who do not have a Lalia account—or presenting shared slides to 3+ participants—spin up a shareable <a href="/multilingual-video-calls">Lalia browser room link</a> instead.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Do direct 1:1 calls support Voice-Only mode?</strong><br>Yes. You can keep camera off or switch cleanly to audio-only when walking, driving hands-free, or conserving cellular signal.</p>
+
+<p class="wp-block-paragraph"><strong>Can I preview live bilingual speech recognition before signing up?</strong><br>Yes—open our <a href="/demo">interactive Translation Lab</a> right in your browser in 10 seconds, or create a <a href="/signup">free workspace</a> with 60 participant-minutes and 60 translation minutes included every month.</p>
+`,
+    endHeadline: 'Dial a contact.<br>Skip the language wall.',
+    endSub: 'Start free with 1:1 calling, browser guest rooms, and external AI meeting notes across 61 languages.',
+    faqs: [
+      {
+        q: 'How does 1:1 direct calling differ from sending a Lalia meeting room link?',
+        a: '1:1 direct calling rings a contact immediately—including native iOS CallKit incoming ring alerts—without generating a room link or waiting for everyone to open a calendar invite.',
+      },
+      {
+        q: 'How many languages work on 1:1 direct translated calls?',
+        a: 'All 61 supported languages and regional dialects in Lalia work on both 1:1 direct calls and multi-person video rooms.',
+      },
+    ],
+  },
+  {
+    slug: 'us-latam-nearshore-engineering-standups-english-spanish-portuguese',
+    eyebrow: 'TEAM PLAYBOOK · NEARSHORE ENGINEERING',
+    title: 'Running US–LATAM nearshore engineering standups in English, Spanish, and Portuguese',
+    h1Lead: 'US ↔ LATAM engineering',
+    h1Mint: 'without language bottlenecks.',
+    deck: 'Distributed product teams across the US, Mexico, Colombia, Argentina, and Brazil run faster when developers explain architecture edge cases in their sharpest language.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T16:10:00+00:00',
+    readMinutes: 6,
+    artCaption: 'EN ↔ ES ↔ PT IN ONE ROOM',
+    artMsgOne: { tag: 'BACKEND · SÃO PAULO (PT-BR)', text: 'Explains race condition freely in Portuguese.' },
+    artMsgTwo: { tag: 'PM · SAN FRANCISCO + QA · BOGOTÁ', text: 'Hear English and Spanish simultaneously.' },
+    artFootnote: 'Three engineers. Three languages. Zero extra pauses.',
+    toc: [
+      { id: 'hidden-tax', label: 'The hidden architecture tax of forcing one language' },
+      { id: 'trilingual-room', label: 'How EN ↔ ES ↔ PT works simultaneously in one room' },
+      { id: 'standup-to-tickets', label: 'Turning bilingual discussions into English/Spanish tickets' },
+      { id: 'external-calls', label: 'When sprints still live inside Google Meet or Zoom' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">Time-zone alignment made US–Latin America engineering hubs one of the strongest collaboration models in software. Yet even high-performing nearshore teams hit an everyday friction point: technical fluency is uneven, and architectural nuance is often the first casualty.</p>
+
+<p class="wp-block-paragraph">An infrastructure engineer in Bogotá or São Paulo might spot a subtle database lock risk during a sprint review—and summarize it in two cautious English sentences instead of five clear sentences in <a href="/translate/english-spanish">Spanish</a> or <a href="/translate/english-portuguese">Brazilian Portuguese</a> because speaking fast while thinking aloud in a second language is exhausting.</p>
+
+<h2 class="wp-block-heading" id="hidden-tax">The hidden architecture tax of forcing one language</h2>
+
+<ul class="wp-block-list">
+<li><strong>Junior and specialist voices go quiet.</strong> Strong individual contributors stay silent on open calls and type delayed follow-ups in Slack after the decision already shipped.</li>
+<li><strong>Retros stay surface-level.</strong> Root-cause debates over incidents, deadlines, or handoff friction require nuanced expression—people revert to brief polite updates when constrained to a non-native tongue.</li>
+<li><strong>Trilingual US + LATAM teams lack a neutral middle.</strong> Bringing US product managers, Hispanic LATAM QA leads, and Brazilian backend engineers onto one call routinely splits communication across two translators or slow text chat.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Let every engineer think at full speed<br>in their sharpest language.</p></div>
+
+<h2 class="wp-block-heading" id="trilingual-room">How EN ↔ ES ↔ PT works simultaneously in one room</h2>
+
+<p class="wp-block-paragraph">Because Lalia rooms route translated audio independently for every participant, trilingual teams do not need separate breakout channels:</p>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Each developer selects their preferred locale on join</strong>—choosing English, Español (México / Colombia / República Dominicana / España), or Português (Brasil / Portugal).</li>
+<li><strong>When two teammates already share a language, Lalia skips redundant playback.</strong> If your Bogotá QA engineer and Mexico City frontend lead both select Spanish, they hear each other’s natural voice directly with zero delay, while US and São Paulo teammates hear English and Portuguese translations respectively.</li>
+<li><strong>Screen sharing keeps PRs, logs, and architecture diagrams center stage</strong> while captions anchor API names, branch slugs, and SQL table identifiers visually.</li>
+</ol>
+
+<h2 class="wp-block-heading" id="standup-to-tickets">Turning bilingual discussions into sprint action items</h2>
+
+<p class="wp-block-paragraph">When sprint planning or an incident retro wraps up, enable transcript storage in your Lalia workspace to capture a speaker-labeled record plus structured Summary, Decisions, and Action Items—ready to export straight to Markdown for GitHub Issues, Linear, or Jira.</p>
+
+<h2 class="wp-block-heading" id="external-calls">When client calls still live inside Google Meet or Zoom</h2>
+
+<p class="wp-block-paragraph">Your engineering team does not need an all-or-nothing migration. Use Lalia live rooms for design critiques, sprint demos, and cross-border standups where everyone needs to debate freely, and connect Google Calendar to <a href="/ai-meeting-notetaker">Lalia’s External AI Notetaker</a> so standard <a href="/google-meet-translation">Google Meet</a> or <a href="/zoom-live-translation">Zoom</a> calls still produce speaker-diarized notes in the same workspace.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Does Lalia differentiate Brazilian Portuguese from European Portuguese, and regional Spanish accents?</strong><br>Yes. Lalia supports Português (Brasil), Português (Portugal), and regional Español variants including México, Colombia, República Dominicana, and España.</p>
+
+<p class="wp-block-paragraph"><strong>What if two developers on the call both speak English natively?</strong><br>Same-language pairs hear each other directly without hearing unnecessary translated voiceovers.</p>
+`,
+    endHeadline: 'Faster standups.<br>Sharper engineering.',
+    endSub: 'Run trilingual EN / ES / PT engineering rooms free with 60 participant and translation minutes monthly.',
+    faqs: [
+      {
+        q: 'Can English, Spanish, and Brazilian Portuguese speakers join the same Lalia call?',
+        a: 'Yes. Each teammate chooses their own preferred language on join, and Lalia translates across participants automatically while keeping same-language peers direct.',
+      },
+      {
+        q: 'Can we export technical action items for Jira or Linear after sprint planning?',
+        a: 'Yes. Lalia generates structured Summary, Decisions, and Action Items from recorded calls with 1-click Markdown and PDF export.',
+      },
+    ],
+  },
+  {
+    slug: 'cross-border-manufacturing-supplier-calls-mandarin-vietnamese',
+    eyebrow: 'TEAM PLAYBOOK · MANUFACTURING & SOURCING',
+    title: 'Cross-border manufacturing & supplier calls: keeping specs clear in Mandarin, Vietnamese & English',
+    h1Lead: 'Cross-border supplier calls',
+    h1Mint: 'with written clarity.',
+    deck: 'In overseas sourcing and hardware production, one misread tooling tolerance costs weeks on an ocean container. Combine live voice translation, visual screen sharing, and bilingual decision recaps.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T16:00:00+00:00',
+    readMinutes: 6,
+    artCaption: 'SPEC REVIEWS · EN ↔ ZH ↔ VI',
+    artMsgOne: { tag: 'BUYER · SCREEN SHARE', text: 'Points to packaging BOM & lead times.' },
+    artMsgTwo: { tag: 'FACTORY · MANDARIN OR VIETNAMESE', text: 'Answers clearly while captions log dates.' },
+    artFootnote: 'Voice aligns fast; written Decisions prevent disputes.',
+    toc: [
+      { id: 'email-lag-cost', label: 'Why asynchronous email chains cost entire production weeks' },
+      { id: 'live-qc-walkthrough', label: 'Running tooling & QC calls across Mandarin, Vietnamese, and English' },
+      { id: 'numbers-and-dates', label: 'Verifying SKU numbers, tolerances, and ship dates visually' },
+      { id: 'paper-trail', label: 'Locking every verbal promise into a bilingual recap' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">Hardware startups, consumer brands, and procurement teams operate in narrow live windows with overseas factories in Shenzhen, Ningbo, Ho Chi Minh City, or Hanoi. When questions arise over packaging thickness, anodizing finish, or MOQ changes, sending translated chat paragraphs overnight routinely turns a 10-minute alignment check into four days of back-and-forth.</p>
+
+<p class="wp-block-paragraph">Getting buyers, product engineers, and factory QA leads onto a live shared screen with <a href="/translate/english-mandarin">Mandarin</a>, <a href="/translate/english-vietnamese">Vietnamese</a>, and English spoken translation removes that turnaround lag immediately.</p>
+
+<h2 class="wp-block-heading" id="email-lag-cost">Why asynchronous email chains cost entire production weeks</h2>
+
+<ul class="wp-block-list">
+<li><strong>Photos without live dialogue leave ambiguity.</strong> A factory emails two defect pictures; you type five questions; a reply lands tomorrow evening asking which dimension you meant.</li>
+<li><strong>Sales reps translate politely instead of literally.</strong> Third-party middlemen sometimes smooth over bad news on tooling delays until deadlines slip.</li>
+<li><strong>Line engineers rarely join desktop webinars.</strong> Factory QA leads carrying a smartphone along an assembly line will click a mobile browser link—not download a new US conferencing app.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Talk straight to the engineer inspecting the batch—<br>with bilingual proof when you hang up.</p></div>
+
+<h2 class="wp-block-heading" id="live-qc-walkthrough">Running tooling &amp; QC calls across Mandarin, Vietnamese, and English</h2>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Send a zero-install Lalia room URL via WeChat, WhatsApp, or email.</strong> Factory leads tap once in Chrome or Safari and select <a href="/translate/english-mandarin">中文（简体）</a>, <a href="/translate/english-vietnamese">Tiếng Việt</a>, or any of <a href="/languages">61 supported languages</a>.</li>
+<li><strong>Share CAD drawings, BOM sheets, or packing checklists on screen</strong>—or let the supplier walk camera-in-hand past pre-production samples on their phone.</li>
+<li><strong>Speak in normal, steady clauses</strong> while Lalia plays phrase-level translated voice out loud and renders streaming captions for immediate visual confirmation.</li>
+</ol>
+
+<h2 class="wp-block-heading" id="numbers-and-dates">Verifying SKU numbers, tolerances, and ship dates visually</h2>
+
+<p class="wp-block-paragraph">In manufacturing calls, digits and units carry financial stakes. Lalia shows both the original speech line and the translated phrase in the live caption drawer, making it easy to verify <em>0.2 mm vs. 2.0 mm</em>, carton counts, and exact vessel cut-off dates right during the call before signing off.</p>
+
+<h2 class="wp-block-heading" id="paper-trail">Locking every verbal promise into a bilingual recap</h2>
+
+<p class="wp-block-paragraph">Verbal alignment only sticks when both sides have the same written record. With recording and transcript storage enabled, Lalia generates a structured <strong>Summary, Decisions, and Action Items</strong> brief right after hanging up—ready to email straight to the factory contact with PDF and plain-text transcripts attached.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Do overseas factories have to install an app or register?</strong><br>No. Browser guest links work directly in mobile or desktop browsers without accounts, downloads, or extra software.</p>
+
+<p class="wp-block-paragraph"><strong>What if an enterprise vendor insists on hosting the call on Zoom or Microsoft Teams?</strong><br>Invite or dispatch <a href="/ai-meeting-notetaker">Lalia’s External AI Notetaker</a> into their Zoom, Teams, Google Meet, or Webex call so you still capture speaker-labeled transcription, post-call translation, and action-item summaries.</p>
+`,
+    endHeadline: 'Tighter timelines.<br>Fewer costly surprises.',
+    endSub: 'Run live EN / ZH / VI supplier calls or connect Lalia Notetaker free with 60 monthly minutes included.',
+    faqs: [
+      {
+        q: 'Can English, Mandarin, and Vietnamese participants talk together on one Lalia call?',
+        a: 'Yes. Each participant selects their preferred language on join across 61 supported options, and hears phrase-level neural speech alongside live dual-language captions.',
+      },
+      {
+        q: 'How do we save agreed dates and specs after a supplier call?',
+        a: 'Enable transcript storage in your Lalia workspace to capture speaker-labeled bilingual transcripts and 1-click Summary, Decisions, and Action Items emails or PDF/Markdown exports.',
+      },
+    ],
+  },
+  {
     slug: 'zoom-translated-captions-vs-live-voice-translation',
     eyebrow: 'COMPARISON & WORKFLOW GUIDE',
     title: 'Zoom translated captions vs. live voice translation: what global teams need',

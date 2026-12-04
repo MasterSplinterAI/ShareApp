@@ -286,4 +286,554 @@ export const CORRIDOR_PAGES = [
       { label: 'Interpreter vs. Live AI Guide (Blog)', href: '/blog/interpreter-or-live-ai-translation' },
     ],
   },
+  {
+    slug: 'english-german',
+    eyebrow: 'ENGLISH ↔ GERMAN · CLAUSE-ORDER VOICE',
+    title: 'Real-Time English to German Meeting & Call Translation — Lalia',
+    description:
+      'Hold natural English ↔ German calls across DACH teams, engineering reviews, and enterprise partner meetings with phrase-level voice translation and bilingual AI notes.',
+    h1Lead: 'Clear English ↔ German',
+    h1Mint: 'partner & engineering calls.',
+    lead: 'German subordinate clauses send verbs to the end of the sentence, which breaks word-by-word translators. Lalia streams captions immediately while waiting for the complete German or English clause before speaking.',
+    primaryCta: { label: 'Start a free EN ↔ DE call', href: '/signup' },
+    secondaryCta: { label: 'Test English ↔ German live', href: '/demo?lang=de' },
+    audioSample: { src: '/assets/demo-voices/de.mp3', label: 'Play neural German voice sample' },
+    panelKicker: 'DACH PARTNER CALL SAMPLE',
+    panelTurns: [
+      {
+        meta: 'PRODUCT LEAD · ENGLISH',
+        main: '“We can deploy the staging build once Germany signs off on the data-retention schedule.”',
+        sub: 'Spoken in German: „Wir können den Staging-Build ausrollen, sobald Deutschland den Aufbewahrungsplan freigibt.“',
+      },
+      {
+        meta: 'PARTNER · DEUTSCH',
+        main: '„Verstanden. Unser Compliance-Team prüft die Vorlage bis Donnerstagmittag.“',
+        sub: 'Spoken in English: “Understood. Our compliance team will review the template by Thursday noon.”',
+      },
+    ],
+    dialects: ['🇺🇸 / 🇬🇧 English', '🇩🇪 Deutsch (German)', '🇨🇭 Deutsch (Schweiz)'],
+    sections: [
+      {
+        kicker: 'ENGINEERED FOR DACH WORKFLOWS',
+        heading: 'Natural pacing for Germany, Austria, and Switzerland',
+        intro:
+          'Technical specifications, formal vs. informal register (Sie/du), and multi-clause sentences need full-clause context before audio synthesis.',
+        cards: [
+          {
+            title: 'Waiting for clause-final German verbs',
+            body: 'Subordinate clauses with weil, dass, or obwohl place the finite verb last. Phrase-level commits prevent premature guesses before the core action is spoken.',
+          },
+          {
+            title: 'Includes Swiss German locale selection',
+            body: 'Participants across Munich, Berlin, Vienna, and Zurich can choose standard Deutsch or Deutsch (Schweiz) right inside the join card.',
+          },
+          {
+            title: 'Clean recaps after external Teams & Zoom calls',
+            body: 'Connect Microsoft Outlook or Google Calendar so Lalia’s AI Notetaker captures action items from DACH vendor calls even when a call stays on Teams or Zoom.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does Lalia support Swiss German alongside standard German?',
+        a: 'Yes. Lalia includes both Deutsch (German) and Deutsch (Schweiz) in its 61 supported languages and regional dialects.',
+      },
+      {
+        q: 'Why does phrase-level translation matter for German business calls?',
+        a: 'In German subordinate clauses, negation and conjugated verbs frequently appear at the very end of a clause. Waiting for a natural phrase commit avoids speaking the wrong meaning mid-sentence.',
+      },
+      {
+        q: 'Do DACH clients need to install desktop software to join a Lalia room?',
+        a: 'No. Guests join from a browser link in Chrome, Safari, or Edge with audio, video, captions, and screen sharing ready immediately.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'All 61 Languages', href: '/languages' },
+      { label: 'Microsoft Teams Notes', href: '/microsoft-teams-translation' },
+      { label: 'English ↔ French', href: '/translate/english-french' },
+      { label: 'Why Phrase Commits Beat Word Streaming', href: '/blog/why-phrase-level-commits-beat-word-by-word-streaming' },
+    ],
+  },
+  {
+    slug: 'english-french',
+    eyebrow: 'ENGLISH ↔ FRENCH · GLOBAL COMMERCIAL CALLS',
+    title: 'Live English to French Voice Translation for Video Calls — Lalia',
+    description:
+      'Run bilingual English ↔ French client calls, Canadian & European team syncs, and NGO coordination with live spoken voice translation and regional French dialects.',
+    h1Lead: 'Seamless English ↔ French',
+    h1Mint: 'live voice rooms.',
+    lead: 'Bridge teams across North America, France, Belgium, and Francophone Africa with dedicated spoken audio lanes, Français (France) and Français (Canada) selection, and bilingual transcripts.',
+    primaryCta: { label: 'Start a free EN ↔ FR call', href: '/signup' },
+    secondaryCta: { label: 'Test English ↔ French live', href: '/demo?lang=fr' },
+    audioSample: { src: '/assets/demo-voices/fr.mp3', label: 'Play neural French voice sample' },
+    panelKicker: 'PARIS ↔ MONTRÉAL CLIENT SYNC',
+    panelTurns: [
+      {
+        meta: 'ACCOUNT LEAD · ENGLISH',
+        main: '“Let’s walk through the onboarding milestones and confirm who owns weekly reporting.”',
+        sub: 'Spoken in French: « Passons en revue les étapes d’intégration et confirmons qui gère le suivi hebdomadaire. »',
+      },
+      {
+        meta: 'CLIENT · FRANÇAIS',
+        main: '« Parfait. Camille prendra le reporting mensuel et nous gardons les appels le mardi. »',
+        sub: 'Spoken in English: “Great. Camille will take monthly reporting and we will keep calls on Tuesdays.”',
+      },
+    ],
+    dialects: ['🇺🇸 / 🇬🇧 English', '🇫🇷 Français (French)', '🇨🇦 Français (Canada)'],
+    sections: [
+      {
+        kicker: 'REGIONAL CLARITY',
+        heading: 'From Paris discovery calls to bilingual Canadian operations',
+        intro:
+          'Even bilingual teams often have one side who thinks faster and speaks more persuasively in their first language.',
+        cards: [
+          {
+            title: 'France & Canadian French variants',
+            body: 'Choose Français or Français (Canada) on join so vocabulary, idioms, and pronunciation feel natural for European and Québec counterparts alike.',
+          },
+          {
+            title: '1-on-1 direct calling + group rooms',
+            body: 'Ring a French-speaking colleague directly like a phone call, or send a browser link for multi-stakeholder workshops with screen sharing.',
+          },
+          {
+            title: 'Broadcast & interpreter-friendly floor mode',
+            body: 'Switch larger webinars or town halls to Broadcast Mode or plug in a human interpreter when a formal event requires certified moderation.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does Lalia support Canadian French as well as European French?',
+        a: 'Yes. Lalia lists both Français and Français (Canada) across its 61 supported languages and regional dialects.',
+      },
+      {
+        q: 'Can each participant hear a different language on the same call?',
+        a: 'Yes. If an account team joins in English, a partner joins in French, and an executive joins in Spanish, each listener receives their own private translated audio lane.',
+      },
+      {
+        q: 'Are billing and transcripts locked behind a credit card to try?',
+        a: 'No. Every Free workspace includes 60 participant-minutes and 60 translation minutes every month with no card required.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'All 61 Languages', href: '/languages' },
+      { label: 'Client Calls Without Downloads', href: '/blog/translate-client-calls-without-app-downloads' },
+      { label: 'English ↔ Italian', href: '/translate/english-italian' },
+      { label: 'Multilingual Video Calls', href: '/multilingual-video-calls' },
+    ],
+  },
+  {
+    slug: 'english-korean',
+    eyebrow: 'ENGLISH ↔ KOREAN · VERB-FINAL PHRASE ENGINE',
+    title: 'Real-Time English to Korean Voice Translation for Meetings — Lalia',
+    description:
+      'Host real-time English ↔ Korean video calls for semiconductor, hardware, gaming, and commercial teams with phrase-level voice translation and captions.',
+    h1Lead: 'Built for English ↔ Korean',
+    h1Mint: 'cross-Pacific calls.',
+    lead: 'Korean sentences place politeness endings and key verbs at the very end of the clause. Lalia buffers full phrases cleanly while streaming instant captions so Seoul and US teams move without hesitation.',
+    primaryCta: { label: 'Start a free EN ↔ KO call', href: '/signup' },
+    secondaryCta: { label: 'Try the live Translation Lab', href: '/demo' },
+    audioSample: { src: '/assets/demo-voices/ko.mp3', label: 'Play neural Korean voice sample' },
+    panelKicker: 'HARDWARE & PRODUCT SYNC SAMPLE',
+    panelTurns: [
+      {
+        meta: 'PRODUCT MANAGER · ENGLISH',
+        main: '“Did the thermal test results change your shipping window for next month?”',
+        sub: 'Spoken in Korean: “발열 테스트 결과 때문에 다음 달 출하 일정이 바뀌었나요?”',
+      },
+      {
+        meta: 'PARTNER · 한국어',
+        main: '“아니요, 수율은 목표 범위 안에 있어서 원래 일정대로 진행합니다.”',
+        sub: 'Spoken in English: “No—yield stayed inside our target range, so we are proceeding on the original schedule.”',
+      },
+    ],
+    dialects: ['🇺🇸 / 🇬🇧 English', '🇰🇷 한국어 (Korean)'],
+    sections: [
+      {
+        kicker: 'CROSS-PACIFIC COLLABORATION',
+        heading: 'Designed for specs, QA reviews, and creative direction',
+        intro:
+          'When hardware specs, game builds, or partnership terms are under discussion, reading cramped subtitles slows down visual reviews.',
+        cards: [
+          {
+            title: 'Clause-final accuracy without awkward stops',
+            body: 'Streaming interim captions show Korean and English text forming immediately, while spoken neural audio waits for complete clauses so listeners hear coherent answers.',
+          },
+          {
+            title: 'Share Figma, CAD, or spreadsheets live',
+            body: 'Keep everyone’s eyes on shared prototypes and schedules instead of asking team members to type follow-ups in a separate chat window.',
+          },
+          {
+            title: 'Exportable AI action items in one click',
+            body: 'Turn recorded sessions into structured Summary, Decisions, and Action Items—and keep Zoom/Meet external calls organized in the same Lalia Notetaker feed.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How does Lalia handle Korean sentence structure in real time?',
+        a: 'Because Korean uses Subject-Object-Verb order with sentence-final endings that carry tense and negation, Lalia separates instant streaming captions from phrase-level spoken synthesis.',
+      },
+      {
+        q: 'Can Korean suppliers or studios join from mobile without installing an app?',
+        a: 'Yes. Guests open a Lalia link in Safari or Chrome on web or mobile, select 한국어, and participate immediately.',
+      },
+      {
+        q: 'Does Lalia work alongside Google Calendar and Outlook?',
+        a: 'Yes. Connect either calendar so Lalia’s AI Notetaker can auto-join and transcribe standard Zoom, Google Meet, Microsoft Teams, or Webex meetings.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'All 61 Languages', href: '/languages' },
+      { label: 'English ↔ Japanese', href: '/translate/english-japanese' },
+      { label: 'English ↔ Mandarin', href: '/translate/english-mandarin' },
+      { label: 'Zoom vs. Live Voice Translation', href: '/blog/zoom-translated-captions-vs-live-voice-translation' },
+    ],
+  },
+  {
+    slug: 'english-arabic',
+    eyebrow: 'ENGLISH ↔ ARABIC · REAL-TIME VOICE & CAPTIONS',
+    title: 'Live English to Arabic Voice Translation for Video Calls — Lalia',
+    description:
+      'Bridge English and Arabic across MENA consulting, commercial partnerships, education, and client consultations with spoken voice translation and RTL caption support.',
+    h1Lead: 'Clear English ↔ Arabic',
+    h1Mint: 'live video meetings.',
+    lead: 'Communicate naturally across Riyadh, Dubai, Cairo, London, and New York with dedicated English and Arabic spoken audio channels, readable bilingual transcripts, and zero guest downloads.',
+    primaryCta: { label: 'Start a free EN ↔ AR call', href: '/signup' },
+    secondaryCta: { label: 'Try the live Translation Lab', href: '/demo' },
+    audioSample: { src: '/assets/demo-voices/ar.mp3', label: 'Play neural Arabic voice sample' },
+    panelKicker: 'ADVISORY & PARTNER CALL SAMPLE',
+    panelTurns: [
+      {
+        meta: 'ADVISOR · ENGLISH',
+        main: '“Before Friday, we will share the updated rollout phases for your regional offices.”',
+        sub: 'Spoken in Arabic: «سنشارك قبل يوم الجمعة مراحل الإطلاق المحدّثة لمكاتبكم الإقليمية.»',
+      },
+      {
+        meta: 'CLIENT · العربية',
+        main: '«ممتاز، أرسلوا النسخة الإنجليزية والعربية وسنراجعها مع الفريق التنفيذي.»',
+        sub: 'Spoken in English: “Excellent—send both the English and Arabic versions and we will review them with the executive team.”',
+      },
+    ],
+    dialects: ['🇺🇸 / 🇬🇧 English', '🇸🇦 العربية (Arabic)'],
+    sections: [
+      {
+        kicker: 'CLIENT & ENTERPRISE CONVERSATIONS',
+        heading: 'Fast relationship building without awkward delays',
+        intro:
+          'Business and advisory conversations across MENA rely heavily on rapport and direct clarity between decision-makers.',
+        cards: [
+          {
+            title: 'Listen in natural speech, verify in text',
+            body: 'Hear phrase-level neural Arabic or English speech while tracking parallel live captions in the room drawer.',
+          },
+          {
+            title: 'No account needed for external stakeholders',
+            body: 'Send an invite link over WhatsApp, SMS, or email; executives click once in Chrome or Safari and choose العربية.',
+          },
+          {
+            title: 'Direct 1:1 calling for quick follow-ups',
+            body: 'Schedule recurring group rooms or ring workspace contacts directly in 1:1 mode whenever a quick decision cannot wait for the next calendar invite.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Are Arabic transcripts and captions readable in the Lalia room?',
+        a: 'Yes. Lalia displays both the original utterance and its translation in the live caption drawer and saves them clearly when transcript storage is enabled.',
+      },
+      {
+        q: 'Can Arabic-speaking guests join from an iPhone or Android browser?',
+        a: 'Yes. Guests do not need to download an app or create an account—any modern mobile or desktop browser works.',
+      },
+      {
+        q: 'Can Lalia also join Zoom or Teams calls scheduled by clients?',
+        a: 'Yes. Connect Google Calendar or Outlook—or paste any meeting URL—to send Lalia’s AI Notetaker into external Zoom, Google Meet, Microsoft Teams, or Webex calls for transcription and summaries.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'All 61 Languages', href: '/languages' },
+      { label: 'AI Meeting Notetaker', href: '/ai-meeting-notetaker' },
+      { label: '1:1 Direct Calling Guide', href: '/blog/direct-translated-phone-style-calls-on-iphone-and-web' },
+      { label: 'Multilingual Video Calls', href: '/multilingual-video-calls' },
+    ],
+  },
+  {
+    slug: 'english-hindi',
+    eyebrow: 'ENGLISH ↔ HINDI · VOICE & MULTILINGUAL TEAMS',
+    title: 'Live English to Hindi Voice Translation for Calls & Teams — Lalia',
+    description:
+      'Support English ↔ Hindi team syncs, client onboarding, training, and family or community conversations with live spoken voice translation and bilingual captions.',
+    h1Lead: 'Natural English ↔ Hindi',
+    h1Mint: 'conversations in real time.',
+    lead: 'Bridge distributed engineering teams, field operations, customer onboarding, and multilingual families with spoken English ↔ Hindi voice translation and zero guest app downloads.',
+    primaryCta: { label: 'Start a free EN ↔ HI call', href: '/signup' },
+    secondaryCta: { label: 'Try the live Translation Lab', href: '/demo' },
+    audioSample: { src: '/assets/demo-voices/hi.mp3', label: 'Play neural Hindi voice sample' },
+    panelKicker: 'OPERATIONS & ONBOARDING SAMPLE',
+    panelTurns: [
+      {
+        meta: 'OPERATIONS LEAD · ENGLISH',
+        main: '“Please confirm the dispatch checklist with the warehouse supervisor this afternoon.”',
+        sub: 'Spoken in Hindi: “कृपया आज दोपहर वेयरहाउस सुपरवाइज़र के साथ डिस्पैच चेकलिस्ट की पुष्टि कर लें।”',
+      },
+      {
+        meta: 'COORDINATOR · हिन्दी',
+        main: '“जी हाँ, हम तीन बजे तक अपडेट की गई रिपोर्ट अपलोड कर देंगे।”',
+        sub: 'Spoken in English: “Yes—we will upload the updated report by three o’clock.”',
+      },
+    ],
+    dialects: ['🇺🇸 / 🇬🇧 English', '🇮🇳 हिन्दी (Hindi)', '🇮🇳 বাংলা / தமிழ் / తెలుగు / ਪੰਜਾਬੀ (Also supported)'],
+    sections: [
+      {
+        kicker: 'VOICE FIRST, TEXT BACKUP',
+        heading: 'Clear communication across field ops, training, and global offices',
+        intro:
+          'When field leads, regional specialists, or extended family members prefer speaking Hindi while headquarters works in English, live voice removes friction immediately.',
+        cards: [
+          {
+            title: 'Comfortable mobile browser experience',
+            body: 'Participants can join from Android Chrome or iOS Safari in one tap without creating accounts or typing long setup steps.',
+          },
+          {
+            title: 'Clause-aware handling of Hindi SOV order',
+            body: 'Like Japanese and German, Hindi places verbs at the end of a clause. Waiting for natural phrase boundaries keeps spoken English clear and direct.',
+          },
+          {
+            title: 'Also supports 10+ regional Indian languages',
+            body: 'Teammates who prefer Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, or Urdu can join the exact same room in their preferred language.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can other Indian languages join the same English ↔ Hindi room?',
+        a: 'Yes. Every participant in a Lalia room selects their own language independently, including Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, and Urdu.',
+      },
+      {
+        q: 'Can guests try it on a slow or mobile connection?',
+        a: 'Lalia runs over WebRTC and includes a Voice-Only bandwidth option alongside full video and screen sharing.',
+      },
+      {
+        q: 'How much does it cost to get started?',
+        a: 'Every Free account gets 60 participant-minutes and 60 translation minutes per month with no credit card required.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'All 61 Languages', href: '/languages' },
+      { label: 'Client Calls Without Downloads', href: '/blog/translate-client-calls-without-app-downloads' },
+      { label: 'AI Meeting Notetaker', href: '/ai-meeting-notetaker' },
+      { label: 'Meetings Without Translators', href: '/blog/meetings-without-translators' },
+    ],
+  },
+  {
+    slug: 'english-italian',
+    eyebrow: 'ENGLISH ↔ ITALIAN · DESIGN, SUPPLY & CLIENT CALLS',
+    title: 'Live English to Italian Voice Translation for Meetings — Lalia',
+    description:
+      'Run live English ↔ Italian design reviews, artisan supplier calls, luxury retail syncs, and partner meetings with spoken neural voice translation and AI notes.',
+    h1Lead: 'Expressive English ↔ Italian',
+    h1Mint: 'partner & design calls.',
+    lead: 'Collaborate directly with mills, workshops, architects, and partners across Italy without pausing every minute for chat translation—while capturing bilingual recaps automatically.',
+    primaryCta: { label: 'Start a free EN ↔ IT call', href: '/signup' },
+    secondaryCta: { label: 'Try the live Translation Lab', href: '/demo' },
+    audioSample: { src: '/assets/demo-voices/it.mp3', label: 'Play neural Italian voice sample' },
+    panelKicker: 'DESIGN & PRODUCTION REVIEW SAMPLE',
+    panelTurns: [
+      {
+        meta: 'BUYER · ENGLISH',
+        main: '“Can we keep the matte finish on the clasp and shorten lead time by ten days?”',
+        sub: 'Spoken in Italian: «Possiamo mantenere la finitura opaca sulla chiusura e ridurre i tempi di consegna di dieci giorni?»',
+      },
+      {
+        meta: 'WORKSHOP · ITALIANO',
+        main: '«Sì, con la pelle già in magazzino possiamo spedire i campioni lunedì prossimo.»',
+        sub: 'Spoken in English: “Yes—with the leather already in stock we can ship samples next Monday.”',
+      },
+    ],
+    dialects: ['🇺🇸 / 🇬🇧 English', '🇮🇹 Italiano (Italian)'],
+    sections: [
+      {
+        kicker: 'BUILT FOR MAKERS & PARTNERS',
+        heading: 'Walk through samples, CAD specs, and deadlines live',
+        intro:
+          'Design, fashion, industrial equipment, and food/hospitality teams rely on nuanced back-and-forth over materials and timelines.',
+        cards: [
+          {
+            title: 'Video + screen share while voices translate',
+            body: 'Hold swatches up to the camera or share production PDFs while hearing natural Italian or English speech in real time.',
+          },
+          {
+            title: 'Browser links guests actually click',
+            body: 'Small workshops and external consultants do not have time to troubleshoot new apps—one click in Safari or Chrome connects them immediately.',
+          },
+          {
+            title: 'Structured post-call summary & action list',
+            body: 'Review agreed quantities, materials, and ship dates right in Lalia and email the recap to everyone on the thread.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I turn on AI meeting summaries for an English ↔ Italian call?',
+        a: 'Yes. With transcript storage enabled on your workspace, Lalia produces speaker-labeled bilingual transcripts plus Summary, Decisions, and Action Items after the call.',
+      },
+      {
+        q: 'Does Lalia duck the speaker’s original audio while speaking Italian or English?',
+        a: 'Yes. Lalia lowers the original speaker’s volume slightly while the translated phrase plays so both voices remain clear without colliding.',
+      },
+      {
+        q: 'Can I invite Italian partners to a Zoom call instead if they prefer Zoom?',
+        a: 'Yes—if an external partner insists on Zoom, Teams, or Meet, send Lalia’s external AI Notetaker to record, diarize, and summarize that call.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'All 61 Languages', href: '/languages' },
+      { label: 'Cross-Border Supplier Calls', href: '/blog/cross-border-manufacturing-supplier-calls-mandarin-vietnamese' },
+      { label: 'English ↔ French', href: '/translate/english-french' },
+      { label: 'Zoom Translation & Notes', href: '/zoom-live-translation' },
+    ],
+  },
+  {
+    slug: 'english-vietnamese',
+    eyebrow: 'ENGLISH ↔ VIETNAMESE · SOURCING & DEV TEAMS',
+    title: 'Live English to Vietnamese Voice Translation for Calls — Lalia',
+    description:
+      'Communicate live in English ↔ Vietnamese across apparel and electronics manufacturing, offshore engineering standups, and client services with captions and voice translation.',
+    h1Lead: 'Direct English ↔ Vietnamese',
+    h1Mint: 'factory & engineering syncs.',
+    lead: 'Eliminate overnight email loops between US buyers or engineering leads and teams in Ho Chi Minh City, Hanoi, and Da Nang—with live spoken voice translation and bilingual captions.',
+    primaryCta: { label: 'Start a free EN ↔ VI call', href: '/signup' },
+    secondaryCta: { label: 'Try the live Translation Lab', href: '/demo' },
+    panelKicker: 'SUPPLIER & ENGINEERING SYNC SAMPLE',
+    panelTurns: [
+      {
+        meta: 'SOURCING LEAD · ENGLISH',
+        main: '“Before the container leaves Friday, can we verify the carton barcode labels?”',
+        sub: 'Spoken in Vietnamese: “Trước khi container rời cảng vào thứ Sáu, chúng ta có thể kiểm tra lại nhãn mã vạch trên thùng carton không?”',
+      },
+      {
+        meta: 'FACTORY TEAM · TIẾNG VIỆT',
+        main: '“Được ạ, chúng tôi đang chụp ảnh mẫu thùng và gửi lên ngay trong cuộc gọi này.”',
+        sub: 'Spoken in English: “Yes—we are taking photos of the carton label right now and uploading them during this call.”',
+      },
+    ],
+    dialects: ['🇺🇸 / 🇬🇧 English', '🇻🇳 Tiếng Việt (Vietnamese)'],
+    sections: [
+      {
+        kicker: 'MANUFACTURING & SOFTWARE TEAMS',
+        heading: 'Resolve floor-level questions in one live conversation',
+        intro:
+          'When time zones overlap by just two or three hours in the morning or evening, fixing spec questions live saves days of back-and-forth messaging.',
+        cards: [
+          {
+            title: 'One-click browser guest access on factory floors',
+            body: 'QA engineers and line supervisors join straight from a mobile browser—no corporate VPN or desktop client needed.',
+          },
+          {
+            title: 'Bilingual text verification for part numbers & SKU codes',
+            body: 'Because numbers and SKU codes are unforgiving, Lalia pairs spoken Vietnamese/English translation with live streaming captions you can verify visually.',
+          },
+          {
+            title: 'Action items shared immediately after wrap-up',
+            body: 'Export PDF or Markdown notes with clear owners so overnight follow-ups start accurately the next morning.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does Lalia support Vietnamese in both live voice translation and captions?',
+        a: 'Yes. Tiếng Việt is included across Lalia’s 61 supported languages for live speech recognition, bilingual captions, and neural spoken translation.',
+      },
+      {
+        q: 'Can factory supervisors join from an Android phone or tablet?',
+        a: 'Yes. Lalia guest links work directly in mobile browsers with zero install, alongside our web and mobile apps.',
+      },
+      {
+        q: 'Can we try an English ↔ Vietnamese call before paying?',
+        a: 'Yes. Start free with 60 participant-minutes and 60 translation minutes every month—no credit card required.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'All 61 Languages', href: '/languages' },
+      { label: 'Cross-Border Supplier Playbook', href: '/blog/cross-border-manufacturing-supplier-calls-mandarin-vietnamese' },
+      { label: 'English ↔ Mandarin', href: '/translate/english-mandarin' },
+      { label: 'AI Meeting Notetaker', href: '/ai-meeting-notetaker' },
+    ],
+  },
+  {
+    slug: 'english-ukrainian',
+    eyebrow: 'ENGLISH ↔ UKRAINIAN · ENGINEERING & SUPPORT CALLS',
+    title: 'Live English to Ukrainian Voice Translation for Video Calls — Lalia',
+    description:
+      'Host real-time English ↔ Ukrainian engineering reviews, client support, NGO coordination, and 1:1 calls with live voice translation and bilingual captions.',
+    h1Lead: 'Clear English ↔ Ukrainian',
+    h1Mint: 'team & community calls.',
+    lead: 'Connect product teams, distributed developers, humanitarian coordinators, and clients speaking English and Ukrainian—with instant browser guest links, spoken voice translation, and structured recaps.',
+    primaryCta: { label: 'Start a free EN ↔ UK call', href: '/signup' },
+    secondaryCta: { label: 'Try the live Translation Lab', href: '/demo' },
+    panelKicker: 'ENGINEERING & COORDINATION SAMPLE',
+    panelTurns: [
+      {
+        meta: 'TEAM LEAD · ENGLISH',
+        main: '“Let’s prioritize the payment webhook fix before cutting the release branch.”',
+        sub: 'Spoken in Ukrainian: «Давайте поставимо виправлення платіжного вебхука в пріоритет перед створенням релізної гілки.»',
+      },
+      {
+        meta: 'ENGINEER · УКРАЇНСЬКА',
+        main: '«Зрозуміло. Я оновлю тести й відкрию пул-реквест за годину.»',
+        sub: 'Spoken in English: “Got it. I will update the tests and open the pull request within an hour.”',
+      },
+    ],
+    dialects: ['🇺🇸 / 🇬🇧 English', '🇺🇦 Українська (Ukrainian)'],
+    sections: [
+      {
+        kicker: 'LOW-FRICTION ACCESS',
+        heading: 'Built for distributed teams, NGOs, and everyday intake calls',
+        intro:
+          'When colleagues or community members are joining from laptops or mobile connections on the move, lightweight browser access makes every call easier to start.',
+        cards: [
+          {
+            title: 'Voice-Only mode for variable connections',
+            body: 'Toggle Voice-Only mode when bandwidth is tight while keeping phrase-level spoken translation and live captions active.',
+          },
+          {
+            title: 'Independent language lanes in group rooms',
+            body: 'Even if Ukrainian, Polish, German, and English speakers join the same session, each participant hears speech in their chosen language.',
+          },
+          {
+            title: 'Private workspace transcripts & Markdown export',
+            body: 'Save bilingual transcripts and export concise Decisions and Action Items for engineering trackers or partner updates.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is Ukrainian supported alongside Polish and other Eastern European languages?',
+        a: 'Yes. Lalia’s 61 supported languages include Українська (Ukrainian), Polski (Polish), Čeština (Czech), Română (Romanian), and many more—all selectable per participant in the same room.',
+      },
+      {
+        q: 'Can participants switch to voice-only if video bandwidth is limited?',
+        a: 'Yes. Any participant can mute video or join audio-only without interrupting live voice translation or captions.',
+      },
+      {
+        q: 'Do external guests need an account to join an English ↔ Ukrainian call?',
+        a: 'No. External guests join from a single shareable link with zero download or signup required.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'All 61 Languages', href: '/languages' },
+      { label: 'Multilingual Video Calls', href: '/multilingual-video-calls' },
+      { label: 'English ↔ German', href: '/translate/english-german' },
+      { label: 'Calendar Auto-Join Notetaker', href: '/blog/connect-google-calendar-and-outlook-to-ai-meeting-notetaker' },
+    ],
+  },
 ];
