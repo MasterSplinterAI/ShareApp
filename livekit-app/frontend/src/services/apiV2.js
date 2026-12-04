@@ -428,6 +428,7 @@ export const v2Notetaker = {
   getSession: (id) => apiV2.get(`/notetaker/sessions/${encodeURIComponent(id)}`).then((r) => r.data),
   stopSession: (id) => apiV2.post(`/notetaker/sessions/${encodeURIComponent(id)}/stop`, {}).then((r) => r.data),
   calendars: () => apiV2.get('/notetaker/calendars').then((r) => r.data),
+  listCalendars: () => apiV2.get('/notetaker/calendars').then((r) => r.data),
   connectCalendarUrl: (provider = 'google_calendar', opts = {}) =>
     apiV2
       .post('/notetaker/calendars/connect-url', {

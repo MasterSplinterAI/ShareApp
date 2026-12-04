@@ -114,7 +114,7 @@ export default function V2NotetakerPage() {
     try {
       const [sessRes, calRes] = await Promise.all([
         v2Notetaker.listSessions(),
-        v2Notetaker.listCalendars().catch(() => null),
+        v2Notetaker.calendars().catch(() => null),
       ]);
       setSessions(Array.isArray(sessRes?.sessions) ? sessRes.sessions : []);
       if (calRes?.inviteEmail) {
