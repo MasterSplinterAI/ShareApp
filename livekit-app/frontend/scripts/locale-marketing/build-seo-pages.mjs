@@ -292,7 +292,7 @@ async function syncBlogIndex() {
 async function syncLanguagesCorridorLinks() {
   const languagesPath = path.join(PUBLIC, 'languages/index.html');
   let html = await readFile(languagesPath, 'utf8');
-  html = html.replace(/\n?<!-- mkt-corridors-begin -->[\s\S]*?<!-- mkt-corridors-end -->\n?/g, '\n');
+  html = html.replace(/[ \t]*\n?[ \t]*<!-- mkt-corridors-begin -->[\s\S]*?<!-- mkt-corridors-end -->[ \t]*\n?/g, '\n');
 
   const linksHtml = CORRIDOR_PAGES.map(
     (c) => `<a class="lang-corridor-pill" href="/translate/${esc(c.slug)}"><strong>${esc(c.h1Lead)}</strong><span>Explore corridor ↗</span></a>`
