@@ -231,7 +231,7 @@ export const BLOG_POSTS = [
 
 <p class="wp-block-paragraph"><strong>Do direct 1:1 calls support Voice-Only mode?</strong><br>Yes. You can keep camera off or switch cleanly to audio-only when walking, driving hands-free, or conserving cellular signal.</p>
 
-<p class="wp-block-paragraph"><strong>Can I preview live bilingual speech recognition before signing up?</strong><br>Yes—open our <a href="/demo">interactive Translation Lab</a> right in your browser in 10 seconds, or create a <a href="/signup">free workspace</a> with 60 participant-minutes and 60 translation minutes included every month.</p>
+<p class="wp-block-paragraph"><strong>Can I preview live bilingual speech recognition before signing up?</strong><br>Yes—open our <a href="/demo">interactive Translation Lab</a> right in your browser in 10 seconds, download <a href="https://apps.apple.com/us/app/lalia-live/id6831799604" target="_blank" rel="noopener noreferrer">Lalia Live on the Apple App Store</a>, or create a <a href="/signup">free workspace</a> with 60 participant-minutes and 60 translation minutes included every month.</p>
 `,
     endHeadline: 'Dial a contact.<br>Skip the language wall.',
     endSub: 'Start free with 1:1 calling, browser guest rooms, and external AI meeting notes across 61 languages.',

@@ -36,11 +36,14 @@ from tts_lane import (
     resolve_xai_voice_id,
 )
 from codeswitch_source_language import (
+    infer_latin_language,
     infer_script_language,
+    is_non_latin_language,
     lane_is_same_language,
     next_source_flip,
     resolve_detected_language,
     speech_data_detected_language,
+    text_has_mixed_languages,
     text_has_mixed_scripts,
 )
 from residual_guard import is_residual_repeat
@@ -1895,6 +1898,8 @@ class TranscriptionOnlyAgent:
         L = f"[{speaker_id}]"
         configured_speaker_lang = self.participant_languages.get(speaker_id) or "en"
         effective_source_lang: List[str] = [configured_speaker_lang]
+        source_flip_pending: List[str] = [""]
+        source_flip_count: List[int] = [0]
         turn_is_multilingual: List[bool] = [False]
         turn_seen_langs: Set[str] = set()
         lanes: Dict[str, TargetLaneState] = {}
@@ -1943,8 +1948,10 @@ class TranscriptionOnlyAgent:
             eff = effective_source_lang[0]
             if lane.is_same_language or eff != tgt_lang:
                 return eff
+            room_langs = list(self.participant_languages.values())
             for cand in (
-                infer_script_language(text_sample, configured_speaker_lang, list(self.participant_languages.values())),
+                infer_script_language(text_sample, configured_speaker_lang, room_langs),
+                infer_latin_language(text_sample, room_langs),
                 *(lang for lang in turn_seen_langs if lang != tgt_lang),
                 configured_speaker_lang,
             ):
@@ -2650,12 +2657,18 @@ class TranscriptionOnlyAgent:
             interjected_during_turn[0] = False
             turn_is_multilingual[0] = False
             turn_seen_langs.clear()
+            effective_source_lang[0] = configured_speaker_lang
+            source_flip_pending[0] = ""
+            source_flip_count[0] = 0
             turn_id[0] = None
             await reconcile_lanes()
 
         async def start_new_turn() -> None:
             turn_is_multilingual[0] = False
             turn_seen_langs.clear()
+            effective_source_lang[0] = configured_speaker_lang
+            source_flip_pending[0] = ""
+            source_flip_count[0] = 0
             await reconcile_lanes()
             for lane in lanes.values():
                 lane.cancel_inflight()
@@ -3018,9 +3031,6 @@ class TranscriptionOnlyAgent:
         )
         await self._register_caption_session(caption_session)
 
-        source_flip_pending: List[str] = [""]
-        source_flip_count: List[int] = [0]
-
         async def note_detected_language(
             speech_data: Any, *, is_final: bool, text: str = ""
         ) -> None:
@@ -3035,20 +3045,20 @@ class TranscriptionOnlyAgent:
                 configured_lang=configured_speaker_lang,
                 room_langs=room_langs,
             )
-            if detected:
+            word_count = len((text or "").split())
+            if detected and (is_final or word_count >= 2 or is_non_latin_language(detected)):
                 turn_seen_langs.add(detected)
 
-            # Check if the open turn itself now mixes scripts (e.g. English + Russian in one bubble)
+            # Check if the open turn itself now mixes languages/scripts
             live_turn_text = join_nonempty(dg_buffer.live_text(), text)
             became_multilingual = False
             if not turn_is_multilingual[0] and (
-                len(turn_seen_langs) > 1 or text_has_mixed_scripts(live_turn_text)
+                len(turn_seen_langs) > 1 or text_has_mixed_languages(live_turn_text, room_langs)
             ):
                 turn_is_multilingual[0] = True
                 became_multilingual = True
 
             prev = effective_source_lang[0]
-            word_count = len((text or "").split())
             new_eff, pending, count, flipped = next_source_flip(
                 prev,
                 detected,

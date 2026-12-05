@@ -31,6 +31,8 @@ test('marketing pages have a single canonical link, 61 languages, Notetaker show
   assert.ok(!enHome.includes('30+'), 'en home has no outdated 30+ language count');
   assert.ok(enHome.includes('61 languages'), 'en home highlights 61 languages');
   assert.ok(enHome.includes('id="notetaker"'), 'en home includes External AI Notetaker spotlight');
+  assert.ok(enHome.includes('name="apple-itunes-app" content="app-id=6831799604"'), 'en home includes iOS Smart App Banner');
+  assert.ok(enHome.includes('https://apps.apple.com/us/app/lalia-live/id6831799604'), 'en home includes live App Store link');
 
   const ldMatch = enHome.match(/<!-- mkt-jsonld-begin -->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>\s*<!-- mkt-jsonld-end -->/);
   assert.ok(ldMatch, 'en home includes JSON-LD structured data');

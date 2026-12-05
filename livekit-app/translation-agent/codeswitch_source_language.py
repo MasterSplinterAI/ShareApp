@@ -22,9 +22,149 @@ _RE_GREEK = re.compile(r"[\u0370-\u03FF]")
 _RE_DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 _RE_THAI = re.compile(r"[\u0E00-\u0E7F]")
 _RE_LATIN_WORD = re.compile(r"\b[a-zA-Z]{2,}\b")
+_RE_LATIN_TOKEN = re.compile(r"[a-zA-Z\u00C0-\u024F']+")
+_RE_SENTENCE_SPLIT = re.compile(r"[.!?。！？]+")
 _RE_NON_LATIN_CHAR = re.compile(
     r"[\u0370-\u06FF\u0900-\u097F\u0E00-\u0E7F\u1100-\u11FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]"
 )
+
+# Latin-script language lexicons (explicitly excluding cross-language false
+# cognates such as no, me, a, en, de, se, es, son, sin, pan, par, come, die,
+# was, in, on, so, do, an, am).
+_LATIN_STRONG_WORDS: dict[str, frozenset[str]] = {
+    "en": frozenset({
+        "about", "actually", "anything", "are", "ask", "ate", "back", "because",
+        "been", "can't", "coming", "could", "didn't", "doesn't", "doing", "don't",
+        "english", "everything", "from", "getting", "going", "good", "great",
+        "had", "has", "have", "having", "hello", "here", "hold", "how", "i'll",
+        "i'm", "i've", "it's", "just", "keep", "know", "let's", "like", "look",
+        "looking", "lunch", "make", "maybe", "mean", "mine", "need", "nothing",
+        "now", "please", "really", "right", "said", "say", "saying", "see",
+        "should", "something", "sorry", "spanish", "speak", "speaking", "switch",
+        "talk", "talking", "tell", "thank", "thanks", "that", "that's", "the",
+        "their", "them", "there", "there's", "they", "they're", "think", "this",
+        "time", "today", "told", "trying", "wait", "want", "we're", "we've",
+        "well", "were", "what", "what's", "when", "where", "which", "who",
+        "why", "will", "with", "won't", "work", "working", "would", "yeah",
+        "yes", "you", "you're", "you've", "your", "yours",
+    }),
+    "es": frozenset({
+        "ahora", "alguien", "allí", "alli", "amigo", "amiga", "antes", "aquí",
+        "aqui", "ayer", "bano", "baño", "buena", "buenas", "bueno", "buenos",
+        "cada", "cierto", "claro", "conmigo", "contigo", "cosa", "cosas",
+        "crees", "creo", "cuando", "cuándo", "desde", "despues", "después",
+        "dias", "días", "dice", "dices", "digo", "dime", "dinero", "disculpa",
+        "donde", "dónde", "ellas", "ellos", "entonces", "entre", "espanol",
+        "español", "estamos", "estan", "están", "estas", "estás", "estoy",
+        "habla", "hablamos", "hablar", "hablas", "hablo", "hace", "hacer",
+        "haces", "hacia", "hago", "hasta", "hola", "hoy", "ingles", "inglés",
+        "luego", "manana", "mañana", "mejor", "menos", "mira", "mire", "misma",
+        "mismo", "mucha", "muchas", "mucho", "muchos", "muy", "nada", "necesita",
+        "necesitas", "necesito", "noches", "nosotros", "nueva", "nuevo", "nunca",
+        "oiga", "oye", "peor", "perdon", "perdón", "perdóname", "pero",
+        "podemos", "porque", "porqué", "puede", "puedes", "puedo", "quien",
+        "quién", "quiere", "quieres", "quiero", "sabe", "saber", "sabes",
+        "señor", "senor", "señora", "señorita", "siempre", "sobre", "tambien",
+        "también", "tardes", "tenemos", "tengo", "tiempo", "tiene", "tienen",
+        "tienes", "trabajo", "usted", "ustedes", "vamos", "vas", "verdad",
+        "viene", "voy", "gracias",
+    }),
+    "fr": frozenset({
+        "allez", "alors", "anglais", "aujourd'hui", "aussi", "avec", "avoir",
+        "beaucoup", "besoin", "bonjour", "bonsoir", "c'est", "chez", "chose",
+        "combien", "comment", "comprenez", "comprends", "d'accord", "dans",
+        "demain", "donc", "déjà", "désolé", "désolée", "encore", "espagnol",
+        "excusez", "faire", "fait", "français", "hier", "j'ai", "jamais",
+        "leurs", "maintenant", "mais", "merci", "mon", "n'est", "notre", "nous",
+        "oui", "pardon", "parle", "parler", "peut", "pour", "pourquoi",
+        "pouvons", "pouvez", "qu'est", "quand", "quel", "quelle", "quelque",
+        "rien", "sais", "salut", "savez", "sommes", "sont", "suis", "ton",
+        "toujours", "tous", "tout", "toute", "toutes", "très", "veux", "votre",
+        "voulez", "vous", "êtes", "être",
+    }),
+    "pt": frozenset({
+        "acho", "agora", "alguém", "amanhã", "aqui", "banheiro", "boa", "bom",
+        "com", "comigo", "contigo", "desculpa", "entao", "entendi", "entendo",
+        "então", "espanhol", "fala", "falamos", "falar", "falo", "faz", "fazer",
+        "faço", "hoje", "ingles", "inglês", "isso", "isto", "muito", "muita",
+        "muitas", "muitos", "nao", "não", "ninguém", "noite", "nunca",
+        "obrigada", "obrigado", "ola", "olá", "onde", "ontem", "pela", "pelo",
+        "pode", "podemos", "porque", "portugues", "português", "posso",
+        "precisa", "preciso", "quando", "quanta", "quanto", "quer", "queremos",
+        "quero", "sabe", "sabemos", "sei", "sempre", "tambem", "também",
+        "tarde", "temos", "tenho", "tudo", "voce", "você", "vocês",
+    }),
+    "de": frozenset({
+        "abend", "aber", "alles", "auch", "bitte", "brauche", "brauchen",
+        "danke", "dass", "deutsch", "dir", "dort", "englisch", "entschuldigung",
+        "etwas", "geht", "genau", "glaube", "gut", "guten", "habe", "haben",
+        "hallo", "hat", "heute", "hier", "ich", "ihnen", "immer", "ist",
+        "jetzt", "kann", "kein", "keine", "keinen", "können", "mache",
+        "machen", "macht", "morgen", "muss", "möchte", "natürlich", "nicht",
+        "nichts", "noch", "nur", "oder", "schon", "schön", "sehr", "seid",
+        "sind", "spanisch", "spreche", "sprechen", "spricht", "und", "verstehe",
+        "verstehen", "vielleicht", "wann", "war", "warum", "weil", "weiss",
+        "weiß", "wenn", "wer", "werden", "wie", "will", "wird", "wirklich",
+        "wo",
+    }),
+    "it": frozenset({
+        "adesso", "allora", "anche", "ancora", "arrivederci", "bagno", "bene",
+        "bisogno", "buonasera", "buongiorno", "capisce", "capisci", "capisco",
+        "capito", "certo", "chi", "ciao", "cosa", "davvero", "domani", "dove",
+        "faccio", "fare", "fatto", "grazie", "ieri", "inglese", "italiano",
+        "magari", "mai", "mille", "molte", "molti", "molto", "niente", "nulla",
+        "oggi", "ora", "parla", "parlare", "parli", "parlo", "perche",
+        "perché", "però", "possiamo", "posso", "prego", "puoi", "può",
+        "qualcosa", "quante", "quanti", "quanto", "quella", "quello", "questa",
+        "queste", "questi", "questo", "quindi", "scusa", "scusi", "sempre",
+        "siamo", "siete", "solo", "sono", "spagnolo", "stai", "stanno",
+        "stiamo", "tutta", "tutte", "tutti", "tutto", "voglio", "vuoi", "vuole",
+    }),
+}
+
+_LATIN_LIGHT_WORDS: dict[str, frozenset[str]] = {
+    "en": frozenset({
+        "all", "also", "and", "be", "but", "can", "did", "down", "for", "get",
+        "go", "got", "her", "his", "if", "into", "is", "it", "more", "much",
+        "my", "not", "one", "only", "our", "out", "over", "second", "she",
+        "some", "than", "then", "to", "two", "up", "very", "we",
+    }),
+    "es": frozenset({
+        "del", "el", "ella", "esa", "ese", "eso", "esta", "esto", "está",
+        "hay", "las", "les", "los", "nos", "por", "qué", "sí", "tú", "ya",
+        "yo", "él",
+    }),
+    "fr": frozenset({
+        "aux", "bien", "ce", "ces", "cette", "des", "du", "elle", "elles",
+        "est", "et", "eux", "ici", "il", "ils", "je", "le", "lui", "là",
+        "moi", "ont", "pas", "plus", "toi",
+    }),
+    "pt": frozenset({
+        "bem", "das", "dos", "ela", "elas", "ele", "eles", "estamos", "estou",
+        "está", "eu", "isso", "mas", "meu", "minha", "nosso", "nossa", "num",
+        "numa", "nós", "sim", "sua", "seu",
+    }),
+    "de": frozenset({
+        "auf", "aus", "bei", "das", "dein", "deine", "dem", "den", "der",
+        "des", "du", "ein", "eine", "einem", "einen", "einer", "er", "für",
+        "ihr", "mein", "meine", "mit", "nach", "sie", "unser", "unsere",
+        "unter", "von", "wir", "zu", "zum", "zur", "über",
+    }),
+    "it": frozenset({
+        "abbiamo", "che", "con", "degli", "del", "della", "delle", "fra", "gli",
+        "ha", "hai", "hanno", "ho", "il", "io", "lei", "lo", "loro", "lui",
+        "ma", "nel", "nella", "noi", "per", "sul", "sulla", "sì", "tra", "tu",
+        "voi", "è",
+    }),
+}
+
+_LATIN_CHAR_WEIGHTS: dict[str, tuple[tuple[str, int], ...]] = {
+    "es": (("¿", 3), ("¡", 3), ("ñ", 2), ("á", 1), ("é", 1), ("í", 1), ("ó", 1), ("ú", 1), ("ü", 1)),
+    "pt": (("ã", 3), ("õ", 3), ("ç", 1)),
+    "fr": (("œ", 3), ("ç", 1), ("è", 1), ("ê", 1), ("à", 1), ("ù", 1), ("î", 1), ("ô", 1), ("û", 1)),
+    "de": (("ß", 3), ("ä", 2), ("ö", 2), ("ü", 2)),
+    "it": (("ì", 1), ("ò", 1), ("ù", 1)),
+}
 
 
 def normalize_language_code(lang: str | None) -> str:
@@ -134,11 +274,80 @@ def infer_script_language(
     if not _RE_NON_LATIN_CHAR.search(tail):
         latin_words = _RE_LATIN_WORD.findall(tail)
         if len(latin_words) >= 2:
-            for c in candidates:
-                if c and c not in _NON_LATIN_LANGS:
-                    return c
-            return "en"
+            if any(c in _NON_LATIN_LANGS for c in candidates):
+                for c in candidates:
+                    if c and c not in _NON_LATIN_LANGS:
+                        return c
+                return "en"
+            return infer_latin_language(tail, candidates)
 
+    return ""
+
+
+def is_non_latin_language(lang: str | None) -> bool:
+    """True when `lang` is a non-Latin-script language code."""
+    return normalize_language_code(lang) in _NON_LATIN_LANGS
+
+
+def _score_latin_segment(segment: str, candidate_set: frozenset[str]) -> str:
+    cleaned = (segment or "").strip()
+    if not cleaned:
+        return ""
+    lowered = cleaned.lower()
+    scores: dict[str, int] = {lang: 0 for lang in _LATIN_STRONG_WORDS}
+
+    for lang, weights in _LATIN_CHAR_WEIGHTS.items():
+        for ch, weight in weights:
+            count = lowered.count(ch)
+            if count:
+                scores[lang] += count * weight
+
+    for raw_tok in _RE_LATIN_TOKEN.findall(lowered):
+        tok = raw_tok.strip("'")
+        if not tok:
+            continue
+        for lang, strong_words in _LATIN_STRONG_WORDS.items():
+            if tok in strong_words:
+                scores[lang] += 2
+            elif tok in _LATIN_LIGHT_WORDS[lang]:
+                scores[lang] += 1
+
+    if candidate_set:
+        for lang in candidate_set:
+            if lang in scores and scores[lang] >= 2:
+                scores[lang] += 1
+
+    ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+    best_lang, best_score = ranked[0]
+    runner_up_score = ranked[1][1] if len(ranked) > 1 else 0
+    if best_score >= 3 and best_score >= runner_up_score + 2:
+        return best_lang
+    return ""
+
+
+def infer_latin_language(
+    text: str | None,
+    candidates: Iterable[str] = (),
+) -> str:
+    """Detect Latin-script language (en/es/fr/pt/de/it) from orthography and lexicon.
+
+    Evaluates the trailing 8-word window first so mid-utterance code-switches
+    resolve to the active trailing language, falling back to the full text when
+    the trailing window is inconclusive.
+    """
+    cleaned = (text or "").strip()
+    if not cleaned:
+        return ""
+    candidate_set = frozenset(
+        norm for norm in (normalize_language_code(c) for c in (candidates or ())) if norm
+    )
+    words = cleaned.split()
+    tail = " ".join(words[-8:]) if len(words) > 8 else cleaned
+    tail_lang = _score_latin_segment(tail, candidate_set)
+    if tail_lang:
+        return tail_lang
+    if len(words) > 8:
+        return _score_latin_segment(cleaned, candidate_set)
     return ""
 
 
@@ -148,22 +357,32 @@ def resolve_detected_language(
     configured_lang: str = "en",
     room_langs: Iterable[str] = (),
 ) -> str:
-    """Combine Deepgram's language tag with Unicode script detection on `text`.
+    """Combine STT language tags with script and Latin-language detection on `text`.
 
     - Non-Latin script evidence (e.g. Cyrillic characters in `text`) always wins over
-      a conflicting Latin tag (`'en'`) from Deepgram's `languages[0]`.
-    - When Deepgram's tag is `'multi'` / empty (all interim events), script inference
-      provides immediate language detection.
+      a conflicting Latin tag (`'en'`) from STT.
+    - Strong Latin-script lexical/orthographic evidence (e.g. Spanish `¿`, `ñ`,
+      `dónde`, `estás`) overrides sticky `'en'`/`'es'` STT tags on streaming sockets.
+    - When text evidence is inconclusive or a non-listed Latin language (e.g. Polish)
+      is spoken, the STT `SpeechData.language` tag is preserved.
     """
     dg_lang = speech_data_detected_language(speech_data)
+    candidates = [normalize_language_code(configured_lang)] + [
+        normalize_language_code(c) for c in (room_langs or ())
+    ]
+    candidates = [c for c in candidates if c]
     script_lang = infer_script_language(text, configured_lang, room_langs)
 
     if script_lang in _NON_LATIN_LANGS:
-        # Never let Deepgram mis-tag Cyrillic/CJK/Arabic text as 'en'
+        # Never let STT mis-tag Cyrillic/CJK/Arabic text as 'en'
         return script_lang
 
+    latin_lang = infer_latin_language(text, candidates)
+    if latin_lang:
+        return latin_lang
+
     if dg_lang:
-        # If Deepgram says a non-Latin language (e.g. 'ru') but the trailing words are
+        # If STT says a non-Latin language (e.g. 'ru') but the trailing words are
         # purely Latin ('How are you guys?'), prefer the trailing script language.
         if dg_lang in _NON_LATIN_LANGS and script_lang and script_lang not in _NON_LATIN_LANGS:
             return script_lang
@@ -179,6 +398,40 @@ def text_has_mixed_scripts(text: str | None) -> bool:
     has_latin = len(_RE_LATIN_WORD.findall(text)) >= 2
     has_non_latin = len(_RE_NON_LATIN_CHAR.findall(text)) >= 3
     return has_latin and has_non_latin
+
+
+def text_has_mixed_languages(
+    text: str | None,
+    room_langs: Iterable[str] = (),
+) -> bool:
+    """True when a single utterance mixes two languages (cross-script or Latin-script)."""
+    if text_has_mixed_scripts(text):
+        return True
+    cleaned = (text or "").strip()
+    if not cleaned:
+        return False
+    candidate_set = frozenset(
+        norm for norm in (normalize_language_code(c) for c in (room_langs or ())) if norm
+    )
+    detected_langs: set[str] = set()
+    for seg in _RE_SENTENCE_SPLIT.split(cleaned):
+        seg = seg.strip()
+        if not seg:
+            continue
+        lang = _score_latin_segment(seg, candidate_set)
+        if lang:
+            detected_langs.add(lang)
+    if len(detected_langs) > 1:
+        return True
+
+    words = cleaned.split()
+    if len(words) >= 6:
+        mid = len(words) // 2
+        first_lang = _score_latin_segment(" ".join(words[:mid]), candidate_set)
+        second_lang = _score_latin_segment(" ".join(words[mid:]), candidate_set)
+        if first_lang and second_lang and first_lang != second_lang:
+            return True
+    return False
 
 
 def effective_source_language(

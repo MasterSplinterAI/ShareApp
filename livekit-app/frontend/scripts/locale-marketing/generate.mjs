@@ -95,6 +95,7 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
         url: `${ORIGIN}/`,
         logo: `${ORIGIN}/icon-512.png`,
         email: 'support@lalia.cloud',
+        sameAs: ['https://apps.apple.com/us/app/lalia-live/id6831799604'],
       },
       {
         '@type': 'WebSite',
@@ -109,6 +110,7 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
         '@id': `${ORIGIN}/#software`,
         name: 'Lalia',
         url: canonical,
+        downloadUrl: 'https://apps.apple.com/us/app/lalia-live/id6831799604',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, iOS, Android',
         description: resolvedDesc,
@@ -168,6 +170,7 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
             '@type': 'SoftwareApplication',
             name: resolvedTitle,
             url: canonical,
+            downloadUrl: 'https://apps.apple.com/us/app/lalia-live/id6831799604',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web, iOS, Android',
             description: resolvedDesc,
@@ -227,7 +230,8 @@ function injectHead(html, { route, locale, enPath, title, description, indexable
   const { links } = buildHreflangBlock(enPath);
   const canonical = selfCanonical || absoluteUrl(locale === 'en' || indexable ? locale : 'en', enPath);
   const robots = indexable ? '' : '<meta name="robots" content="noindex,follow" />\n';
-  const block = `${robots}<link rel="canonical" href="${canonical}" />\n${links}\n`;
+  const smartBanner = '<meta name="apple-itunes-app" content="app-id=6831799604" />\n';
+  const block = `${smartBanner}${robots}<link rel="canonical" href="${canonical}" />\n${links}\n`;
 
   let out = html;
   // Keep asset cache-buster aligned across all marketing shells
@@ -240,10 +244,11 @@ function injectHead(html, { route, locale, enPath, title, description, indexable
     return `<html${next} lang="${htmlLang(locale)}" data-mkt-locale="${locale}">`;
   });
 
-  // Strip prior generated SEO blocks AND any duplicate standalone canonical links before injecting fresh
+  // Strip prior generated SEO blocks AND any duplicate standalone canonical / Smart App Banner tags before injecting fresh
   out = out.replace(/\n?<!-- mkt-hreflang-begin -->[\s\S]*?<!-- mkt-hreflang-end -->\n?/g, '\n');
   out = out.replace(/\n?<!-- mkt-jsonld-begin -->[\s\S]*?<!-- mkt-jsonld-end -->\n?/g, '\n');
   out = out.replace(/\s*<link\s+rel=["']canonical["'][^>]*>\s*/gi, '\n');
+  out = out.replace(/\s*<meta\s+name=["']apple-itunes-app["'][^>]*>\s*/gi, '\n');
 
   // Refresh or insert title / description / OpenGraph tags
   const docMeta = extractDocTitleAndDesc(out);
