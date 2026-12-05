@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { resolveApiBaseUrl } from '../lib/nativePlatform';
 import { useLocalParticipant, useRoomContext, useTracks } from '@livekit/components-react';
-import { Track } from 'livekit-client';
-import { Mic, MicOff, Video, VideoOff, Monitor, Share2, PhoneOff, ChevronDown, MessageCircle, Users, CircleDot, Loader2, Square } from 'lucide-react';
+import { Track, TrackEvent } from 'livekit-client';
+import { Mic, MicOff, Video, VideoOff, Monitor, Share2, PhoneOff, ChevronDown, MessageCircle, Users, CircleDot, Loader2, Square, SwitchCamera } from 'lucide-react';
 import toast from 'react-hot-toast';
 import CaptionControls from './CaptionControls';
 import MeetingPanelMenu from './MeetingPanelMenu';
@@ -13,6 +13,12 @@ import { cn } from '../lib/utils';
 import { useRoomControlLabels } from '../hooks/useRoomControlLabels';
 import { formatRecordingClock, useRoomAudioRecorder } from '../hooks/useRoomAudioRecorder';
 import { ROOM_PUBLISH_DEFAULTS, DEFAULT_VIDEO_CAPTURE_RESOLUTION } from '../lib/roomPublishDefaults';
+import {
+  switchRoomCamera,
+  flipRoomCamera,
+  switchRoomMicrophone,
+  isRearCameraTrack,
+} from '../lib/cameraSwitch';
 import {
   applyVideoEffect,
   isMobileViewport,
@@ -78,6 +84,7 @@ export default function CustomControlBar({
   const [cameraDevices, setCameraDevices] = useState([]);
   const [selectedMicId, setSelectedMicId] = useState(null);
   const [selectedCameraId, setSelectedCameraId] = useState(null);
+  const [isRearCamera, setIsRearCamera] = useState(false);
   const voiceHintShownRef = useRef(false);
 
   const micMenuRef = useRef(null);
@@ -200,8 +207,21 @@ export default function CustomControlBar({
     }
   };
 
-  // Get media devices
+  // Get media devices and sync active device/facing state (including TrackEvent.Restarted)
   useEffect(() => {
+    const syncActiveCamera = () => {
+      const camT = cameraTrack?.publication?.track ?? cameraTrack?.track;
+      if (!camT) {
+        setIsRearCamera(false);
+        return;
+      }
+      try {
+        const settings = camT.mediaStreamTrack?.getSettings?.();
+        if (settings?.deviceId) setSelectedCameraId(settings.deviceId);
+        setIsRearCamera(isRearCameraTrack(camT));
+      } catch (e) {}
+    };
+
     const getDevices = async () => {
       try {
         const devices = await navigator.mediaDevices.enumerateDevices();
@@ -215,52 +235,80 @@ export default function CustomControlBar({
             if (settings?.deviceId) setSelectedMicId(settings.deviceId);
           } catch (e) {}
         }
-        const camT = cameraTrack?.publication?.track ?? cameraTrack?.track;
-        if (camT) {
-          try {
-            const settings = camT.mediaStreamTrack?.getSettings();
-            if (settings?.deviceId) setSelectedCameraId(settings.deviceId);
-          } catch (e) {}
-        }
+        syncActiveCamera();
       } catch (error) {}
     };
 
     getDevices();
     const handleDeviceChange = () => getDevices();
+    const handleTrackRestarted = () => {
+      syncActiveCamera();
+      getDevices();
+    };
     navigator.mediaDevices.addEventListener('devicechange', handleDeviceChange);
-    return () => navigator.mediaDevices.removeEventListener('devicechange', handleDeviceChange);
+    const camT = cameraTrack?.publication?.track ?? cameraTrack?.track;
+    camT?.on?.(TrackEvent.Restarted, handleTrackRestarted);
+    return () => {
+      navigator.mediaDevices.removeEventListener('devicechange', handleDeviceChange);
+      camT?.off?.(TrackEvent.Restarted, handleTrackRestarted);
+    };
   }, [micTrack?.publication?.track, micTrack?.track, cameraTrack?.publication?.track, cameraTrack?.track]);
 
   const handleMicDeviceChange = async (deviceId) => {
     if (!localParticipant) return;
     try {
-      // Use LiveKit's API with device constraints — it handles track
-      // lifecycle internally so mute/unmute stays in sync
-      await localParticipant.setMicrophoneEnabled(false);
-      await localParticipant.setMicrophoneEnabled(true, {
-        deviceId: { exact: deviceId },
-      });
-      setSelectedMicId(deviceId);
+      const result = await switchRoomMicrophone({ room, localParticipant, deviceId });
+      setSelectedMicId(result.deviceId || deviceId);
       setIsMicEnabled(true);
       setShowMicMenu(false);
     } catch (error) {
       console.error('Error changing microphone:', error);
+      toast.error('Could not switch microphone');
     }
   };
 
-  const handleCameraDeviceChange = async (deviceId) => {
+  const applyCameraSwitchResult = async (result) => {
+    if (result?.deviceId) setSelectedCameraId(result.deviceId);
+    setIsRearCamera(Boolean(result?.isRear));
+    setIsCameraEnabled(true);
+    setShowCameraMenu(false);
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      setCameraDevices(devices.filter(d => d.kind === 'videoinput'));
+    } catch {}
+  };
+
+  const handleCameraDeviceChange = async (deviceId, deviceLabel = '') => {
     if (!localParticipant) return;
     try {
-      await localParticipant.setCameraEnabled(false);
-      await localParticipant.setCameraEnabled(true, {
-        deviceId: { exact: deviceId },
+      const result = await switchRoomCamera({
+        room,
+        localParticipant,
+        deviceId,
+        deviceLabel,
         resolution: DEFAULT_VIDEO_CAPTURE_RESOLUTION,
       });
-      setSelectedCameraId(deviceId);
-      setIsCameraEnabled(true);
-      setShowCameraMenu(false);
+      await applyCameraSwitchResult(result);
     } catch (error) {
       console.error('Error changing camera:', error);
+      toast.error('Could not switch camera');
+    }
+  };
+
+  const handleFlipCamera = async () => {
+    if (!localParticipant) return;
+    try {
+      const result = await flipRoomCamera({
+        room,
+        localParticipant,
+        cameraDevices,
+        selectedCameraId,
+        resolution: DEFAULT_VIDEO_CAPTURE_RESOLUTION,
+      });
+      await applyCameraSwitchResult(result);
+    } catch (error) {
+      console.error('Error flipping camera:', error);
+      toast.error('Could not switch camera');
     }
   };
 
@@ -487,6 +535,16 @@ export default function CustomControlBar({
                         {isCameraEnabled ? <VideoOff className="h-4 w-4" /> : <Video className="h-4 w-4" />}
                         <span>{isCameraEnabled ? 'Turn camera off' : 'Turn camera on'}</span>
                       </button>
+                      {(cameraDevices.length > 1 || isCompact) && (
+                        <button
+                          type="button"
+                          onClick={handleFlipCamera}
+                          className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-accent"
+                        >
+                          <SwitchCamera className="h-4 w-4" />
+                          <span>{isRearCamera ? 'Switch to front camera' : 'Switch to rear camera'}</span>
+                        </button>
+                      )}
                     </div>
 
                     {cameraDevices.length > 1 && (
@@ -498,7 +556,7 @@ export default function CustomControlBar({
                           <button
                             key={device.deviceId}
                             type="button"
-                            onClick={() => handleCameraDeviceChange(device.deviceId)}
+                            onClick={() => handleCameraDeviceChange(device.deviceId, device.label)}
                             className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left transition-colors hover:bg-accent ${
                               selectedCameraId === device.deviceId ? 'bg-accent' : ''
                             }`}

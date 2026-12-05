@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTracks, useParticipants, useLocalParticipant, VideoTrack, ParticipantContext } from '@livekit/components-react';
-import { Track, RoomEvent, VideoQuality, ConnectionQuality } from 'livekit-client';
+import { Track, RoomEvent, TrackEvent, VideoQuality, ConnectionQuality } from 'livekit-client';
 import { Maximize, Minimize, User, MicOff, VideoOff, ChevronLeft, ChevronRight, Eye, EyeOff, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 import { useRoomContext } from '@livekit/components-react';
 import { useMeeting } from '../context/MeetingContext';
 import { participantDisplayName } from '../lib/participantDisplayName';
+import { isRearCameraTrack } from '../lib/cameraSwitch';
 
 const DESKTOP_PAGE_SIZE = 12;
 
@@ -562,6 +563,18 @@ function PinchZoomScreenShare({
 
 function ParticipantTile({ participant, tracks, compact = false, spanClass = '' }) {
   const { localParticipant, cameraTrack: localCameraPub, microphoneTrack: localMicPub, isCameraEnabled: localCameraEnabled } = useLocalParticipant();
+  const isLocal = participant.identity === localParticipant?.identity;
+  const localCamTrack = isLocal ? (localCameraPub?.track ?? null) : null;
+  const [isRearCamera, setIsRearCamera] = useState(() => isRearCameraTrack(localCamTrack));
+
+  useEffect(() => {
+    const syncRear = () => setIsRearCamera(isRearCameraTrack(localCamTrack));
+    syncRear();
+    localCamTrack?.on?.(TrackEvent.Restarted, syncRear);
+    return () => {
+      localCamTrack?.off?.(TrackEvent.Restarted, syncRear);
+    };
+  }, [localCamTrack]);
 
   if (participant.isDemoVirtual) {
     const initial = (participant.name || '?').charAt(0).toUpperCase();
@@ -637,8 +650,6 @@ function ParticipantTile({ participant, tracks, compact = false, spanClass = '' 
     );
   }
 
-  const isLocal = participant.identity === localParticipant?.identity;
-
   // For local participant: use useLocalParticipant's cameraTrack directly (useTracks can lag)
   // For remote: find in tracks from useTracks
   const cameraTrackRef = isLocal && localCameraPub
@@ -670,7 +681,7 @@ function ParticipantTile({ participant, tracks, compact = false, spanClass = '' 
             trackRef={cameraTrackRef}
             muted={isLocal}
             playsInline
-            className={`w-full h-full min-h-0 object-cover ${isLocal ? '-scale-x-100' : ''}`}
+            className={`w-full h-full min-h-0 object-cover ${isLocal && !isRearCamera ? '-scale-x-100' : ''}`}
           />
         </ParticipantContext.Provider>
       ) : (

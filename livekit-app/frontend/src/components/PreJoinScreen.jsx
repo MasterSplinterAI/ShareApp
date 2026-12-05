@@ -20,6 +20,7 @@ import { Label } from './ui/label';
 import MeetingBrandHeader from './MeetingBrandHeader';
 import VideoEffectsPicker from './VideoEffectsPicker';
 import { brandingStyleVars, brandButtonClassName } from '../lib/meetingBranding';
+import { isRearCameraTrack } from '../lib/cameraSwitch';
 import { useTranslation } from '../lib/i18n/I18nProvider';
 import { isUiLocale, resolveUiLocale } from '../lib/i18n/uiLanguages';
 import {
@@ -222,6 +223,7 @@ function PreJoinScreen({
     () => tracks?.find((t) => t.kind === Track.Kind.Video),
     [tracks]
   );
+  const isRearPreview = isRearCameraTrack(videoTrack);
   const audioTrack = useMemo(
     () => tracks?.find((t) => t.kind === Track.Kind.Audio),
     [tracks]
@@ -335,7 +337,7 @@ function PreJoinScreen({
               {videoEnabled && videoTrack ? (
                 <video
                   ref={videoElRef}
-                  className="h-full w-full -scale-x-100 object-cover"
+                  className={`h-full w-full object-cover ${isRearPreview ? '' : '-scale-x-100'}`}
                   muted
                   playsInline
                   autoPlay
