@@ -62,6 +62,11 @@ export const CORRIDOR_SLUGS = [
 ];
 
 export const BLOG_SLUGS = [
+  'interpreter-cost-vs-live-ai-voice-translation-guide',
+  'google-meet-translated-captions-alternatives',
+  'how-bilingual-meeting-summaries-and-action-items-prevent-drift',
+  'multilingual-client-intake-for-service-firms',
+  'international-b2b-sales-discovery-in-prospect-native-language',
   'translate-client-calls-without-app-downloads',
   'connect-google-calendar-and-outlook-to-ai-meeting-notetaker',
   'direct-translated-phone-style-calls-on-iphone-and-web',

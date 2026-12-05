@@ -42,7 +42,7 @@ test('marketing pages have a single canonical link, 61 languages, Notetaker show
   assert.ok(types.includes('FAQPage'), 'JSON-LD includes FAQPage');
 });
 
-test('Phase 1 & Phase 2 pillars, 12 corridors, 7 generated blog posts, /languages links, and IndexNow key build cleanly', async () => {
+test('Phase 1-3 pillars (with 30 indexable localized mirrors), 12 corridors, 12 generated blog guides, and IndexNow build cleanly', async () => {
   const sitemap = await readFile(new URL('../../public/sitemap.xml', import.meta.url), 'utf8');
   const blogIndex = await readFile(new URL('../../public/blog/index.html', import.meta.url), 'utf8');
   const languagesHtml = await readFile(new URL('../../public/languages/index.html', import.meta.url), 'utf8');
@@ -51,7 +51,8 @@ test('Phase 1 & Phase 2 pillars, 12 corridors, 7 generated blog posts, /language
   assert.equal(indexNowTxt, INDEXNOW_KEY, 'IndexNow key verification file matches ping script constant');
   assert.equal(CORRIDOR_SLUGS.length, 12, '12 corridor slugs configured');
   assert.equal(CORRIDOR_PAGES.length, 12, '12 corridor pages defined');
-  assert.equal(BLOG_POSTS.length, 7, '7 Phase 1+2 search-intent blog guides defined');
+  assert.equal(BLOG_POSTS.length, 12, '12 Phase 1-3 search-intent blog guides defined');
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 89, 'sitemap.xml contains all 89 indexable URLs');
 
   for (const slug of PILLAR_SLUGS) {
     const html = await readFile(new URL(`../../public/${slug}/index.html`, import.meta.url), 'utf8');
@@ -60,8 +61,15 @@ test('Phase 1 & Phase 2 pillars, 12 corridors, 7 generated blog posts, /language
     assert.ok(html.includes('FAQPage'), `pillar ${slug} has FAQPage JSON-LD`);
     assert.ok(sitemap.includes(`<loc>https://lalia.cloud/${slug}</loc>`), `sitemap includes /${slug}`);
 
-    const esHtml = await readFile(new URL(`../../public/es/${slug}/index.html`, import.meta.url), 'utf8');
-    assert.ok(esHtml.includes('noindex,follow'), `es/${slug} is noindex until translated`);
+    for (const locale of PREFIXED_LOCALES) {
+      const locHtml = await readFile(new URL(`../../public/${locale}/${slug}/index.html`, import.meta.url), 'utf8');
+      assert.ok(!locHtml.includes('noindex,follow'), `${locale}/${slug} is indexable now that body copy is natively translated`);
+      assert.ok(!locHtml.includes('mkt-untranslated-note'), `${locale}/${slug} has no untranslated-note banner`);
+      assert.ok(locHtml.includes(`<link rel="canonical" href="https://lalia.cloud/${locale}/${slug}" />`), `${locale}/${slug} has self canonical`);
+      assert.ok(locHtml.includes('BreadcrumbList'), `${locale}/${slug} has localized BreadcrumbList JSON-LD`);
+      assert.ok(locHtml.includes('FAQPage'), `${locale}/${slug} has localized FAQPage JSON-LD`);
+      assert.ok(sitemap.includes(`<loc>https://lalia.cloud/${locale}/${slug}</loc>`), `sitemap includes /${locale}/${slug}`);
+    }
   }
 
   for (const corridor of CORRIDOR_PAGES) {
@@ -78,6 +86,12 @@ test('Phase 1 & Phase 2 pillars, 12 corridors, 7 generated blog posts, /language
     assert.ok(sitemap.includes(`<loc>https://lalia.cloud/translate/${corridor.slug}</loc>`), `sitemap includes /translate/${corridor.slug}`);
     assert.ok(languagesHtml.includes(`href="/translate/${corridor.slug}"`), `/languages links to /translate/${corridor.slug}`);
   }
+
+  const esCorridor = await readFile(new URL('../../public/es/translate/english-spanish/index.html', import.meta.url), 'utf8');
+  assert.ok(esCorridor.includes('noindex,follow'), 'untranslated /es/translate/english-spanish remains noindex');
+
+  const esBlog = await readFile(new URL('../../public/es/blog/best-multilingual-ai-meeting-notetakers/index.html', import.meta.url), 'utf8');
+  assert.ok(esBlog.includes('noindex,follow'), 'untranslated /es/blog/... remains noindex');
 
   for (const post of BLOG_POSTS) {
     assert.ok(BLOG_SLUGS.includes(post.slug), `BLOG_SLUGS includes ${post.slug}`);

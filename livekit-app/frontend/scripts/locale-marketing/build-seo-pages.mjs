@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ORIGIN } from './config.mjs';
 import { PILLAR_PAGES } from './seo-pillars-data.mjs';
+import { LOCALIZED_PILLAR_LOCALES, PILLAR_UI_CHROME, getLocalizedPillarPage } from './seo-pillars-i18n.mjs';
 import { CORRIDOR_PAGES } from './seo-corridors-data.mjs';
 import { BLOG_POSTS } from './seo-blog-data.mjs';
 
@@ -47,10 +48,26 @@ function sharedFooterHtml() {
   return `<div class="lalia-elementor-root"><footer class="footer section-shell"><div class="footer-main"><div><a class="brand" href="/" aria-label="Lalia home"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 8v10a7 7 0 0 0 7 7h10M13 4v11a4 4 0 0 0 4 4h11M20 5v7h7" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="7" cy="6" r="2" fill="currentColor"></circle></svg><span>lalia<span class="brand-dot">.</span></span></a><p>A world of languages.<br>One human connection.</p></div><div class="footer-links"><div><span>EXPLORE</span><a href="/#experience">Experience Lalia</a><a href="/#possibilities">Products</a><a href="/#pricing">Pricing</a><a href="/demo">Live demo</a><a href="/blog">Blog</a></div><div><span>SOLUTIONS</span><a href="/ai-meeting-notetaker">AI Meeting Notetaker</a><a href="/multilingual-video-calls">Multilingual Video Calls</a><a href="/zoom-live-translation">Zoom Translation &amp; Notes</a><a href="/google-meet-translation">Google Meet Translation</a><a href="/microsoft-teams-translation">Microsoft Teams Notes</a></div><div><span>LANGUAGES</span><a href="/translate/english-spanish">English ↔ Spanish</a><a href="/translate/english-japanese">English ↔ Japanese</a><a href="/translate/english-portuguese">English ↔ Portuguese</a><a href="/translate/english-mandarin">English ↔ Mandarin</a><a href="/languages">All 61 languages</a></div><div><span>LET’S CONNECT</span><a href="/login">Sign in</a><a href="/signup">Start free ${ARROW_UP_RIGHT}</a><a href="https://apps.apple.com/us/app/lalia-live/id6831799604" target="_blank" rel="noopener noreferrer">Download on App Store</a><a href="mailto:support@lalia.cloud">support@lalia.cloud</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></div></div><div class="footer-bottom"><span>© 2026 Lalia. All rights reserved.</span><span> Made for a more connected world.</span><a href="/">Back to home</a></div></footer></div><script>window.LALIA_ASSETS="/studio-assets";</script><script defer src="/studio-assets/elementor.js?v=launch05"></script>`;
 }
 
-function renderLandingPage(page, { isCorridor = false } = {}) {
+function renderLandingPage(page, { isCorridor = false, locale = 'en' } = {}) {
+  const chrome = locale !== 'en' && PILLAR_UI_CHROME[locale] ? PILLAR_UI_CHROME[locale] : null;
+  const htmlLangAttr = locale === 'zh-CN' ? 'zh-Hans' : locale;
+  const homeLabel = chrome?.home || 'Home';
+  const solutionsLabel = chrome?.solutions || 'Solutions';
+  const microText = chrome?.micro || '60 free participant & translation minutes / month · No credit card needed';
+  const faqKicker = chrome?.faqKicker || 'FREQUENTLY ASKED QUESTIONS';
+  const faqHeading = chrome?.faqHeading || 'Good questions. Clear answers.';
+  const ctaEyebrow = chrome?.ctaEyebrow || 'START IN SECONDS';
+  const ctaHeading = chrome?.ctaHeading || 'Try Lalia free across 61 languages.';
+  const ctaBody =
+    chrome?.ctaBody ||
+    'Open a live translated video room, ring contacts 1-on-1, or connect Google Calendar and Microsoft Outlook for automatic AI meeting recaps.';
+  const ctaPrimary = chrome?.ctaPrimary || 'Create free workspace';
+  const ctaDemo = chrome?.ctaDemo || 'Open live voice demo ↗';
+  const ctaIos = chrome?.ctaIos || 'Get iOS app ↗';
+
   const breadcrumbMiddle = isCorridor
     ? `<span>/</span><a href="/languages">Languages</a>`
-    : `<span>/</span><a href="/#possibilities">Solutions</a>`;
+    : `<span>/</span><a href="/#possibilities">${esc(solutionsLabel)}</a>`;
 
   const audioBtnHtml = page.audioSample
     ? `<button type="button" class="button button-audio seo-audio-btn" data-audio-sample="${esc(page.audioSample.src)}" aria-pressed="false">${VOLUME_ICON} ${esc(page.audioSample.label)}</button>`
@@ -83,7 +100,7 @@ function renderLandingPage(page, { isCorridor = false } = {}) {
     .join('\n');
 
   const faqHtml = page.faqs?.length
-    ? `<section id="faq" class="seo-section"><p class="eyebrow"><span class="status-dot"></span> FREQUENTLY ASKED QUESTIONS</p><h2>Good questions. Clear answers.</h2><div class="faq-list">${page.faqs
+    ? `<section id="faq" class="seo-section"><p class="eyebrow"><span class="status-dot"></span> ${esc(faqKicker)}</p><h2>${esc(faqHeading)}</h2><div class="faq-list">${page.faqs
         .map(
           (f) =>
             `<details><summary>${esc(f.q)}${PLUS_ICON}</summary><p>${esc(f.a)}</p></details>`
@@ -98,7 +115,7 @@ function renderLandingPage(page, { isCorridor = false } = {}) {
     : '';
 
   return `<!doctype html>
-<html data-theme="light" data-lp-theme="lalia" data-palette="blue" lang="en" data-mkt-locale="en">
+<html data-theme="light" data-lp-theme="lalia" data-palette="blue" lang="${htmlLangAttr}" data-mkt-locale="${esc(locale)}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -120,7 +137,7 @@ function renderLandingPage(page, { isCorridor = false } = {}) {
   ${sharedHeaderHtml()}
   <main id="seo-main" class="seo-main">
     <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>${breadcrumbMiddle}<span>/</span><span aria-current="page">${esc(page.h1Lead)} ${esc(page.h1Mint)}</span>
+      <a href="/">${esc(homeLabel)}</a>${breadcrumbMiddle}<span>/</span><span aria-current="page">${esc(page.h1Lead)} ${esc(page.h1Mint)}</span>
     </nav>
     <section class="seo-hero">
       <div>
@@ -131,7 +148,7 @@ function renderLandingPage(page, { isCorridor = false } = {}) {
           <a class="button button-primary" href="${esc(page.primaryCta.href)}">${esc(page.primaryCta.label)} ${ARROW_UP_RIGHT}</a>
           <a class="seo-button-outline" href="${esc(page.secondaryCta.href)}">${esc(page.secondaryCta.label)} ↗</a>
         </div>
-        <p class="seo-micro">${CHECK_MINI} 60 free participant &amp; translation minutes / month · No credit card needed</p>
+        <p class="seo-micro">${CHECK_MINI} ${esc(microText)}</p>
         ${dialectsHtml}
       </div>
       <aside class="seo-panel" aria-label="Workflow preview">
@@ -150,13 +167,13 @@ function renderLandingPage(page, { isCorridor = false } = {}) {
     ${sectionsHtml}
     ${faqHtml}
     <section class="seo-cta-box">
-      <p class="eyebrow" style="justify-content:center"><span class="status-dot"></span> START IN SECONDS</p>
-      <h2>Try Lalia free across 61 languages.</h2>
-      <p>Open a live translated video room, ring contacts 1-on-1, or connect Google Calendar and Microsoft Outlook for automatic AI meeting recaps.</p>
+      <p class="eyebrow" style="justify-content:center"><span class="status-dot"></span> ${esc(ctaEyebrow)}</p>
+      <h2>${esc(ctaHeading)}</h2>
+      <p>${esc(ctaBody)}</p>
       <div class="seo-actions" style="justify-content:center">
-        <a class="button button-primary" href="/signup">Create free workspace ${ARROW_UP_RIGHT}</a>
-        <a class="seo-button-outline" href="/demo">Open live voice demo ↗</a>
-        <a class="seo-button-outline" href="https://apps.apple.com/us/app/lalia-live/id6831799604" target="_blank" rel="noopener noreferrer">Get iOS app ↗</a>
+        <a class="button button-primary" href="/signup">${esc(ctaPrimary)} ${ARROW_UP_RIGHT}</a>
+        <a class="seo-button-outline" href="/demo">${esc(ctaDemo)}</a>
+        <a class="seo-button-outline" href="https://apps.apple.com/us/app/lalia-live/id6831799604" target="_blank" rel="noopener noreferrer">${esc(ctaIos)}</a>
       </div>
       ${relatedHtml}
     </section>
@@ -381,8 +398,19 @@ async function main() {
   for (const page of PILLAR_PAGES) {
     const out = path.join(PUBLIC, page.slug, 'index.html');
     await mkdir(path.dirname(out), { recursive: true });
-    await writeFile(out, renderLandingPage(page, { isCorridor: false }), 'utf8');
+    await writeFile(out, renderLandingPage(page, { isCorridor: false, locale: 'en' }), 'utf8');
     console.log(`seo-pages: built pillar /${page.slug}`);
+
+    for (const locale of LOCALIZED_PILLAR_LOCALES) {
+      const locOut = path.join(PUBLIC, locale, page.slug, 'index.html');
+      await mkdir(path.dirname(locOut), { recursive: true });
+      await writeFile(
+        locOut,
+        renderLandingPage(getLocalizedPillarPage(page, locale), { isCorridor: false, locale }),
+        'utf8'
+      );
+    }
+    console.log(`seo-pages: built ${LOCALIZED_PILLAR_LOCALES.length} localized pillars for /${page.slug}`);
   }
 
   for (const page of CORRIDOR_PAGES) {

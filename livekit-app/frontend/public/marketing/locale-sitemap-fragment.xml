@@ -297,32 +297,492 @@
   <url>
     <loc>https://lalia.cloud/ai-meeting-notetaker</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/ai-meeting-notetaker" />
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/es/ai-meeting-notetaker</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/fr/ai-meeting-notetaker</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/de/ai-meeting-notetaker</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/pt/ai-meeting-notetaker</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/ja/ai-meeting-notetaker</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/zh-CN/ai-meeting-notetaker</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/ai-meeting-notetaker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/ai-meeting-notetaker" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lalia.cloud/multilingual-video-calls</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/multilingual-video-calls" />
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/es/multilingual-video-calls</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/multilingual-video-calls" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/fr/multilingual-video-calls</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/multilingual-video-calls" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/de/multilingual-video-calls</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/multilingual-video-calls" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/pt/multilingual-video-calls</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/multilingual-video-calls" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/ja/multilingual-video-calls</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/multilingual-video-calls" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/zh-CN/multilingual-video-calls</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/multilingual-video-calls" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/multilingual-video-calls" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lalia.cloud/zoom-live-translation</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/zoom-live-translation" />
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/es/zoom-live-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/zoom-live-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/fr/zoom-live-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/zoom-live-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/de/zoom-live-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/zoom-live-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/pt/zoom-live-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/zoom-live-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/ja/zoom-live-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/zoom-live-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/zh-CN/zoom-live-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/zoom-live-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/zoom-live-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lalia.cloud/google-meet-translation</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/google-meet-translation" />
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://lalia.cloud/es/google-meet-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/google-meet-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/fr/google-meet-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/google-meet-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/de/google-meet-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/google-meet-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/pt/google-meet-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/google-meet-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/ja/google-meet-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/google-meet-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/zh-CN/google-meet-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/google-meet-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/google-meet-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://lalia.cloud/microsoft-teams-translation</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/microsoft-teams-translation" />
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/es/microsoft-teams-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/microsoft-teams-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/fr/microsoft-teams-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/microsoft-teams-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/de/microsoft-teams-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/microsoft-teams-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/pt/microsoft-teams-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/microsoft-teams-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/ja/microsoft-teams-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/microsoft-teams-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/zh-CN/microsoft-teams-translation</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/microsoft-teams-translation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/microsoft-teams-translation" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lalia.cloud/translate/english-spanish</loc>
@@ -394,6 +854,76 @@
     <loc>https://lalia.cloud/translate/english-ukrainian</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/blog/interpreter-cost-vs-live-ai-voice-translation-guide</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/blog/interpreter-cost-vs-live-ai-voice-translation-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/blog/interpreter-cost-vs-live-ai-voice-translation-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/blog/interpreter-cost-vs-live-ai-voice-translation-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/blog/interpreter-cost-vs-live-ai-voice-translation-guide" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/blog/interpreter-cost-vs-live-ai-voice-translation-guide" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/blog/interpreter-cost-vs-live-ai-voice-translation-guide" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/blog/interpreter-cost-vs-live-ai-voice-translation-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/blog/interpreter-cost-vs-live-ai-voice-translation-guide" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/blog/google-meet-translated-captions-alternatives</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/blog/google-meet-translated-captions-alternatives" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/blog/google-meet-translated-captions-alternatives" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/blog/google-meet-translated-captions-alternatives" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/blog/google-meet-translated-captions-alternatives" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/blog/google-meet-translated-captions-alternatives" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/blog/google-meet-translated-captions-alternatives" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/blog/google-meet-translated-captions-alternatives" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/blog/google-meet-translated-captions-alternatives" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/blog/how-bilingual-meeting-summaries-and-action-items-prevent-drift" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/blog/multilingual-client-intake-for-service-firms</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/blog/multilingual-client-intake-for-service-firms" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/blog/multilingual-client-intake-for-service-firms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/blog/multilingual-client-intake-for-service-firms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/blog/multilingual-client-intake-for-service-firms" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/blog/multilingual-client-intake-for-service-firms" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/blog/multilingual-client-intake-for-service-firms" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/blog/multilingual-client-intake-for-service-firms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/blog/multilingual-client-intake-for-service-firms" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lalia.cloud/blog/international-b2b-sales-discovery-in-prospect-native-language</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lalia.cloud/blog/international-b2b-sales-discovery-in-prospect-native-language" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://lalia.cloud/es/blog/international-b2b-sales-discovery-in-prospect-native-language" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lalia.cloud/fr/blog/international-b2b-sales-discovery-in-prospect-native-language" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lalia.cloud/de/blog/international-b2b-sales-discovery-in-prospect-native-language" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lalia.cloud/pt/blog/international-b2b-sales-discovery-in-prospect-native-language" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lalia.cloud/ja/blog/international-b2b-sales-discovery-in-prospect-native-language" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://lalia.cloud/zh-CN/blog/international-b2b-sales-discovery-in-prospect-native-language" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lalia.cloud/blog/international-b2b-sales-discovery-in-prospect-native-language" />
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>

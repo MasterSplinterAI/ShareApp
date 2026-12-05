@@ -4,6 +4,387 @@
 
 export const BLOG_POSTS = [
   {
+    slug: 'interpreter-cost-vs-live-ai-voice-translation-guide',
+    eyebrow: 'BUYER’S GUIDE · BUDGET & STAKES',
+    title: 'Live human interpreter cost vs. real-time AI voice translation: a practical framework',
+    h1Lead: 'Human interpreters vs.',
+    h1Mint: 'live AI voice translation.',
+    deck: 'How global teams decide when an everyday standup or client discovery call belongs in a live AI voice room—and when compliance or clinical stakes require booking a certified human interpreter.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T19:40:00+00:00',
+    readMinutes: 6,
+    artCaption: 'STAKES · FREQUENCY · SCHEDULING',
+    artMsgOne: { tag: 'HUMAN INTERPRETER', text: 'Scheduled, certified, high-stakes proceedings.' },
+    artMsgTwo: { tag: 'LALIA AI + ROOMS', text: 'Always-on daily syncs across 61 languages.' },
+    artFootnote: 'Match translation rigor to the risk of the conversation.',
+    toc: [
+      { id: 'hidden-overhead', label: 'The real operational constraint: lead time and minimums' },
+      { id: 'when-ai-fits', label: 'When live AI voice translation fits best' },
+      { id: 'when-human-required', label: 'When certified human interpreters are non-negotiable' },
+      { id: 'hybrid-floor-mode', label: 'Running hybrid rooms with Broadcast & Interpreter floor mode' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">Every fast-moving international team hits the same dilemma: booking a live conference interpreter works well for a quarterly shareholder presentation, yet booking and paying multi-hour minimums for a 15-minute supplier check-in or spontaneous intro call is impractical.</p>
+
+<p class="wp-block-paragraph">The mistake is treating human interpretation and AI translation as an all-or-nothing choice. High-performing teams allocate each tool by <strong>frequency, spontaneity, and consequence</strong>.</p>
+
+<h2 class="wp-block-heading" id="hidden-overhead">The real operational constraint: lead time and minimums</h2>
+
+<ul class="wp-block-list">
+<li><strong>Minimum booking blocks.</strong> Agencies frequently bill two-hour or half-day minimums per language pair even when a status check runs twelve minutes.</li>
+<li><strong>Scheduling lead time.</strong> Rare corridors or specialized industry terminology require booking days or weeks in advance—stalling urgent sales discovery or production troubleshooting.</li>
+<li><strong>Multi-language multiplication.</strong> If one sync includes speakers of English, <a href="/translate/english-spanish">Spanish</a>, and <a href="/translate/english-japanese">Japanese</a>, staffing simultaneous booths requires multiple interpreters at once.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Reserve certified interpreters for legal and medical stakes.<br>Unlock every routine conversation in between with live AI.</p></div>
+
+<h2 class="wp-block-heading" id="when-ai-fits">When live AI voice translation fits best</h2>
+
+<p class="wp-block-paragraph">For the 80% of business conversations that previously slipped into slow translated emails or skipped calls altogether, <a href="/multilingual-video-calls">Lalia’s real-time browser and iOS rooms</a> eliminate booking lag:</p>
+
+<ul class="wp-block-list">
+<li><strong>Weekly engineering standups &amp; sprint demos</strong> across nearshore US–LATAM or US–Europe teams.</li>
+<li><strong>First-touch sales discovery and client onboarding</strong> where prospects test whether they want to work with you before formal contracts start.</li>
+<li><strong>Unscheduled 1-on-1 check-ins</strong> using <a href="/blog/direct-translated-phone-style-calls-on-iphone-and-web">Lalia Direct Calling</a> or <a href="https://apps.apple.com/us/app/lalia-live/id6831799604" target="_blank" rel="noopener noreferrer">Lalia Live on iOS</a>.</li>
+</ul>
+
+<h2 class="wp-block-heading" id="when-human-required">When certified human interpreters are non-negotiable</h2>
+
+<p class="wp-block-paragraph">Do not stretch AI tools beyond what they should carry. Always book a certified professional human interpreter for:</p>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Courtroom testimony, sworn depositions, and formal legal signings</strong> where exact lexical liability applies.</li>
+<li><strong>Clinical diagnosis, informed surgical consent, and emergency triage</strong> governed by medical compliance standards.</li>
+<li><strong>High-consequence M&amp;A, board votes, or regulatory audits</strong> where legal counsel mandates certified simultaneous interpretation.</li>
+</ol>
+
+<h2 class="wp-block-heading" id="hybrid-floor-mode">Running hybrid rooms with Broadcast &amp; Interpreter floor mode</h2>
+
+<p class="wp-block-paragraph">Inside Lalia’s video rooms, hosts do not have to abandon clean audio routing even when working with a human facilitator. Larger presentations can switch into <strong>Broadcast / Interpreter floor mode</strong> so a designated speaker or human interpreter holds clean floor control—while Lalia’s <a href="/ai-meeting-notetaker">AI Notetaker</a> keeps a speaker-labeled record across your regular Zoom, Meet, and Teams calls.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Can I predict monthly AI translation spend cleanly before upgrading?</strong><br>Yes. Lalia’s Free tier includes 60 participant-minutes and 60 translation minutes per month with zero credit card required and clear monthly caps.</p>
+
+<p class="wp-block-paragraph"><strong>Should we replace our certified court or medical interpreters with Lalia?</strong><br>No. Always use a qualified human interpreter for courtroom, medical, or regulated proceedings, and use Lalia to bridge everyday collaboration, client intake, and routine partner calls that otherwise lack live language support.</p>
+`,
+    endHeadline: 'Save budgets for high-stakes calls.<br>Translate every day for free.',
+    endSub: 'Start with 60 participant-minutes and 60 translation minutes monthly—or test live speech in 10 seconds.',
+    faqs: [
+      {
+        q: 'When should a team book a certified human interpreter instead of using live AI voice translation?',
+        a: 'Always book a qualified human interpreter for courtroom hearings, sworn depositions, medical diagnosis or consent, and regulated compliance proceedings. Use live AI voice translation for everyday standups, discovery calls, onboarding, and supplier syncs.',
+      },
+      {
+        q: 'How does Lalia price live voice translation compared to per-hour interpreter bookings?',
+        a: 'Lalia includes a Free plan with 60 participant-minutes and 60 translation minutes every month with no credit card required, and predictable monthly Starter ($49/mo) and Pro ($199/mo) minute pools after beta.',
+      },
+    ],
+  },
+  {
+    slug: 'google-meet-translated-captions-alternatives',
+    eyebrow: 'COMPARISON · GOOGLE MEET WORKFLOWS',
+    title: 'Google Meet translated captions alternatives: spoken voice translation vs. subtitles',
+    h1Lead: 'Google Meet translated',
+    h1Mint: 'captions vs. live voice.',
+    deck: 'Google Workspace add-ons bring translated subtitles to select tiers—but silent text at the bottom of your screen still slows down interactive client meetings. Compare your practical options.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T19:30:00+00:00',
+    readMinutes: 6,
+    artCaption: 'WORKSPACE CAPTIONS VS. SPOKEN ROOMS',
+    artMsgOne: { tag: 'CAPTIONS ADD-ON', text: 'Text only. Requires eligible tiers.' },
+    artMsgTwo: { tag: 'LALIA HYBRID STACK', text: 'Spoken voice rooms + Calendar AI Notes.' },
+    artFootnote: 'Keep Meet for internal syncs; use spoken voice for bilingual clients.',
+    toc: [
+      { id: 'caption-limits', label: 'Where Google Meet translated captions hit a wall' },
+      { id: 'spoken-vs-subtitles', label: 'Why hearing translated voice beats reading subtitles' },
+      { id: 'calendar-workflow', label: 'Pair Google Calendar auto-join with bilingual rooms' },
+      { id: 'external-guest-link', label: 'Zero-install browser rooms for external prospects' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">If your company already lives in Google Workspace, turning on translated captions inside Google Meet feels like the natural first move. Watching foreign-language phrases appear as English or Spanish subtitles works well enough during passive all-hands updates.</p>
+
+<p class="wp-block-paragraph">The friction shows up when an interactive customer workshop, technical screen share, or bilingual onboarding session starts: captions force participants to split attention between shared screens and scrolling bottom lines, and Workspace licensing tiers do not always extend cleanly to every external partner workflow.</p>
+
+<h2 class="wp-block-heading" id="caption-limits">Where Google Meet translated captions hit a wall</h2>
+
+<ul class="wp-block-list">
+<li><strong>Visual competition during screen sharing.</strong> When reviewing contracts, code diffs, or Figma mocks, looking down to read scrolling captions makes people miss what the presenter is pointing at.</li>
+<li><strong>Slower human rhythm.</strong> Speakers wait awkwardly until a caption stops flickering before replying out loud, flattening fast brainstorming sessions.</li>
+<li><strong>Post-call recap gaps across platforms.</strong> Standard captions vanish or stay fragmented unless captured by a dedicated <a href="/ai-meeting-notetaker">AI meeting notetaker</a> that organizes speaker-labeled decisions and follow-ups.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Reading a conversation is watching.<br>Hearing your own language is collaborating.</p></div>
+
+<h2 class="wp-block-heading" id="spoken-vs-subtitles">Why hearing translated voice beats reading subtitles</h2>
+
+<p class="wp-block-paragraph">Inside <a href="/google-meet-translation">Lalia’s Google Meet &amp; bilingual workflow</a>, every speaker chooses their preferred language on join across <a href="/languages">61 languages and regional dialects</a>—including <a href="/translate/english-spanish">Spanish</a>, <a href="/translate/english-portuguese">Portuguese</a>, <a href="/translate/english-japanese">Japanese</a>, and <a href="/translate/english-german">German</a>.</p>
+
+<ul class="wp-block-list">
+<li><strong>Live interim captions stream immediately</strong> so visual learners still see context forming right away.</li>
+<li><strong>Natural spoken neural audio plays at complete clause boundaries</strong> so listeners hear coherent translated speech without turning every call into a silent reading exercise.</li>
+<li><strong>Original speaker voice gently ducks</strong> underneath the translated phrase, keeping personal tone intact.</li>
+</ul>
+
+<h2 class="wp-block-heading" id="calendar-workflow">Pair Google Calendar auto-join with bilingual rooms</h2>
+
+<p class="wp-block-paragraph">You never need to force teammates out of Google Meet for routine English calls. Connect Google Calendar via OAuth in Lalia’s Notetaker tab: Lalia spots upcoming Meet, Zoom, Teams, and Webex links automatically, joins as an external AI Notetaker when enabled, and produces speaker-diarized transcripts, post-call translations, and Summary / Decisions / Action Items reports.</p>
+
+<h2 class="wp-block-heading" id="external-guest-link">Zero-install browser rooms for external prospects</h2>
+
+<p class="wp-block-paragraph">Whenever you need <strong>live bidirectional spoken translation</strong> on an external prospect call, share a Lalia browser link. Guests click once in Chrome or Safari on laptop or mobile (or scan a QR code), select their language, and start talking—zero app download or account creation needed.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Does Lalia inject spoken AI voice audio inside a Google Meet call?</strong><br>No. Inside Google Meet (or Zoom, Teams, and Webex), Lalia joins as an external AI Notetaker for recording, speaker diarization, post-call translation, and AI summaries. Live spoken voice translation takes place inside Lalia’s browser and iOS rooms.</p>
+
+<p class="wp-block-paragraph"><strong>Can I try both workflows free before changing Workspace plans?</strong><br>Yes. Open the <a href="/demo">interactive Translation Lab</a> in 10 seconds or start a free Lalia workspace (60 participant-minutes + 60 translation minutes monthly, no card required).</p>
+`,
+    endHeadline: 'More than subtitles.<br>Real bilingual conversations.',
+    endSub: 'Connect Google Calendar for automated Meet notes and run live spoken calls across 61 languages.',
+    faqs: [
+      {
+        q: 'What is the main limitation of caption-only translation in Google Meet?',
+        a: 'Captions force participants to look away from shared screens and wait for rolling text to stabilize, whereas live spoken phrase-level translation lets everyone watch slides or prototypes while hearing natural speech in their chosen language.',
+      },
+      {
+        q: 'Can Lalia still capture notes for meetings that remain on Google Meet?',
+        a: 'Yes. Connect Google Calendar via OAuth—or paste a Meet link ad hoc—so Lalia’s AI Notetaker joins to record, label speakers, translate transcripts post-call, and generate structured summaries and action items.',
+      },
+    ],
+  },
+  {
+    slug: 'how-bilingual-meeting-summaries-and-action-items-prevent-drift',
+    eyebrow: 'WORKFLOW TEMPLATE · ACCOUNTABILITY',
+    title: 'How bilingual meeting summaries & action items prevent post-call drift (with template)',
+    h1Lead: 'Bilingual summaries',
+    h1Mint: 'that prevent drift.',
+    deck: 'Agreement inside a bilingual call fades fast if follow-up emails only capture one person’s shorthand. Use this copyable bilingual recap structure—and generate it automatically in Lalia.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T19:20:00+00:00',
+    readMinutes: 6,
+    artCaption: 'SHARED DECISIONS · TWO LANGUAGES',
+    artMsgOne: { tag: 'DECISION LOCKED', text: 'Owner, scope, and deadline in writing.' },
+    artMsgTwo: { tag: '1-CLICK EXPORT', text: 'PDF, Markdown, or participant recap email.' },
+    artFootnote: 'Clear records stop misunderstandings before sprint two.',
+    toc: [
+      { id: 'why-drift-happens', label: 'Why cross-border projects drift forty-eight hours later' },
+      { id: 'three-part-structure', label: 'The 3-part recap structure: Summary, Decisions, Action Items' },
+      { id: 'copyable-template', label: 'Copyable bilingual meeting summary template' },
+      { id: 'automating-in-lalia', label: 'Generating & emailing recaps cleanly from Lalia' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">Even after a warm, productive bilingual meeting, two subtle risks emerge as soon as people hang up: teammates recall slightly different interpretations of a conditional promise, and whoever speaks less English hesitates before contradicting a vague one-paragraph English follow-up email.</p>
+
+<p class="wp-block-paragraph">Turning raw conversation into a crisp, dual-language record of <strong>Summary, Decisions, and Action Items</strong> stops scope drift before the next check-in.</p>
+
+<h2 class="wp-block-heading" id="why-drift-happens">Why cross-border projects drift forty-eight hours later</h2>
+
+<ul class="wp-block-list">
+<li><strong>Polite nods mask unanswered assumptions.</strong> On live calls, international partners frequently avoid interrupting over a minor date qualifier—only discovering the gap a week later.</li>
+<li><strong>Unlabeled transcripts go unread.</strong> Dropping a 40-minute block of raw text into Slack ensures nobody scans to minute 27 to confirm who promised Tuesday delivery.</li>
+<li><strong>Decisions mix with casual exploration.</strong> Brainstorming options sound identical to committed deliverables unless separated visually right below the call summary.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Alignment in the room is half the work.<br>Written decisions in both languages make it stick.</p></div>
+
+<h2 class="wp-block-heading" id="three-part-structure">The 3-part recap structure: Summary, Decisions, Action Items</h2>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Executive Summary (3–5 sentences):</strong> Why you met and the core outcome in plain sentences without idioms.</li>
+<li><strong>Committed Decisions:</strong> Numbered bullet points listing what was explicitly approved—never mixed with rejected ideas.</li>
+<li><strong>Owner-Assigned Action Items:</strong> Action verb, named owner, target date, and dependency so neither side guesses next steps.</li>
+</ol>
+
+<h2 class="wp-block-heading" id="copyable-template">Copyable bilingual meeting summary template</h2>
+
+<p class="wp-block-paragraph">Paste this structure into client recaps or engineering tickets whenever working across languages (shown below in English + Spanish; adapt cleanly for <a href="/translate/english-portuguese">Portuguese</a>, <a href="/translate/english-japanese">Japanese</a>, <a href="/translate/english-german">German</a>, or <a href="/translate/english-mandarin">Mandarin</a>):</p>
+
+<ul class="wp-block-list">
+<li><strong>Meeting / Date:</strong> Sprint &amp; Supplier Sync — [YYYY-MM-DD]</li>
+<li><strong>Summary / Resumen:</strong> Confirmed phase-one spec adjustments and shipping window for Q1 / Se confirmaron los ajustes de especificación de la fase uno y la ventana de envío para Q1.</li>
+<li><strong>Decisions / Decisiones:</strong> [1] Freeze API schema Friday; [2] Approve revised aluminum housing tolerance / [1] Congelar esquema API el viernes; [2] Aprobar tolerancia revisada.</li>
+<li><strong>Action Items / Tareas:</strong> <em>@Owner</em> — Deliverable by [Date] (paired with original + translated quote lines from transcript if specs or prices changed).</li>
+</ul>
+
+<h2 class="wp-block-heading" id="automating-in-lalia">Generating &amp; emailing recaps cleanly from Lalia</h2>
+
+<p class="wp-block-paragraph">Inside both <a href="/multilingual-video-calls">Lalia live rooms</a> (with transcript storage enabled) and <a href="/ai-meeting-notetaker">Lalia’s External AI Notetaker</a> for Zoom, Google Meet, Microsoft Teams, and Webex:</p>
+
+<ul class="wp-block-list">
+<li>Review speaker-labeled original utterances alongside translations in the Meeting Detail panel.</li>
+<li>Generate structured <strong>Summary, Decisions, and Action Items</strong> in one click—and translate the full transcript if teammates need it in another language.</li>
+<li>Download formatted <strong>PDF, Markdown, or plain-text transcripts</strong>, or email the polished recap directly to participants right from Lalia.</li>
+</ul>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Can I export bilingual summaries to Notion, Linear, or Jira?</strong><br>Yes. Every completed session supports one-click Markdown copy/download alongside PDF and plain-text exports.</p>
+
+<p class="wp-block-paragraph"><strong>Do external meeting participants get notified if I email a recap from Lalia?</strong><br>Yes. You choose which recipients receive the formatted report—containing the AI summary, decisions, action items, and attached transcripts.</p>
+`,
+    endHeadline: 'Never re-litigate<br>what was decided on Tuesday.',
+    endSub: 'Capture diarized transcripts, bilingual recaps, and exportable action items free inside Lalia.',
+    faqs: [
+      {
+        q: 'What export formats does Lalia support for meeting transcripts and AI summaries?',
+        a: 'Lalia exports structured Summary, Decisions, and Action Items alongside speaker-diarized transcripts as PDF, Markdown, plain text, and formatted participant recap emails.',
+      },
+      {
+        q: 'Does Lalia keep both the original spoken text and translated text after bilingual calls?',
+        a: 'Yes. When transcript storage is enabled on a workspace, Lalia retains both original utterances and translations so teams can audit exact wording anytime.',
+      },
+    ],
+  },
+  {
+    slug: 'multilingual-client-intake-for-service-firms',
+    eyebrow: 'VERTICAL PLAYBOOK · CLIENT SERVICES',
+    title: 'Multilingual client intake for accounting, legal, real estate & service firms',
+    h1Lead: 'Welcome every client',
+    h1Mint: 'in their own language.',
+    deck: 'Stop turning away neighborhood clients or delaying consultations until someone bilingual is free at the front desk. Run first-touch intake in 61 languages right from any browser or iPhone.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T19:10:00+00:00',
+    readMinutes: 6,
+    artCaption: 'CLIENT INTAKE · ZERO DOWNLOADS',
+    artMsgOne: { tag: 'ADVISOR · DESKTOP OR IPHONE', text: 'Shares room link or desk QR code.' },
+    artMsgTwo: { tag: 'CLIENT · ANY LANGUAGE', text: 'Speaks comfortably in their browser.' },
+    artFootnote: 'Capture accurate intake details on the very first call.',
+    toc: [
+      { id: 'intake-bottleneck', label: 'Why intake stalls when offices rely on ad-hoc bilingual staff' },
+      { id: 'remote-and-front-desk', label: 'Two zero-friction intake flows: remote link and QR walk-in' },
+      { id: 'industry-use-cases', label: 'Accounting, consulting, property management, and client advisory' },
+      { id: 'compliance-note', label: 'Clear boundaries for regulated proceedings' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">CPAs, tax preparers, property managers, residential brokers, boutique consultants, and community legal clinics share a daily operational bottleneck: prospective clients speak English as a second—or third—language, and forcing first-touch discovery onto broken text translations misses key facts or drives clients down the street.</p>
+
+<p class="wp-block-paragraph">When every staff member can open a browser-based <a href="/multilingual-video-calls">Lalia live voice room</a> across <a href="/languages">61 languages and regional dialects</a>, no consultation waits until a bilingual associate is off another call.</p>
+
+<h2 class="wp-block-heading" id="intake-bottleneck">Why intake stalls when offices rely on ad-hoc bilingual staff</h2>
+
+<ul class="wp-block-list">
+<li><strong>Pulling specialists off billable work.</strong> Interrupting a senior paralegal or property accountant to sit in on basic scheduling or document intake wastes two people’s afternoon.</li>
+<li><strong>Guests drop off before installing conferencing apps.</strong> First-time clients dialing from a smartphone want one link in Safari or Chrome—not an app-store password prompt.</li>
+<li><strong>Fragmented phone notes.</strong> Reconstructing spouse names, lease addresses, or tax filing deadlines from hurried scribbled notes risks costly errors.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Every coordinator at your firm should be able<br>to greet a new client with zero wait.</p></div>
+
+<h2 class="wp-block-heading" id="remote-and-front-desk">Two zero-friction intake flows: remote link and QR walk-in</h2>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Scheduled or phone-follow-up remote consultations:</strong> Text or email a Lalia room link. Clients tap in mobile Safari or Chrome, pick <a href="/translate/english-spanish">Spanish</a>, <a href="/translate/english-portuguese">Portuguese</a>, <a href="/translate/english-mandarin">Mandarin</a>, <a href="/translate/english-vietnamese">Vietnamese</a>, or <a href="/translate/english-arabic">Arabic</a>, and converse out loud with staff while live captions appear visually.</li>
+<li><strong>In-office lobby or desk intake via QR code:</strong> Open Lalia’s instant room QR code on a desk monitor or tablet. Visitors scan with their own phone camera, keep conversations private with one earbud, and fill out onboarding questions smoothly alongside staff.</li>
+</ol>
+
+<h2 class="wp-block-heading" id="industry-use-cases">Accounting, consulting, property management, and advisory</h2>
+
+<ul class="wp-block-list">
+<li><strong>Tax &amp; accounting firms:</strong> Walk through W-2/1099 checklists, LLC formation questionnaires, and filing deadlines while sharing checklists via screen share.</li>
+<li><strong>Property management &amp; real estate teams:</strong> Clarify maintenance triage, lease terms, and HOA rules clearly with tenants speaking 61 languages—or ring residents 1-on-1 via <a href="https://apps.apple.com/us/app/lalia-live/id6831799604" target="_blank" rel="noopener noreferrer">Lalia Live on iOS</a>.</li>
+<li><strong>Consulting &amp; coaching practices:</strong> Turn recorded discovery interviews into structured Summary, Decisions, and Action Items so onboarding starts cleanly.</li>
+</ul>
+
+<h2 class="wp-block-heading" id="compliance-note">Clear boundaries for regulated proceedings</h2>
+
+<p class="wp-block-paragraph">Live AI translation dramatically speeds up scheduling, general consultation prep, document checklists, and everyday client service. For sworn testimony, binding courtroom hearings, clinical medical advice, or regulated proceedings where law requires a licensed human interpreter, always bring a certified professional interpreter into the process.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Do clients have to create an account before an intake consultation?</strong><br>No. External clients join via a browser guest link or QR code with zero account creation or downloads.</p>
+
+<p class="wp-block-paragraph"><strong>What if a client already sent a Zoom or Google Meet invite?</strong><br>Connect your firm calendar or paste the invite link into <a href="/ai-meeting-notetaker">Lalia’s External AI Notetaker</a> to record audio, generate speaker-diarized transcripts, and summarize follow-up tasks automatically.</p>
+`,
+    endHeadline: 'Say yes to more clients.<br>Without hiring bottlenecks.',
+    endSub: 'Start free with 60 participant-minutes and 60 translation minutes monthly across 61 languages.',
+    faqs: [
+      {
+        q: 'Can walk-in clients join a translated intake session from their own phone?',
+        a: 'Yes. Staff can display a Lalia room QR code on a desk screen; the visitor scans it with their smartphone camera, picks their native language, and speaks directly in their browser.',
+      },
+      {
+        q: 'How do regional dialects work for Spanish or Portuguese intake clients?',
+        a: 'Clients can choose specific variants such as Español (México), Español (Colombia), Español (República Dominicana), Español (España), Português (Brasil), or Português (Portugal) right on join.',
+      },
+    ],
+  },
+  {
+    slug: 'international-b2b-sales-discovery-in-prospect-native-language',
+    eyebrow: 'REVENUE PLAYBOOK · GLOBAL B2B SALES',
+    title: 'How lean B2B founders & AEs run international sales discovery in the buyer’s language',
+    h1Lead: 'Close global buyers',
+    h1Mint: 'before hiring local reps.',
+    deck: 'Wait six months to hire regional SDRs, or invite international prospects into a live translated room where they explain pain points candidly in their strongest language.',
+    dateDisplay: 'December 4, 2026',
+    dateIso: '2026-12-04T19:00:00+00:00',
+    readMinutes: 6,
+    artCaption: 'DISCOVERY · SCREEN SHARE · CRM NOTES',
+    artMsgOne: { tag: 'FOUNDER / AE · ENGLISH', text: 'Walks through live product demo on screen.' },
+    artMsgTwo: { tag: 'BUYER · ES / PT / JA / DE', text: 'Explains workflow budget & objections clearly.' },
+    artFootnote: 'High-trust discovery calls without regional headcount first.',
+    toc: [
+      { id: 'buyer-politeness', label: 'Why international buyers hold back in non-native discovery calls' },
+      { id: 'winning-demo-flow', label: 'Running an interactive demo in a bilingual Lalia room' },
+      { id: 'crm-follow-up', label: 'Clean CRM summaries and bilingual follow-up emails' },
+      { id: 'zoom-meet-fallback', label: 'Handling procurement calls hosted on Zoom or Teams' },
+      { id: 'faq', label: 'Common questions' },
+    ],
+    bodyHtml: `
+<p class="article-lead wp-block-paragraph">Every B2B founder and account executive sees the same pattern in inbound signups: great-fit companies from Mexico City, São Paulo, Tokyo, Paris, and Frankfurt request demos—and then the 30-minute discovery call runs entirely in cautious second-language English.</p>
+
+<p class="wp-block-paragraph">When buyers have to translate subtle budget constraints, internal politics, and workflow edge cases in their head while watching your product walkthrough, discovery stays polite and shallow. Letting buyers speak in <a href="/translate/english-spanish">Spanish</a>, <a href="/translate/english-portuguese">Portuguese</a>, <a href="/translate/english-japanese">Japanese</a>, <a href="/translate/english-french">French</a>, or <a href="/translate/english-german">German</a> changes what you learn in the very first call.</p>
+
+<h2 class="wp-block-heading" id="buyer-politeness">Why international buyers hold back in non-native discovery calls</h2>
+
+<ul class="wp-block-list">
+<li><strong>Shortened problem descriptions.</strong> Prospects skip complex operational context rather than search for unfamiliar English phrasing live.</li>
+<li><strong>Unspoken technical stakeholders.</strong> An operations director or engineering manager stays muted on an English-only Zoom because reading translated captions while tracking a UI demo is tiring.</li>
+<li><strong>Slow post-demo evaluation.</strong> Waiting for bilingual internal champions to translate notes slows deal velocity between call one and call two.</li>
+</ul>
+
+<div class="article-pullquote"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><p>Your earliest international wins happen when buyers<br>can describe their real bottlenecks without translating them first.</p></div>
+
+<h2 class="wp-block-heading" id="winning-demo-flow">Running an interactive demo in a bilingual Lalia room</h2>
+
+<ol class="wp-block-list article-steps">
+<li><strong>Pre-warm the corridor in 10 seconds:</strong> Open our <a href="/demo">Translation Lab</a> before the call if you want to verify voice speed and dialect selection.</li>
+<li><strong>Invite the buying committee via one browser link:</strong> Prospects click once in Chrome or Safari with zero installs, choose their language across <a href="/languages">61 options</a>, and enter together—even if one buyer listens in English while two teammates listen in Spanish or Japanese.</li>
+<li><strong>Keep eyes on your product screen share:</strong> Because Lalia speaks phrase-level translated voice out loud alongside streaming captions, buyers keep watching your live workflow instead of staring at bottom subtitles.</li>
+</ol>
+
+<h2 class="wp-block-heading" id="crm-follow-up">Clean CRM summaries and bilingual follow-up emails</h2>
+
+<p class="wp-block-paragraph">Right after wrapping up discovery, enable transcript storage so Lalia extracts speaker-diarized transcripts plus structured <strong>Summary, Decisions, and Action Items</strong>. Copy Markdown straight into HubSpot, Salesforce, or Linear—or send the formatted recap email directly to the prospect with PDF and plain-text transcripts attached.</p>
+
+<h2 class="wp-block-heading" id="zoom-meet-fallback">Handling procurement calls hosted on Zoom or Teams</h2>
+
+<p class="wp-block-paragraph">Once legal or security procurement takes over and mandates a customer-hosted Microsoft Teams or Zoom room, connect Outlook or Google Calendar to <a href="/ai-meeting-notetaker">Lalia’s External AI Notetaker</a> so every call stays captured in the same deal workspace alongside your early live bilingual demos.</p>
+
+<h2 class="wp-block-heading" id="faq">Common questions</h2>
+
+<p class="wp-block-paragraph"><strong>Can multiple international stakeholders hear different languages on the same sales call?</strong><br>Yes. Each participant selects their own listening and speaking language independently when joining the Lalia room.</p>
+
+<p class="wp-block-paragraph"><strong>What if a prospect asks me to explain something quick between calls?</strong><br>Add champions as contacts in your Lalia workspace and use <a href="/blog/direct-translated-phone-style-calls-on-iphone-and-web">1:1 direct calling</a> (web or <a href="https://apps.apple.com/us/app/lalia-live/id6831799604" target="_blank" rel="noopener noreferrer">Lalia Live on iPhone</a>) to answer quick questions without booking another calendar link.</p>
+`,
+    endHeadline: 'Sell globally from day one.<br>Hear every buyer clearly.',
+    endSub: 'Run zero-download translated discovery rooms and capture every CRM recap free in Lalia.',
+    faqs: [
+      {
+        q: 'Do international B2B prospects need to download software to join a translated Lalia sales demo?',
+        a: 'No. Prospects open your shareable Lalia room URL directly in desktop or mobile Chrome, Safari, or Edge, select their language, and hear spoken translation immediately.',
+      },
+      {
+        q: 'How can AEs keep notes unified when later procurement calls move to Zoom or Microsoft Teams?',
+        a: 'Connect Google Calendar or Microsoft Outlook to Lalia’s AI Notetaker—or paste the meeting URL directly—to record, diarize speakers, and generate AI action items from external calls in the same workspace.',
+      },
+    ],
+  },
+  {
     slug: 'translate-client-calls-without-app-downloads',
     eyebrow: 'WORKFLOW GUIDE · ZERO FRICTION',
     title: 'How to translate client video calls in a browser with zero app downloads',

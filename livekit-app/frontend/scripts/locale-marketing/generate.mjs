@@ -145,7 +145,7 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
   }
 
   if (route.pillarSlug || route.corridorSlug) {
-    if (locale !== 'en') return null;
+    if (route.corridorSlug && locale !== 'en') return null;
     const faqEntities = extractFaqEntities(html);
     const isSoftwarePillar =
       route.pillarSlug === 'ai-meeting-notetaker' || route.pillarSlug === 'multilingual-video-calls';
@@ -156,7 +156,7 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
           { '@type': 'ListItem', position: 3, name: resolvedTitle, item: canonical },
         ]
       : [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+          { '@type': 'ListItem', position: 1, name: 'Lalia', item: absoluteUrl(locale, '/') },
           { '@type': 'ListItem', position: 2, name: resolvedTitle, item: canonical },
         ];
 
@@ -174,7 +174,7 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web, iOS, Android',
             description: resolvedDesc,
-            inLanguage: 'en',
+            inLanguage: htmlLang(locale),
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -187,8 +187,8 @@ function buildJsonLdForRoute(route, html, { locale, canonical, title, descriptio
             name: resolvedTitle,
             description: resolvedDesc,
             url: canonical,
-            inLanguage: 'en',
-            isPartOf: { '@type': 'WebSite', name: 'Lalia', url: `${ORIGIN}/` },
+            inLanguage: htmlLang(locale),
+            isPartOf: { '@type': 'WebSite', name: 'Lalia', url: absoluteUrl(locale, '/') },
           },
     ];
     if (faqEntities.length > 0) {
@@ -411,7 +411,8 @@ function applyChromeStrings(html, locale, route) {
     );
   }
 
-  if ((route.blogSlug || route.pillarSlug || route.corridorSlug) && locale !== 'en') {
+  const isTranslatedPillar = Boolean(route.pillarSlug && PREFIXED_LOCALES.includes(locale));
+  if ((route.blogSlug || route.corridorSlug) && !isTranslatedPillar && locale !== 'en') {
     const note = `<p class="mkt-untranslated-note" style="margin:0.75rem 0 0;font-size:0.95rem;opacity:0.85">${escapeHtml(
       s.untranslatedNote
     )}</p>`;
@@ -435,6 +436,10 @@ function applyChromeStrings(html, locale, route) {
   return out;
 }
 
+function isIndexableLocalizedPillar(route, locale) {
+  return Boolean(route.pillarSlug && (locale === 'en' || PREFIXED_LOCALES.includes(locale)));
+}
+
 function metaForRoute(route, locale) {
   const s = stringsFor(locale);
   if (route.id === 'home') return { title: s.titleHome, description: s.descHome, indexable: true };
@@ -446,7 +451,10 @@ function metaForRoute(route, locale) {
       indexable: true,
     };
   }
-  // English-authored pillars, corridors, and blog posts: indexable on English; noindex on prefixed locales until translated.
+  if (isIndexableLocalizedPillar(route, locale)) {
+    return { title: null, description: null, indexable: true };
+  }
+  // English-authored corridors and blog posts: indexable on English; noindex on prefixed locales until translated.
   return {
     title: null,
     description: null,
@@ -479,7 +487,11 @@ async function processRoute(route) {
 
   for (const locale of PREFIXED_LOCALES) {
     const meta = metaForRoute(route, locale);
+    const outPath = path.join(PUBLIC, locale, route.outFile);
     let html = raw;
+    if (isIndexableLocalizedPillar(route, locale) && (await exists(outPath))) {
+      html = await readFile(outPath, 'utf8');
+    }
     html = applyChromeStrings(html, locale, route);
     html = rewriteInternalLinks(html, locale);
     html = injectHead(html, {
@@ -494,7 +506,6 @@ async function processRoute(route) {
         : absoluteUrl('en', route.enPath),
     });
 
-    const outPath = path.join(PUBLIC, locale, route.outFile);
     await mkdir(path.dirname(outPath), { recursive: true });
     await writeFile(outPath, html, 'utf8');
   }
@@ -505,7 +516,7 @@ function buildSitemapXmlWithXhtml() {
   const today = new Date().toISOString().slice(0, 10);
   const entries = [];
 
-  const indexablePaths = ['/', '/languages', '/blog'];
+  const indexablePaths = ['/', '/languages', '/blog', ...PILLAR_SLUGS.map((s) => `/${s}`)];
   for (const enPath of indexablePaths) {
     for (const locale of ALL_LOCALES) {
       const loc = absoluteUrl(locale, enPath);
@@ -514,18 +525,20 @@ function buildSitemapXmlWithXhtml() {
           `    <xhtml:link rel="alternate" hreflang="${hreflangTag(l)}" href="${absoluteUrl(l, enPath)}" />`
       ).join('\n');
       const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl('en', enPath)}" />`;
+      const priority =
+        enPath === '/'
+          ? locale === 'en'
+            ? '1.0'
+            : '0.9'
+          : PILLAR_SLUGS.includes(enPath.slice(1))
+            ? locale === 'en'
+              ? '0.85'
+              : '0.8'
+            : '0.7';
       entries.push(
-        `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n${xDefault}\n    <changefreq>weekly</changefreq>\n    <priority>${enPath === '/' ? (locale === 'en' ? '1.0' : '0.9') : '0.7'}</priority>\n  </url>`
+        `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n${xDefault}\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`
       );
     }
-  }
-
-  for (const slug of PILLAR_SLUGS) {
-    const enPath = `/${slug}`;
-    const loc = absoluteUrl('en', enPath);
-    entries.push(
-      `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>`
-    );
   }
 
   for (const slug of CORRIDOR_SLUGS) {
